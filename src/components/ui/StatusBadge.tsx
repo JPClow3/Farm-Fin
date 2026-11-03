@@ -41,7 +41,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, classNa
               ? 'Cancelado'
               : normalizedStatus === 'aguardando_aprovacao' ||
                   normalizedStatus === 'pendente_aprovacao'
-                ? 'Aguardando Aprovação'
+                ? 'Aguardando aprovação'
                 : normalizedStatus === 'aprovado'
                   ? 'Aprovado'
                   : normalizedStatus === 'rejeitado'

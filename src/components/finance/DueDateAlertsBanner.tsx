@@ -38,7 +38,7 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
     setIsSending(true);
     try {
       await onDispatchAlerts(channel);
-      setDispatchedMessage(`Alertas disparados via ${channel.toUpperCase()} com sucesso!`);
+      setDispatchedMessage(`Alertas disparados via ${channel.toUpperCase()} com sucesso`);
       setTimeout(() => setDispatchedMessage(null), 4000);
     } finally {
       setIsSending(false);
@@ -62,43 +62,43 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
       sublabel: 'Atraso imediato',
       count: summary.overdueCount,
       icon: <AlertCircle size={16} />,
-      bg: '#fef2f2',
-      border: '#fecaca',
-      text: '#991b1b',
-      activeBorder: '#dc2626',
+      bg: 'var(--color-danger-light)',
+      border: 'var(--color-danger-light)',
+      text: 'var(--color-danger-dark)',
+      activeBorder: 'var(--color-danger)',
     },
     {
       key: 'hoje',
-      label: 'Vencem Hoje',
+      label: 'Vencem hoje',
       sublabel: 'Limite de pagamento',
       count: summary.dueTodayCount,
       icon: <Clock size={16} />,
-      bg: '#fff7ed',
-      border: '#fed7aa',
-      text: '#9a3412',
-      activeBorder: '#ea580c',
+      bg: 'var(--color-warning-light)',
+      border: 'var(--color-warning-light)',
+      text: 'var(--color-warning-dark)',
+      activeBorder: 'var(--color-warning)',
     },
     {
       key: 'ate_3_dias',
-      label: 'Próximos 3 Dias',
+      label: 'Próximos 3 dias',
       sublabel: 'Janela crítica',
       count: summary.dueIn3DaysCount,
       icon: <AlertTriangle size={16} />,
-      bg: '#fefce8',
-      border: '#fef08a',
-      text: '#854d0e',
-      activeBorder: '#ca8a04',
+      bg: 'var(--color-warning-light)',
+      border: 'var(--color-warning-light)',
+      text: 'var(--color-warning-dark)',
+      activeBorder: 'var(--color-warning)',
     },
     {
       key: 'ate_7_dias',
-      label: 'Próximos 7 Dias',
+      label: 'Próximos 7 dias',
       sublabel: 'Planejamento semanal',
       count: summary.dueIn7DaysCount,
       icon: <Calendar size={16} />,
-      bg: '#eff6ff',
-      border: '#bfdbfe',
-      text: '#1e40af',
-      activeBorder: '#2563eb',
+      bg: 'var(--color-info-light)',
+      border: 'var(--color-info-light)',
+      text: 'var(--color-info-dark)',
+      activeBorder: 'var(--color-info)',
     },
   ];
 
@@ -133,12 +133,12 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
           <div>
             <span
               style={{
-                fontWeight: '700',
+                fontWeight: 600,
                 fontSize: 'var(--text-sm)',
                 color: 'var(--text-primary)',
               }}
             >
-              Cockpit de Alertas de Vencimento
+              Cockpit de alertas de vencimento
             </span>
             <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginLeft: '8px' }}>
               {summary.totalAlerts} compromisso(s) exigem atenção (R${' '}
@@ -168,7 +168,7 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
               style={{ fontSize: '11px', height: '30px' }}
             >
               <BellRing size={13} style={{ marginRight: '4px' }} />
-              Push Notificação
+              Push notificação
             </ClayButton>
           </div>
         )}
@@ -179,8 +179,8 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
         <div
           style={{
             padding: '6px 12px',
-            background: '#ecfdf5',
-            color: '#065f46',
+            background: 'var(--color-success-light)',
+            color: 'var(--color-success-dark)',
             borderRadius: 'var(--radius-md)',
             fontSize: '12px',
             display: 'flex',
@@ -230,7 +230,7 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
                   <div
                     style={{
                       fontSize: '12px',
-                      fontWeight: '700',
+                      fontWeight: 600,
                       color: tier.text,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -256,7 +256,7 @@ export const DueDateAlertsBanner: React.FC<DueDateAlertsBannerProps> = ({
               <span
                 style={{
                   fontSize: '12px',
-                  fontWeight: '800',
+                  fontWeight: 600,
                   padding: '2px 8px',
                   borderRadius: 'var(--radius-full)',
                   background: isSelected ? tier.text : tier.bg,

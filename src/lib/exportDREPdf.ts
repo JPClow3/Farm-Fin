@@ -211,7 +211,7 @@ export function generateDREPrintReport(options: DREPdfReportOptions): void {
 <body>
   <div class="no-print" style="margin-bottom: 15px; display: flex; gap: 10px;">
     <button onclick="window.print()" style="padding: 8px 16px; background: #276749; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
-      🖨️ Confirmar Impressão / Salvar PDF
+      Confirmar Impressão / Salvar PDF
     </button>
     <button onclick="window.close()" style="padding: 8px 16px; background: #edf2f7; color: #4a5568; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer;">
       Fechar

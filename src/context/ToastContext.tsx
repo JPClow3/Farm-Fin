@@ -83,7 +83,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                       border: 'none',
                       padding: 0,
                       fontSize: 'var(--text-xs)',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       textDecoration: 'underline',
                       color: 'inherit',
                       cursor: 'pointer',

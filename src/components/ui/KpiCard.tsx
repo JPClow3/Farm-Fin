@@ -23,7 +23,6 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   label,
   value,
   icon,
-  iconColor = 'green',
   trend,
   subtext,
   className = '',
@@ -42,14 +41,9 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   if (loading) {
     return (
       <div className={`kpi-card ${variantClass} ${className}`.trim()}>
-        <div className="kpi-card__header">
-          <Skeleton variant="text" width="60%" height={12} />
-          <Skeleton variant="circle" width={32} height={32} />
-        </div>
-        <div style={{ margin: '10px 0' }}>
-          <Skeleton variant="title" width="70%" height={26} />
-        </div>
-        <Skeleton variant="text" width="45%" height={11} />
+        <Skeleton variant="text" width="60%" height={12} />
+        <Skeleton variant="title" width="70%" height={24} />
+        <Skeleton variant="text" width="45%" height={12} />
       </div>
     );
   }
@@ -58,6 +52,18 @@ export const KpiCard: React.FC<KpiCardProps> = ({
     <div
       className={`kpi-card ${variantClass} ${onClick ? 'cursor-pointer' : ''} ${className}`.trim()}
       onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       style={{ cursor: onClick ? 'pointer' : 'default' }}
     >
       {featuredBadge && (
@@ -65,7 +71,11 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       )}
       <div className="kpi-card__header">
         <span className="kpi-card__label">{label}</span>
-        <div className={`kpi-card__icon kpi-card__icon--${iconColor}`}>{icon}</div>
+        {icon && (
+          <span className="kpi-card__icon" aria-hidden="true">
+            {icon}
+          </span>
+        )}
       </div>
       <div className="kpi-card__value">{value}</div>
       {(trend || subtext) && (

@@ -45,8 +45,9 @@ import {
   Repeat,
   Layers,
   ListFilter,
-  Sparkles,
+  ScanText,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 export default function ContasAPagarPage() {
   const moduleAllowed = useModuleGuard('contas-a-pagar');
@@ -213,7 +214,7 @@ export default function ContasAPagarPage() {
 
       addToast({
         type: 'success',
-        title: 'Lançamento Criado!',
+        title: 'Lançamento criado',
         message: `Conta cadastrada${recLabel} para ${selectedSup?.name || 'Fornecedor'}${requiresApproval ? ' (Aguardando Aprovação)' : ''}.`,
       });
 
@@ -226,7 +227,7 @@ export default function ContasAPagarPage() {
       console.error(err);
       addToast({
         type: 'error',
-        title: 'Erro ao Salvar Conta',
+        title: 'Erro ao salvar conta',
         message: 'Não foi possível cadastrar a conta no banco de dados. Tente novamente.',
       });
     }
@@ -236,7 +237,7 @@ export default function ContasAPagarPage() {
     await approvePayable(p.id, 'Diretoria Financeira');
     addToast({
       type: 'success',
-      title: 'Conta Aprovada!',
+      title: 'Conta aprovada',
       message: `A despesa "${p.description}" foi aprovada e está liberada para pagamento.`,
     });
   };
@@ -252,7 +253,7 @@ export default function ContasAPagarPage() {
     if (!rejectionReasonText.trim()) {
       addToast({
         type: 'warning',
-        title: 'Justificativa Necessária',
+        title: 'Justificativa necessária',
         message: 'Por favor, informe o motivo da rejeição.',
       });
       return;
@@ -261,7 +262,7 @@ export default function ContasAPagarPage() {
     await rejectPayable(rejectingPayable.id, rejectionReasonText, 'Diretoria Financeira');
     addToast({
       type: 'info',
-      title: 'Conta Rejeitada',
+      title: 'Conta rejeitada',
       message: `A despesa foi cancelada com a justificativa: "${rejectionReasonText}".`,
     });
 
@@ -274,7 +275,7 @@ export default function ContasAPagarPage() {
     if (res.success && res.data) {
       addToast({
         type: 'success',
-        title: 'Notificações Enviadas',
+        title: 'Notificações enviadas',
         message: res.data.message,
       });
     }
@@ -322,7 +323,7 @@ export default function ContasAPagarPage() {
 
       addToast({
         type: 'success',
-        title: 'Conta Atualizada!',
+        title: 'Conta atualizada',
         message: `Alterações em "${editDescription}" salvas com sucesso.`,
       });
 
@@ -331,7 +332,7 @@ export default function ContasAPagarPage() {
       console.error(err);
       addToast({
         type: 'error',
-        title: 'Erro ao Atualizar',
+        title: 'Erro ao atualizar',
         message: 'Não foi possível salvar as alterações no banco de dados. Tente novamente.',
       });
     }
@@ -344,7 +345,7 @@ export default function ContasAPagarPage() {
     if (payingPayable.requiresApproval && payingPayable.approvalStatus !== 'aprovado') {
       addToast({
         type: 'warning',
-        title: 'Aprovação Pendente',
+        title: 'Aprovação pendente',
         message: 'Esta despesa requer aprovação da diretoria antes do pagamento.',
       });
       return;
@@ -358,7 +359,7 @@ export default function ContasAPagarPage() {
 
     addToast({
       type: 'success',
-      title: 'Pagamento Concluído!',
+      title: 'Pagamento concluído',
       message: `Baixa de R$ ${finalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} realizada com sucesso.`,
     });
 
@@ -368,7 +369,7 @@ export default function ContasAPagarPage() {
   const columns: Column<Payable>[] = [
     {
       key: 'description',
-      header: 'Descrição / Documento',
+      header: 'Descrição / documento',
       render: (row) => {
         const linkedRec = activeReceivables.find((r) => r.id === row.linkedReceivableId);
         const isBarterRow =
@@ -389,9 +390,9 @@ export default function ContasAPagarPage() {
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: '700',
-                    background: '#ede9fe',
-                    color: '#5b21b6',
+                    fontWeight: 600,
+                    background: 'var(--bg-surface-2)',
+                    color: 'var(--text-secondary)',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     display: 'inline-flex',
@@ -408,8 +409,8 @@ export default function ContasAPagarPage() {
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: '700',
-                    background: '#e0f2fe',
+                    fontWeight: 600,
+                    background: 'var(--color-info-light)',
                     color: '#0369a1',
                     padding: '2px 6px',
                     borderRadius: '4px',
@@ -466,7 +467,7 @@ export default function ContasAPagarPage() {
                   : undefined,
             }}
           >
-            {row.dueDate}
+            {formatDate(row.dueDate)}
             {isToday && <span style={{ fontSize: '10px', marginLeft: '4px' }}>(Hoje)</span>}
           </span>
         );
@@ -484,7 +485,7 @@ export default function ContasAPagarPage() {
     },
     {
       key: 'status',
-      header: 'Status & Aprovação',
+      header: 'Status & aprovação',
       align: 'center',
       render: (row) => {
         if (row.requiresApproval && row.approvalStatus !== 'aprovado' && row.status !== 'pago') {
@@ -527,11 +528,11 @@ export default function ContasAPagarPage() {
                 <ClayButton
                   variant="primary"
                   size="sm"
-                  title="Aprovar Despesa"
+                  title="Aprovar despesa"
                   onClick={() => handleApprove(row)}
                   style={{
-                    background: '#059669',
-                    borderColor: '#059669',
+                    background: 'var(--color-success)',
+                    borderColor: 'var(--color-success)',
                     padding: '4px 8px',
                     fontSize: '11px',
                     height: '28px',
@@ -543,9 +544,9 @@ export default function ContasAPagarPage() {
                 <ClayButton
                   variant="ghost"
                   size="sm"
-                  title="Rejeitar Despesa"
+                  title="Rejeitar despesa"
                   onClick={() => handleOpenReject(row)}
-                  style={{ color: '#dc2626', padding: '4px 8px', fontSize: '11px', height: '28px' }}
+                  style={{ color: 'var(--color-danger)', padding: '4px 8px', fontSize: '11px', height: '28px' }}
                 >
                   <X size={13} style={{ marginRight: '2px' }} />
                   Rejeitar
@@ -558,7 +559,7 @@ export default function ContasAPagarPage() {
                 variant="ghost"
                 size="sm"
                 iconOnly
-                title="Ver Comprovante / NF"
+                title="Ver comprovante / NF"
                 onClick={() => setViewingAttachment(row)}
               >
                 <Paperclip size={15} />
@@ -568,7 +569,7 @@ export default function ContasAPagarPage() {
               variant="ghost"
               size="sm"
               iconOnly
-              title="Editar Conta"
+              title="Editar conta"
               onClick={() => handleOpenEdit(row)}
             >
               <Pencil size={15} />
@@ -585,7 +586,7 @@ export default function ContasAPagarPage() {
                   if (isPendingApproval) {
                     addToast({
                       type: 'warning',
-                      title: 'Aprovação Pendente',
+                      title: 'Aprovação pendente',
                       message: 'Esta despesa requer aprovação da diretoria antes do pagamento.',
                     });
                     return;
@@ -621,7 +622,7 @@ export default function ContasAPagarPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Contas a Pagar</h1>
+          <h1 className="page-title">Contas a pagar</h1>
           <p className="page-subtitle">
             Controle de compromissos, parcelamentos automáticos, vencimentos e baixas financeiras
             integradas
@@ -630,13 +631,13 @@ export default function ContasAPagarPage() {
         <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
           <Link href="/atividades/processador-nf">
             <ClayButton variant="secondary">
-              <Sparkles size={16} style={{ marginRight: '6px' }} />
+              <ScanText size={16} style={{ marginRight: '6px' }} />
               Processar NF (IA)
             </ClayButton>
           </Link>
           <ClayButton variant="primary" onClick={() => setIsNewModalOpen(true)}>
             <Plus size={16} style={{ marginRight: '6px' }} />
-            Nova Conta a Pagar
+            Nova conta a pagar
           </ClayButton>
         </div>
       </div>
@@ -654,28 +655,28 @@ export default function ContasAPagarPage() {
       {/* KPIs Grid */}
       <div className="grid-4">
         <KpiCard
-          label="Total a Pagar (Aberto)"
+          label="Total a pagar (aberto)"
           value={`R$ ${kpis.totalPendingPayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CreditCard size={20} />}
           iconColor="amber"
           subtext="Contas pendentes na safra"
         />
         <KpiCard
-          label="Contas Vencidas"
+          label="Contas vencidas"
           value={`R$ ${kpis.totalOverduePayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<AlertTriangle size={20} />}
           iconColor="red"
           subtext={`${kpis.overduePayablesCount} conta(s) em atraso`}
         />
         <KpiCard
-          label="Vencem Hoje"
+          label="Vencem hoje"
           value={`R$ ${kpis.totalDueTodayPayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<Clock size={20} />}
           iconColor="terra"
           subtext="Atenção ao prazo limite"
         />
         <KpiCard
-          label="Total Pago no Mês"
+          label="Total pago no mês"
           value={`R$ ${kpis.totalPaidThisMonth.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CheckCircle2 size={20} />}
           iconColor="green"
@@ -707,7 +708,7 @@ export default function ContasAPagarPage() {
       >
         {[
           { id: 'lancamentos', label: 'Lançamentos', icon: <ListFilter size={15} /> },
-          { id: 'aging', label: 'Aging List (30/60/90+)', icon: <Layers size={15} /> },
+          { id: 'aging', label: 'Aging list (30/60/90+)', icon: <Layers size={15} /> },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -746,12 +747,12 @@ export default function ContasAPagarPage() {
               <div className="filter-pills">
                 {(
                   [
-                    { id: 'todos', label: 'Todas as Contas' },
+                    { id: 'todos', label: 'Todas as contas' },
                     { id: 'pendente', label: 'Pendentes' },
                     { id: 'vencido', label: 'Vencidas' },
-                    { id: 'aprovacao', label: '🔐 Aguard. Aprovação' },
+                    { id: 'aprovacao', label: 'Aguardando aprovação' },
                     { id: 'pago', label: 'Pagas' },
-                    { id: 'barter', label: '🔄 Barter Insumos' },
+                    { id: 'barter', label: 'Barter de insumos' },
                   ] as const
                 ).map((item) => (
                   <button
@@ -784,7 +785,7 @@ export default function ContasAPagarPage() {
                           background: 'var(--color-danger)',
                           color: 'var(--text-on-primary)',
                           fontSize: '9px',
-                          fontWeight: 'bold',
+                          fontWeight: 600,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -801,7 +802,7 @@ export default function ContasAPagarPage() {
               <div className="flex-row flex-wrap" style={{ gap: 'var(--space-3)' }}>
                 <ClaySelect
                   options={[
-                    { value: '', label: 'Todos os Fornecedores' },
+                    { value: '', label: 'Todos os fornecedores' },
                     ...suppliers.map((s) => ({ value: s.id, label: s.name })),
                   ]}
                   value={supplierFilter}
@@ -879,12 +880,12 @@ export default function ContasAPagarPage() {
       <ClayModal
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
-        title="Nova Conta a Pagar"
+        title="Nova conta a pagar"
         subtitle="Cadastre uma obrigação financeira com parcelamento automático no banco de dados"
       >
         <form onSubmit={handleCreatePayable} className="flex-col" style={{ gap: 'var(--space-4)' }} noValidate>
           <ClayInput
-            label="Descrição da Despesa"
+            label="Descrição da despesa"
             placeholder="Ex: Compra de Fertilizante NPK 04-14-08"
             value={description}
             onChange={(e) => {
@@ -897,7 +898,7 @@ export default function ContasAPagarPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Valor Total (R$)"
+              label="Valor total (R$)"
               placeholder="0,00"
               type="number"
               step="0.01"
@@ -910,7 +911,7 @@ export default function ContasAPagarPage() {
               required
             />
             <ClayInput
-              label="Data do 1º Vencimento"
+              label="Data do 1º vencimento"
               type="date"
               value={dueDate}
               onChange={(e) => {
@@ -931,13 +932,13 @@ export default function ContasAPagarPage() {
               required
             />
             <ClaySelect
-              label="Condição de Pagamento"
+              label="Condição de pagamento"
               options={[
-                { value: '1', label: 'À Vista (1 Parcela)' },
+                { value: '1', label: 'À vista (1 parcela)' },
                 { value: '2', label: 'Parcelado em 2x (30/60 dias)' },
                 { value: '3', label: 'Parcelado em 3x (Safra)' },
-                { value: '6', label: 'Parcelado em 6x (Semestral)' },
-                { value: '12', label: 'Parcelado em 12x (Anual)' },
+                { value: '6', label: 'Parcelado em 6x (semestral)' },
+                { value: '12', label: 'Parcelado em 12x (anual)' },
               ]}
               value={installmentsCount}
               onChange={(e) => setInstallmentsCount(e.target.value)}
@@ -946,23 +947,23 @@ export default function ContasAPagarPage() {
 
           <div className="form-grid-2">
             <ClaySelect
-              label="Categoria Financeira"
+              label="Categoria financeira"
               options={[
-                { value: 'Insumos > Fertilizantes', label: 'Insumos > Fertilizantes' },
-                { value: 'Insumos > Defensivos', label: 'Insumos > Defensivos' },
-                { value: 'Insumos > Sementes', label: 'Insumos > Sementes' },
-                { value: 'Combustíveis e Lubrificantes', label: 'Combustíveis e Lubrificantes' },
-                { value: 'Manutenção de Maquinário', label: 'Manutenção de Maquinário' },
-                { value: 'Arrendamento de Terras', label: 'Arrendamento de Terras' },
-                { value: 'Despesas Administrativas', label: 'Despesas Administrativas' },
+                { value: 'Insumos > Fertilizantes', label: 'Insumos > fertilizantes' },
+                { value: 'Insumos > Defensivos', label: 'Insumos > defensivos' },
+                { value: 'Insumos > Sementes', label: 'Insumos > sementes' },
+                { value: 'Combustíveis e Lubrificantes', label: 'Combustíveis e lubrificantes' },
+                { value: 'Manutenção de Maquinário', label: 'Manutenção de maquinário' },
+                { value: 'Arrendamento de Terras', label: 'Arrendamento de terras' },
+                { value: 'Despesas Administrativas', label: 'Despesas administrativas' },
               ]}
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             />
             <ClaySelect
-              label="Talhão de Destino"
+              label="Talhão de destino"
               options={[
-                { value: '', label: 'Rateio Geral da Fazenda' },
+                { value: '', label: 'Rateio geral da fazenda' },
                 ...activeFields.map((f) => ({ value: f.id, label: `${f.name} (${f.area} ha)` })),
               ]}
               value={fieldId}
@@ -974,7 +975,7 @@ export default function ContasAPagarPage() {
             <ClaySelect
               label="Recorrência"
               options={[
-                { value: 'none', label: 'Sem Recorrência (Avulso)' },
+                { value: 'none', label: 'Sem recorrência (avulso)' },
                 { value: 'biweekly', label: 'Quinzenal (a cada 14 dias)' },
                 { value: 'monthly', label: 'Mensal (todo mês)' },
                 { value: 'quarterly', label: 'Trimestral' },
@@ -1029,7 +1030,7 @@ export default function ContasAPagarPage() {
             </ClayButton>
             <ClayButton type="submit" variant="primary">
               <ShieldAlert size={15} style={{ marginRight: '6px' }} />
-              Salvar Conta no Banco de Dados
+              Salvar conta no banco de dados
             </ClayButton>
           </div>
         </form>
@@ -1040,7 +1041,7 @@ export default function ContasAPagarPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setEditingPayable(null)}
-          title="Editar Conta a Pagar"
+          title="Editar conta a pagar"
           subtitle={`Atualizar dados de ${editingPayable.description}`}
         >
           <form onSubmit={handleConfirmEdit} className="flex-col" style={{ gap: 'var(--space-4)' }} noValidate>
@@ -1068,7 +1069,7 @@ export default function ContasAPagarPage() {
                 required
               />
               <ClayInput
-                label="Data de Vencimento"
+                label="Data de vencimento"
                 type="date"
                 value={editDueDate}
                 onChange={(e) => {
@@ -1083,13 +1084,13 @@ export default function ContasAPagarPage() {
               <ClaySelect
                 label="Categoria"
                 options={[
-                  { value: 'Insumos > Fertilizantes', label: 'Insumos > Fertilizantes' },
-                  { value: 'Insumos > Defensivos', label: 'Insumos > Defensivos' },
-                  { value: 'Insumos > Sementes', label: 'Insumos > Sementes' },
-                  { value: 'Combustíveis e Lubrificantes', label: 'Combustíveis e Lubrificantes' },
-                  { value: 'Manutenção de Maquinário', label: 'Manutenção de Maquinário' },
-                  { value: 'Arrendamento de Terras', label: 'Arrendamento de Terras' },
-                  { value: 'Despesas Administrativas', label: 'Despesas Administrativas' },
+                  { value: 'Insumos > Fertilizantes', label: 'Insumos > fertilizantes' },
+                  { value: 'Insumos > Defensivos', label: 'Insumos > defensivos' },
+                  { value: 'Insumos > Sementes', label: 'Insumos > sementes' },
+                  { value: 'Combustíveis e Lubrificantes', label: 'Combustíveis e lubrificantes' },
+                  { value: 'Manutenção de Maquinário', label: 'Manutenção de maquinário' },
+                  { value: 'Arrendamento de Terras', label: 'Arrendamento de terras' },
+                  { value: 'Despesas Administrativas', label: 'Despesas administrativas' },
                 ]}
                 value={editCategory}
                 onChange={(e) => setEditCategory(e.target.value)}
@@ -1097,7 +1098,7 @@ export default function ContasAPagarPage() {
               <ClaySelect
                 label="Talhão"
                 options={[
-                  { value: '', label: 'Rateio Geral' },
+                  { value: '', label: 'Rateio geral' },
                   ...activeFields.map((f) => ({ value: f.id, label: f.name })),
                 ]}
                 value={editFieldId}
@@ -1109,7 +1110,7 @@ export default function ContasAPagarPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary">
-                Salvar Alterações
+                Salvar alterações
               </ClayButton>
             </div>
           </form>
@@ -1121,7 +1122,7 @@ export default function ContasAPagarPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setPayingPayable(null)}
-          title="Confirmar Baixa de Pagamento"
+          title="Confirmar baixa de pagamento"
           subtitle={`Quitação de ${payingPayable.description}`}
         >
           <form onSubmit={handleConfirmPay} className="flex-col" style={{ gap: 'var(--space-4)' }}>
@@ -1136,7 +1137,7 @@ export default function ContasAPagarPage() {
                 <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   Fornecedor:
                 </span>
-                <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
+                <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
                   {payingPayable.supplierName}
                 </span>
               </div>
@@ -1154,7 +1155,7 @@ export default function ContasAPagarPage() {
             </div>
 
             <ClaySelect
-              label="Conta Bancária de Saída (Débito)"
+              label="Conta bancária de saída (débito)"
               options={bankAccounts.map((b) => ({
                 value: b.id,
                 label: `${b.bankName} (Saldo: R$ ${b.balance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
@@ -1166,14 +1167,14 @@ export default function ContasAPagarPage() {
 
             <div className="form-grid-2">
               <ClayInput
-                label="Data Efetiva do Pagamento"
+                label="Data efetiva do pagamento"
                 type="date"
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
                 required
               />
               <ClayInput
-                label="Juros (+) ou Desconto (-)"
+                label="Juros (+) ou desconto (-)"
                 type="number"
                 step="0.01"
                 value={discountInterest}
@@ -1187,7 +1188,7 @@ export default function ContasAPagarPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary">
-                Efetivar Pagamento no Banco
+                Efetivar pagamento no banco
               </ClayButton>
             </div>
           </form>
@@ -1199,7 +1200,7 @@ export default function ContasAPagarPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setViewingAttachment(null)}
-          title="Documento Anexado"
+          title="Documento anexado"
           subtitle={`Comprovante vinculado a ${viewingAttachment.description}`}
         >
           <div
@@ -1217,7 +1218,7 @@ export default function ContasAPagarPage() {
               }}
             >
               <div style={{ fontSize: '3rem', marginBottom: 'var(--space-2)' }}>📄</div>
-              <div style={{ fontWeight: 'bold', fontSize: 'var(--text-base)' }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-base)' }}>
                 NF-e_84920_{viewingAttachment.supplierName.replace(/\s+/g, '_')}.pdf
               </div>
               <div
@@ -1229,11 +1230,11 @@ export default function ContasAPagarPage() {
               >
                 Valor: R${' '}
                 {viewingAttachment.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} •
-                Vencimento: {viewingAttachment.dueDate}
+                Vencimento: {formatDate(viewingAttachment.dueDate)}
               </div>
             </div>
             <ClayButton variant="ghost" onClick={() => setViewingAttachment(null)}>
-              Fechar Visualização
+              Fechar visualização
             </ClayButton>
           </div>
         </ClayModal>
@@ -1244,7 +1245,7 @@ export default function ContasAPagarPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setRejectingPayable(null)}
-          title="Rejeitar Despesa"
+          title="Rejeitar despesa"
           subtitle={`Informe a justificativa da rejeição para ${rejectingPayable.description}`}
         >
           <form
@@ -1255,31 +1256,31 @@ export default function ContasAPagarPage() {
             <div
               style={{
                 padding: 'var(--space-4)',
-                background: '#fef2f2',
+                background: 'var(--color-danger-light)',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid #fecaca',
+                border: '1px solid var(--color-danger-light)',
               }}
             >
               <div className="flex-between" style={{ marginBottom: '4px' }}>
-                <span style={{ fontSize: 'var(--text-xs)', color: '#991b1b', fontWeight: '600' }}>
+                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-danger-dark)', fontWeight: '600' }}>
                   Fornecedor:
                 </span>
-                <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)', color: '#991b1b' }}>
+                <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--color-danger-dark)' }}>
                   {rejectingPayable.supplierName}
                 </span>
               </div>
               <div className="flex-between">
-                <span style={{ fontSize: 'var(--text-xs)', color: '#991b1b', fontWeight: '600' }}>
+                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-danger-dark)', fontWeight: '600' }}>
                   Valor:
                 </span>
-                <span style={{ fontWeight: '800', fontSize: 'var(--text-base)', color: '#991b1b' }}>
+                <span style={{ fontWeight: 600, fontSize: 'var(--text-base)', color: 'var(--color-danger-dark)' }}>
                   R$ {rejectingPayable.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
 
             <ClayInput
-              label="Justificativa da Rejeição / Cancelamento"
+              label="Justificativa da rejeição / cancelamento"
               placeholder="Ex: Valor divergente da cotação aprovada / Aguardando entrega técnica"
               value={rejectionReasonText}
               onChange={(e) => setRejectionReasonText(e.target.value)}
@@ -1293,9 +1294,9 @@ export default function ContasAPagarPage() {
               <ClayButton
                 type="submit"
                 variant="primary"
-                style={{ background: '#dc2626', borderColor: '#dc2626' }}
+                style={{ background: 'var(--color-danger)', borderColor: 'var(--color-danger)' }}
               >
-                Confirmar Rejeição
+                Confirmar rejeição
               </ClayButton>
             </div>
           </form>

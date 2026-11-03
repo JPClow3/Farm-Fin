@@ -53,11 +53,16 @@ export const FieldComparisonChart: React.FC<FieldComparisonChartProps> = ({
                 </span>
                 <span
                   style={{
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     color: isHigher ? 'var(--color-secondary-600)' : 'var(--color-primary-700)',
                   }}
                 >
-                  R$ {item.costPerHa.toFixed(2)}/ha
+                  R${' '}
+                  {item.costPerHa.toLocaleString('pt-BR', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                  /ha
                 </span>
               </div>
             </div>

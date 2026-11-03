@@ -8,6 +8,7 @@ import { getAuthSessionAction } from '../../actions/auth';
 import { canViewModule, AppModule } from '../../lib/permissions';
 import { UserRoleType } from '../../lib/types';
 import { Skeleton } from '../ui/Skeleton';
+import { buildInfo } from '../../lib/buildInfo';
 import {
   LayoutDashboard,
   TrendingUp,
@@ -20,11 +21,8 @@ import {
   Landmark,
   FolderKanban,
   Settings,
-  Tractor,
   X,
-  Home,
-  Wheat,
-  Sparkles,
+  ScanText,
   Users,
   Tags,
   ArrowDownCircle,
@@ -74,14 +72,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       items: [
         {
           href: '/',
-          label: 'Dashboard',
-          icon: <LayoutDashboard size={18} strokeWidth={2.2} />,
+          label: 'Painel',
+          icon: <LayoutDashboard size={16} strokeWidth={1.5} />,
           module: 'dashboard',
         },
         {
           href: '/fluxo-de-caixa',
-          label: 'Fluxo de Caixa',
-          icon: <TrendingUp size={18} strokeWidth={2.2} />,
+          label: 'Fluxo de caixa',
+          icon: <TrendingUp size={16} strokeWidth={1.5} />,
           module: 'fluxo-de-caixa',
         },
       ],
@@ -91,21 +89,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       items: [
         {
           href: '/contas-a-pagar',
-          label: 'Contas a Pagar',
-          icon: <CreditCard size={18} strokeWidth={2.2} />,
+          label: 'Contas a pagar',
+          icon: <CreditCard size={16} strokeWidth={1.5} />,
           badgeCount: kpis.overduePayablesCount > 0 ? kpis.overduePayablesCount : undefined,
           module: 'contas-a-pagar',
         },
         {
           href: '/contas-a-receber',
-          label: 'Contas a Receber',
-          icon: <CircleDollarSign size={18} strokeWidth={2.2} />,
+          label: 'Contas a receber',
+          icon: <CircleDollarSign size={16} strokeWidth={1.5} />,
           module: 'contas-a-receber',
         },
         {
           href: '/conciliacao',
-          label: 'Conciliação Bancária',
-          icon: <Building2 size={18} strokeWidth={2.2} />,
+          label: 'Conciliação bancária',
+          icon: <Building2 size={16} strokeWidth={1.5} />,
           badgeCount:
             (kpis.pendingReconciliationCount || 0) > 0
               ? kpis.pendingReconciliationCount
@@ -115,36 +113,36 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       ],
     },
     {
-      title: 'Operacional & Custos',
+      title: 'Operação e custos',
       items: [
         {
           href: '/estoque',
-          label: 'Estoque de Insumos',
-          icon: <Package size={18} strokeWidth={2.2} />,
+          label: 'Estoque de insumos',
+          icon: <Package size={16} strokeWidth={1.5} />,
           badgeCount: kpis.lowStockCount > 0 ? kpis.lowStockCount : undefined,
           module: 'estoque',
         },
         {
           href: '/custos',
-          label: 'Custo por Talhão',
-          icon: <Sprout size={18} strokeWidth={2.2} />,
+          label: 'Custo por talhão',
+          icon: <Sprout size={16} strokeWidth={1.5} />,
           module: 'custos',
         },
       ],
     },
     {
-      title: 'Contábil & Fiscal',
+      title: 'Contábil e fiscal',
       items: [
         {
           href: '/dre',
-          label: 'DRE Agrícola',
-          icon: <FileSpreadsheet size={18} strokeWidth={2.2} />,
+          label: 'DRE agrícola',
+          icon: <FileSpreadsheet size={16} strokeWidth={1.5} />,
           module: 'dre',
         },
         {
           href: '/lcdpr',
-          label: 'LCDPR (Receita Federal)',
-          icon: <Landmark size={18} strokeWidth={2.2} />,
+          label: 'LCDPR',
+          icon: <Landmark size={16} strokeWidth={1.5} />,
           module: 'lcdpr',
         },
       ],
@@ -154,55 +152,55 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       items: [
         {
           href: '/cadastros',
-          label: 'Cadastros Base',
-          icon: <FolderKanban size={18} strokeWidth={2.2} />,
+          label: 'Cadastros',
+          icon: <FolderKanban size={16} strokeWidth={1.5} />,
           module: 'cadastros',
         },
         {
           href: '/configuracoes',
           label: 'Configurações',
-          icon: <Settings size={18} strokeWidth={2.2} />,
+          icon: <Settings size={16} strokeWidth={1.5} />,
           module: 'configuracoes',
         },
       ],
     },
     {
-      title: 'Atividades Acadêmicas',
+      title: 'Atividades acadêmicas',
       items: [
         {
           href: '/atividades/processador-nf',
-          label: 'Processador de NF (IA)',
-          icon: <Sparkles size={18} strokeWidth={2.2} />,
+          label: 'Leitura de NF',
+          icon: <ScanText size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
         {
           href: '/atividades/pessoas',
           label: 'Pessoas',
-          icon: <Users size={18} strokeWidth={2.2} />,
+          icon: <Users size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
         {
           href: '/atividades/produtos',
-          label: 'Produtos das Notas',
-          icon: <Package size={18} strokeWidth={2.2} />,
+          label: 'Produtos das notas',
+          icon: <Package size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
         {
           href: '/atividades/classificacoes',
           label: 'Classificações',
-          icon: <Tags size={18} strokeWidth={2.2} />,
+          icon: <Tags size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
         {
           href: '/atividades/contas-a-pagar',
-          label: 'Registrar Contas a Pagar',
-          icon: <ArrowUpCircle size={18} strokeWidth={2.2} />,
+          label: 'Registrar contas a pagar',
+          icon: <ArrowUpCircle size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
         {
           href: '/atividades/contas-a-receber',
-          label: 'Registrar Contas a Receber',
-          icon: <ArrowDownCircle size={18} strokeWidth={2.2} />,
+          label: 'Registrar contas a receber',
+          icon: <ArrowDownCircle size={16} strokeWidth={1.5} />,
           module: 'processador-nf',
         },
       ],
@@ -227,140 +225,82 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {isOpen && (
         <div
           className="modal-overlay"
-          style={{ zIndex: 'calc(var(--z-sticky) - 1)', backdropFilter: 'blur(4px)' }}
+          style={{ zIndex: 'calc(var(--z-sticky) - 1)' }}
           onClick={onClose}
         />
       )}
 
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
-        {/* Logo & Mobile Close */}
-        <div className="sidebar__logo" style={{ justifyContent: 'space-between', width: '100%' }}>
-          <div className="flex-row" style={{ gap: 'var(--space-3)', alignItems: 'center' }}>
-            <div className="sidebar__logo-icon">
-              <Tractor size={24} color="#ffffff" strokeWidth={2.2} />
-            </div>
-            <div>
-              <div className="sidebar__logo-text">Farm-Fin</div>
-              <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', fontWeight: '500' }}>
-                Gestão Financeira Agro
-              </div>
-            </div>
+      <aside className={`sidebar ${isOpen ? 'open' : ''}`} aria-label="Navegação">
+        <div className="sidebar__logo" style={{ justifyContent: 'space-between' }}>
+          <div className="flex-row" style={{ gap: 'var(--space-2)' }}>
+            <span className="sidebar__logo-icon" aria-hidden="true">
+              <Sprout size={14} strokeWidth={2} />
+            </span>
+            <span className="sidebar__logo-text">Farm-Fin</span>
           </div>
 
-          {/* Close button on mobile */}
           <button
             type="button"
-            className="hide-desktop"
+            className="header-icon-btn hide-desktop"
             onClick={onClose}
-            aria-label="Fechar Menu Lateral"
-            style={{
-              background: 'var(--bg-surface-2)',
-              border: 'none',
-              borderRadius: 'var(--radius-full)',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              color: 'var(--text-secondary)',
-              boxShadow: 'var(--clay-shadow-xs)',
-              marginLeft: 'auto',
-            }}
+            aria-label="Fechar menu"
           >
-            <X size={18} />
+            <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Mobile Farm & Safra context banner in drawer */}
+        {/* On mobile the header has no room for the safra, so it lives in the drawer */}
         <div
           className="hide-desktop"
           style={{
-            padding: '12px',
-            background: 'var(--bg-surface-1)',
-            borderRadius: 'var(--radius-lg)',
-            boxShadow: 'var(--clay-shadow-xs)',
-            marginBottom: 'var(--space-3)',
-            display: 'flex',
             flexDirection: 'column',
-            gap: '8px',
-            border: '1px solid var(--border-color)',
+            gap: 'var(--space-1)',
+            padding: '0 var(--space-2)',
+            marginBottom: 'var(--space-5)',
           }}
         >
-          <div
-            className="flex-row items-center"
-            style={{
-              gap: '6px',
-              fontSize: '12px',
-              fontWeight: '700',
-              color: 'var(--text-primary)',
-            }}
+          <span style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>
+            {activeFarm?.name || 'Fazenda'}
+          </span>
+          <select
+            id="mobile-drawer-safra-select"
+            value={activeSeasonId}
+            onChange={(e) => setActiveSeasonId(e.target.value)}
+            className="input select"
+            style={{ height: '36px', minHeight: '36px' }}
+            aria-label="Safra"
           >
-            <Home size={14} color="var(--color-primary-600)" />
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {activeFarm?.name || 'Fazenda Principal'}
-            </span>
-          </div>
-          <div className="flex-col" style={{ gap: '4px' }}>
-            <label
-              htmlFor="mobile-drawer-safra-select"
-              style={{
-                fontSize: '11px',
-                fontWeight: '600',
-                color: 'var(--text-secondary)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <Wheat size={13} color="var(--color-secondary-600)" />
-              Safra Ativa:
-            </label>
-            <select
-              id="mobile-drawer-safra-select"
-              value={activeSeasonId}
-              onChange={(e) => setActiveSeasonId(e.target.value)}
-              className="input select"
-              style={{
-                width: '100%',
-                padding: '6px 28px 6px 10px',
-                fontSize: 'var(--text-xs)',
-                height: '34px',
-                background: 'var(--bg-surface-2)',
-                borderColor: 'var(--border-subtle)',
-              }}
-              title="Selecionar Safra Agrícola no Celular"
-            >
-              {seasons.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} {s.isCurrent ? '★' : ''}
-                </option>
-              ))}
-            </select>
-          </div>
+            {seasons.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+                {s.isCurrent ? ' (atual)' : ''}
+              </option>
+            ))}
+          </select>
         </div>
 
-        {/* Navigation Sections */}
-        <div className="flex-col" style={{ gap: 'var(--space-4)' }}>
+        <nav className="sidebar__nav">
           {role === null &&
             Array.from({ length: 4 }).map((_, secIdx) => (
-              <div key={secIdx} className="flex-col" style={{ gap: '8px' }}>
-                <Skeleton variant="text" width="70px" height={10} />
-                {Array.from({ length: secIdx === 0 ? 2 : 2 }).map((_, itemIdx) => (
+              <div key={secIdx} className="sidebar__section">
+                <div style={{ padding: '0 var(--space-2)', marginBottom: 'var(--space-1)' }}>
+                  <Skeleton variant="text" width="64px" height={12} />
+                </div>
+                {Array.from({ length: 2 }).map((_, itemIdx) => (
                   <div
                     key={itemIdx}
-                    className="flex-row items-center"
-                    style={{ gap: '10px', padding: '8px 12px' }}
+                    className="flex-row"
+                    style={{ gap: '10px', height: '32px', padding: '0 var(--space-2)' }}
                   >
-                    <Skeleton variant="circle" width={18} height={18} />
-                    <Skeleton variant="text" width="65%" height={12} />
+                    <Skeleton variant="text" width={16} height={16} />
+                    <Skeleton variant="text" width="60%" height={12} />
                   </div>
                 ))}
               </div>
             ))}
 
           {sections.map((sec) => (
-            <div key={sec.title} className="flex-col" style={{ gap: '2px' }}>
+            <div key={sec.title} className="sidebar__section">
               <div className="sidebar__section-label">{sec.title}</div>
               {sec.items.map((item) => {
                 const isActive = pathname === item.href;
@@ -370,6 +310,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     key={item.href}
                     href={item.href}
                     className={`nav-item ${isActive ? 'active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={onClose}
                   >
                     <span className="nav-item__icon">{item.icon}</span>
@@ -384,7 +325,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       {item.label}
                     </span>
                     {item.badgeCount !== undefined && (
-                      <span className="nav-item__badge" style={{ flexShrink: 0 }}>
+                      <span className="nav-item__badge" aria-label={`${item.badgeCount} pendentes`}>
                         {item.badgeCount}
                       </span>
                     )}
@@ -393,20 +334,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               })}
             </div>
           ))}
-        </div>
+        </nav>
 
-        {/* Footer info */}
         <div
+          className="mono"
           style={{
             marginTop: 'auto',
-            paddingTop: 'var(--space-4)',
-            borderTop: '1px solid rgba(212, 201, 186, 0.4)',
-            fontSize: '11px',
+            padding: 'var(--space-6) var(--space-2) 0',
+            fontSize: 'var(--text-xs)',
             color: 'var(--text-tertiary)',
-            textAlign: 'center',
           }}
         >
-          Farm-Fin v1.0 • Safra 25/26
+          v{buildInfo.version}
+          {activeSeason?.name ? ` · ${activeSeason.name}` : ''}
         </div>
       </aside>
     </>

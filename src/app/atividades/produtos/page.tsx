@@ -23,7 +23,7 @@ const columns: RegistroColumn<ProdutoRow>[] = [
   { key: 'id', header: 'ID', sortValue: (p) => p.id, render: (p) => p.id },
   {
     key: 'descricao',
-    header: 'Produto / Serviço',
+    header: 'Produto / serviço',
     sortValue: (p) => p.descricao,
     render: (p) => <strong>{p.descricao}</strong>,
   },

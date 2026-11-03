@@ -49,7 +49,7 @@ const columns: RegistroColumn<PessoaRow>[] = [
   },
   {
     key: 'razaoSocial',
-    header: 'Razão social / Nome',
+    header: 'Razão social / nome',
     sortValue: (p) => p.razaoSocial,
     render: (p) => <strong>{p.razaoSocial}</strong>,
   },
@@ -144,7 +144,7 @@ export default function PessoasPage() {
         <div className="page-title-group">
           <h1 className="page-title">Pessoas</h1>
           <p className="page-subtitle">
-            Manter Fornecedor, Cliente e Faturado. Cadastros não são excluídos: ficam inativos e
+            Manter fornecedor, cliente e faturado. Cadastros não são excluídos: ficam inativos e
             podem ser reativados.
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function PessoasPage() {
         isOpen={form !== null}
         onClose={() => setForm(null)}
         title={form?.id ? `Editar Pessoa — ID ${form.id}` : 'Nova Pessoa'}
-        subtitle="Formulário de Pessoa"
+        subtitle="Formulário de pessoa"
       >
         {form && (
           <form onSubmit={handleSave} className={styles.formStack}>
@@ -208,7 +208,7 @@ export default function PessoasPage() {
               />
             </div>
             <ClayInput
-              label="Razão social / Nome completo"
+              label="Razão social / nome completo"
               value={form.razaoSocial}
               onChange={(e) => setForm({ ...form, razaoSocial: e.target.value })}
               required

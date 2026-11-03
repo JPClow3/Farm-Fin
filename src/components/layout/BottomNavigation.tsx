@@ -24,31 +24,31 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({ onOpenSideba
     {
       href: '/',
       label: 'Painel',
-      icon: <LayoutDashboard size={20} strokeWidth={2.2} />,
+      icon: <LayoutDashboard size={20} strokeWidth={1.5} />,
       badge: undefined,
     },
     {
       href: '/contas-a-pagar',
-      label: 'A Pagar',
-      icon: <CreditCard size={20} strokeWidth={2.2} />,
+      label: 'A pagar',
+      icon: <CreditCard size={20} strokeWidth={1.5} />,
       badge: kpis.overduePayablesCount > 0 ? kpis.overduePayablesCount : undefined,
     },
     {
       href: '/contas-a-receber',
-      label: 'A Receber',
-      icon: <CircleDollarSign size={20} strokeWidth={2.2} />,
+      label: 'A receber',
+      icon: <CircleDollarSign size={20} strokeWidth={1.5} />,
       badge: undefined,
     },
     {
       href: '/fluxo-de-caixa',
       label: 'Fluxo',
-      icon: <TrendingUp size={20} strokeWidth={2.2} />,
+      icon: <TrendingUp size={20} strokeWidth={1.5} />,
       badge: undefined,
     },
   ];
 
   return (
-    <nav className="bottom-nav" aria-label="Navegação Principal Mobile">
+    <nav className="bottom-nav" aria-label="Navegação principal">
       {navItems.map((item) => {
         const isActive = pathname === item.href;
 
@@ -72,10 +72,10 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({ onOpenSideba
         type="button"
         className="bottom-nav__item"
         onClick={onOpenSidebar}
-        aria-label="Abrir Menu Completo"
+        aria-label="Abrir menu completo"
       >
         <div className="bottom-nav__icon-box">
-          <Menu size={20} strokeWidth={2.2} />
+          <Menu size={20} strokeWidth={1.5} />
         </div>
         <span className="bottom-nav__label">Menu</span>
       </button>

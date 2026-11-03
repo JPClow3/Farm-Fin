@@ -2,11 +2,10 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useFarm } from '../../context/FarmContext';
 import { ClayCard } from '../ui/ClayCard';
-import { ClayButton } from '../ui/ClayButton';
-import { StatusBadge } from '../ui/StatusBadge';
-import { CircleDollarSign, Wheat, Scale, CheckCircle2 } from 'lucide-react';
+import { formatBRL, formatDate, formatNumber } from '../../lib/format';
 
 export const UpcomingReceivablesWidget: React.FC = () => {
   const { activeReceivables } = useFarm();
@@ -18,115 +17,72 @@ export const UpcomingReceivablesWidget: React.FC = () => {
   }, [activeReceivables]);
 
   return (
-    <ClayCard>
+    <ClayCard style={{ height: '100%' }}>
       <div className="card-header">
         <div>
-          <h2 className="card-title">Próximos Recebimentos & Grãos</h2>
-          <p className="card-subtitle">Contratos de venda e entregas com recebimento previsto</p>
+          <h2 className="card-title">Próximos recebimentos</h2>
+          <p className="card-subtitle">Contratos de grãos com recebimento previsto</p>
         </div>
-        <Link href="/contas-a-receber">
-          <ClayButton variant="ghost" size="sm">
-            Ver Todos ({activeReceivables?.length || 0})
-          </ClayButton>
+        <Link
+          href="/contas-a-receber"
+          className="flex-row"
+          style={{ gap: 'var(--space-1)', fontSize: 'var(--text-sm)', flexShrink: 0 }}
+        >
+          Todos <span className="mono">{activeReceivables?.length || 0}</span>
+          <ArrowRight size={14} strokeWidth={1.5} />
         </Link>
       </div>
 
-      <div className="flex-col" style={{ gap: 'var(--space-3)' }}>
-        {upcomingReceivables.length === 0 ? (
-          <p
-            style={{
-              color: 'var(--text-tertiary)',
-              fontSize: 'var(--text-sm)',
-              textAlign: 'center',
-              padding: 'var(--space-6)',
-            }}
-          >
-            Nenhum recebimento pendente para esta safra/período.
-          </p>
-        ) : (
-          upcomingReceivables.map((item) => (
-            <div
+      {upcomingReceivables.length === 0 ? (
+        <p
+          style={{
+            color: 'var(--text-tertiary)',
+            fontSize: 'var(--text-sm)',
+            textAlign: 'center',
+            padding: 'var(--space-6)',
+          }}
+        >
+          Nenhum recebimento pendente na safra
+        </p>
+      ) : (
+        <ul style={{ listStyle: 'none' }}>
+          {upcomingReceivables.map((item, idx) => (
+            <li
               key={item.id}
-              className="flex-between flex-wrap"
+              className="flex-between"
               style={{
-                padding: 'var(--space-3) var(--space-4)',
-                background: 'var(--bg-surface-2)',
-                borderRadius: 'var(--radius-lg)',
-                gap: '12px',
+                gap: 'var(--space-3)',
+                padding: 'var(--space-3) 0',
+                borderTop: idx === 0 ? 'none' : '1px solid var(--hairline)',
               }}
             >
-              <div className="flex-col" style={{ gap: '2px', minWidth: 0, flex: 1 }}>
-                <span
-                  style={{
-                    fontWeight: '600',
-                    fontSize: 'var(--text-sm)',
-                    color: 'var(--text-primary)',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
-                >
-                  {item.description}
-                </span>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="truncate-1" style={{ fontWeight: 500 }}>
+                  {item.customerName}
+                </div>
                 <div
-                  className="flex-row"
-                  style={{
-                    gap: '8px',
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--text-tertiary)',
-                  }}
+                  className="truncate-1"
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}
                 >
-                  <span
-                    style={{
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {item.customerName}
-                  </span>
-                  <span>•</span>
-                  <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
-                    Vence em: {item.dueDate}
-                  </span>
-                  {item.contractType && (
-                    <>
-                      <span>•</span>
-                      <span className="badge badge--primary" style={{ fontSize: '10px' }}>
-                        {item.contractType}
-                      </span>
-                    </>
-                  )}
+                  {item.contractType ? `${item.contractType} · ` : ''}vence{' '}
+                  <span className="mono">{formatDate(item.dueDate)}</span>
                 </div>
               </div>
-
-              <div className="flex-row" style={{ gap: '12px', flexShrink: 0 }}>
-                <div style={{ textAlign: 'right' }}>
-                  <div
-                    className="td-money"
-                    style={{
-                      color: 'var(--color-primary-700)',
-                      fontSize: 'var(--text-sm)',
-                      fontWeight: '700',
-                    }}
-                  >
-                    R$ {item.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                  </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                    {(item.bagsQuantity || 0).toLocaleString('pt-BR')} sc • R${' '}
-                    {item.unitPrice?.toFixed(2) || '0.00'}/sc
-                  </div>
+              <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                <div className="mono" style={{ fontWeight: 500 }}>
+                  {formatBRL(item.totalAmount)}
                 </div>
-                <Link href="/contas-a-receber">
-                  <ClayButton variant="ghost" size="sm">
-                    Detalhes
-                  </ClayButton>
-                </Link>
+                <div
+                  className="mono"
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}
+                >
+                  {formatNumber(item.bagsQuantity)} sc × {formatBRL(item.unitPrice)}
+                </div>
               </div>
-            </div>
-          ))
-        )}
-      </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </ClayCard>
   );
 };

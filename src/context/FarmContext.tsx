@@ -414,7 +414,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         type: 'proximos_30_dias',
         startDate: today,
         endDate: future,
-        label: 'Próximos 30 Dias',
+        label: 'Próximos 30 dias',
       };
     }
 
@@ -648,7 +648,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setPayables((prev) => prev.filter((p) => p.id !== tempId));
         addToast({
           type: 'danger',
-          title: 'Erro ao Lançar Conta',
+          title: 'Erro ao lançar conta',
           message: 'Não foi possível salvar o lançamento. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => addPayable(data) },
         });
@@ -679,7 +679,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Salvar',
+          title: 'Erro ao salvar',
           message: 'Não foi possível salvar as alterações da conta. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => updatePayable(id, data) },
         });
@@ -716,7 +716,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Aprovar',
+          title: 'Erro ao aprovar',
           message: 'Não foi possível aprovar a conta. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => approvePayable(id, approverName) },
         });
@@ -755,7 +755,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Rejeitar',
+          title: 'Erro ao rejeitar',
           message: 'Não foi possível rejeitar a conta. Tente novamente.',
           action: {
             label: 'Tentar novamente',
@@ -817,7 +817,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Registrar Pagamento',
+          title: 'Erro ao registrar pagamento',
           message: 'A baixa não pôde ser confirmada no banco. Tente novamente.',
           action: {
             label: 'Tentar novamente',
@@ -853,7 +853,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Excluir',
+          title: 'Erro ao excluir',
           message: 'Não foi possível excluir o lançamento. Tente novamente.',
         });
         throw err;
@@ -873,7 +873,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setReceivables((prev) => prev.filter((r) => r.id !== tempId));
         addToast({
           type: 'danger',
-          title: 'Erro ao Lançar Recebimento',
+          title: 'Erro ao lançar recebimento',
           message: 'Não foi possível salvar o contrato. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => addReceivable(data) },
         });
@@ -904,7 +904,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Salvar',
+          title: 'Erro ao salvar',
           message: 'Não foi possível salvar as alterações do contrato. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => updateReceivable(id, data) },
         });
@@ -965,7 +965,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Confirmar Recebimento',
+          title: 'Erro ao confirmar recebimento',
           message: 'O crédito não pôde ser confirmado no banco. Tente novamente.',
           action: {
             label: 'Tentar novamente',
@@ -1001,7 +1001,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Excluir',
+          title: 'Erro ao excluir',
           message: 'Não foi possível excluir o recebimento. Tente novamente.',
         });
         throw err;
@@ -1038,7 +1038,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Fixar Preço',
+          title: 'Erro ao fixar preço',
           message: 'Não foi possível confirmar a fixação de preço. Tente novamente.',
           action: {
             label: 'Tentar novamente',
@@ -1111,7 +1111,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Liquidar Barter',
+          title: 'Erro ao liquidar barter',
           message: 'Não foi possível confirmar a liquidação da operação. Tente novamente.',
           action: {
             label: 'Tentar novamente',
@@ -1164,7 +1164,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         );
         addToast({
           type: 'danger',
-          title: 'Erro ao Vincular',
+          title: 'Erro ao vincular',
           message: 'Não foi possível vincular o contrato barter. Tente novamente.',
         });
         throw err;
@@ -1247,7 +1247,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setStockMovements((prev) => prev.filter((m) => m.id !== tempMovementId));
           addToast({
             type: 'danger',
-            title: 'Erro ao Registrar Entrada',
+            title: 'Erro ao registrar entrada',
             message: 'Não foi possível salvar a entrada de estoque. Tente novamente.',
             action: { label: 'Tentar novamente', onClick: () => addStockItem(item) },
           });
@@ -1285,7 +1285,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setStockMovements((prev) => prev.filter((m) => m.id !== tempMovementId));
           addToast({
             type: 'danger',
-            title: 'Erro ao Cadastrar Insumo',
+            title: 'Erro ao cadastrar insumo',
             message: 'Não foi possível salvar o novo insumo. Tente novamente.',
             action: { label: 'Tentar novamente', onClick: () => addStockItem(item) },
           });
@@ -1330,7 +1330,7 @@ export const FarmProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         addToast({
           type: 'danger',
-          title: 'Erro ao Registrar Movimentação',
+          title: 'Erro ao registrar movimentação',
           message: 'Não foi possível salvar a movimentação de estoque. Tente novamente.',
           action: { label: 'Tentar novamente', onClick: () => addStockMovement(movement) },
         });

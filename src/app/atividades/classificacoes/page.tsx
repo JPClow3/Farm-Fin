@@ -31,7 +31,7 @@ interface FormState {
 }
 
 const TIPO_OPTIONS = [
-  { value: 'DESPESA', label: 'Tipo de Despesa' },
+  { value: 'DESPESA', label: 'Tipo de despesa' },
   { value: 'RECEITA', label: 'Tipo de Receita' },
 ];
 
@@ -155,7 +155,7 @@ export default function ClassificacoesPage() {
         isOpen={form !== null}
         onClose={() => setForm(null)}
         title={form?.id ? `Editar Classificação — ID ${form.id}` : 'Nova Classificação'}
-        subtitle="Formulário de Classificação"
+        subtitle="Formulário de classificação"
       >
         {form && (
           <form onSubmit={handleSave} className={styles.formStack}>

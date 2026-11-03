@@ -188,7 +188,7 @@ function RegisterForm() {
       };
       localStorage.setItem('farmfin_active_user', JSON.stringify(activeUser));
 
-      setSuccessMessage('Conta criada com sucesso! Inicializando ambiente...');
+      setSuccessMessage('Conta criada. Preparando o ambiente…');
 
       setTimeout(() => {
         router.push('/');
@@ -245,7 +245,7 @@ function RegisterForm() {
             margin: 0,
           }}
         >
-          Criar Conta no Farm-Fin
+          Criar conta no Farm-Fin
         </h1>
         <p
           style={{
@@ -310,7 +310,7 @@ function RegisterForm() {
       >
         {/* Name */}
         <ClayInput
-          label="Nome Completo"
+          label="Nome completo"
           placeholder="Ex: Carlos Eduardo"
           value={name}
           onChange={(e) => {
@@ -324,7 +324,7 @@ function RegisterForm() {
 
         {/* Username */}
         <ClayInput
-          label="Nome de Usuário (login)"
+          label="Nome de usuário (login)"
           placeholder="Ex: carlos.silva"
           value={username}
           onChange={(e) => {
@@ -342,7 +342,7 @@ function RegisterForm() {
 
         {/* Email */}
         <ClayInput
-          label="E-mail de Acesso"
+          label="E-mail de acesso"
           type="email"
           placeholder="carlos@fazendasantaclara.com.br"
           value={email}
@@ -358,7 +358,7 @@ function RegisterForm() {
 
         {/* Farm / Organization Name */}
         <ClayInput
-          label="Nome da Fazenda / Propriedade"
+          label="Nome da fazenda / propriedade"
           placeholder="Ex: Fazenda Santa Clara"
           value={organizationName}
           onChange={(e) => {
@@ -376,7 +376,7 @@ function RegisterForm() {
             className="input-label"
             style={{ display: 'block', marginBottom: 'var(--space-2)' }}
           >
-            Perfil de Acesso Inicial (RBAC)
+            Perfil de acesso inicial (RBAC)
           </label>
           <div
             style={{
@@ -386,8 +386,8 @@ function RegisterForm() {
             }}
           >
             {[
-              { id: 'Produtor', label: 'Produtor Rural', icon: UserCheck, desc: 'Acesso total' },
-              { id: 'Gestor', label: 'Gestor Fazenda', icon: Tractor, desc: 'Operações e safras' },
+              { id: 'Produtor', label: 'Produtor rural', icon: UserCheck, desc: 'Acesso total' },
+              { id: 'Gestor', label: 'Gestor fazenda', icon: Tractor, desc: 'Operações e safras' },
               { id: 'Financeiro', label: 'Financeiro', icon: CreditCard, desc: 'Contas e caixa' },
               { id: 'Contador', label: 'Contador', icon: FileSpreadsheet, desc: 'Fiscal e DRE' },
             ].map((item) => {
@@ -417,7 +417,8 @@ function RegisterForm() {
                     background: isSelected ? 'var(--color-primary-50)' : 'var(--bg-surface-2)',
                     boxShadow: isSelected ? 'var(--clay-shadow-xs)' : 'none',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)',
+                    transition:
+                      'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast)',
                   }}
                 >
                   <IconComp
@@ -473,7 +474,7 @@ function RegisterForm() {
           />
 
           <ClayInput
-            label="Confirmar Senha"
+            label="Confirmar senha"
             type="password"
             placeholder="Repita a senha"
             value={confirmPassword}
@@ -570,7 +571,7 @@ function RegisterForm() {
             gap: 'var(--space-1)',
           }}
         >
-          <span>Fazer Login</span>
+          <span>Fazer login</span>
           <ArrowRight size={14} />
         </Link>
       </div>
@@ -584,7 +585,7 @@ function RegisterForm() {
           color: 'var(--text-tertiary)',
         }}
       >
-        Neon Auth (Better Auth) • Isolamento por Tenant • PostgreSQL Serverless
+        Neon Auth (Better Auth) • isolamento por tenant • PostgreSQL serverless
       </div>
     </ClayCard>
   );

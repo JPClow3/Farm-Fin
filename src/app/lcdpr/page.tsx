@@ -86,7 +86,7 @@ export default function LcdprPage() {
       if (!txt) {
         addToast({
           type: 'warning',
-          title: 'Nada para Gerar',
+          title: 'Nada para gerar',
           message: 'Não há lançamentos suficientes para gerar o arquivo LCDPR.',
         });
         return;
@@ -104,7 +104,7 @@ export default function LcdprPage() {
 
       addToast({
         type: 'success',
-        title: 'Arquivo LCDPR Gerado!',
+        title: 'Arquivo LCDPR gerado',
         message:
           'Arquivo .txt gerado com sucesso em conformidade com a Receita Federal do Brasil (Layout 1.3).',
       });
@@ -112,7 +112,7 @@ export default function LcdprPage() {
       console.error('Failed to generate LCDPR download:', err);
       addToast({
         type: 'danger',
-        title: 'Erro ao Gerar Arquivo',
+        title: 'Erro ao gerar arquivo',
         message: 'Não foi possível gerar o arquivo LCDPR (.txt).',
       });
     } finally {
@@ -129,16 +129,16 @@ export default function LcdprPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Livro Caixa Digital do Produtor Rural (LCDPR)</h1>
+          <h1 className="page-title">Livro caixa digital do produtor rural (LCDPR)</h1>
           <p className="page-subtitle">
-            Conformidade fiscal com a Receita Federal do Brasil (Layout Oficial 1.3 para e-CAC) com
+            Conformidade fiscal com a Receita Federal do Brasil (layout oficial 1.3 para e-CAC) com
             apuração direta do banco de dados
           </p>
         </div>
         <div className="flex-row flex-wrap" style={{ gap: 'var(--space-2)' }}>
           <ClayButton variant="ghost" onClick={() => setIsPreviewModalOpen(true)}>
             <FileCode2 size={15} style={{ marginRight: '6px' }} />
-            Visualizar Layout .TXT
+            Visualizar layout .TXT
           </ClayButton>
           <ClayButton
             variant="primary"
@@ -147,7 +147,7 @@ export default function LcdprPage() {
             disabled={isLoading}
           >
             <Download size={15} style={{ marginRight: '6px' }} />
-            Baixar Arquivo LCDPR (.txt)
+            Baixar arquivo LCDPR (.txt)
           </ClayButton>
         </div>
       </div>
@@ -168,12 +168,12 @@ export default function LcdprPage() {
         <div>
           <div
             style={{
-              fontWeight: 'bold',
+              fontWeight: 600,
               fontSize: 'var(--text-base)',
               color: 'var(--color-primary-900)',
             }}
           >
-            Obrigatoriedade e Conformidade Fiscal
+            Obrigatoriedade e conformidade fiscal
           </div>
           <div
             style={{
@@ -192,7 +192,7 @@ export default function LcdprPage() {
       <div className="grid-3">
         <KpiCard
           loading={isLoading}
-          label="Total de Receitas da Atividade Rural"
+          label="Total de receitas da atividade rural"
           value={`R$ ${totalReceitas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CircleDollarSign size={20} />}
           iconColor="green"
@@ -200,7 +200,7 @@ export default function LcdprPage() {
         />
         <KpiCard
           loading={isLoading}
-          label="Total de Despesas (Custeio e Investimento)"
+          label="Total de despesas (custeio e investimento)"
           value={`R$ ${totalDespesas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CreditCard size={20} />}
           iconColor="red"
@@ -208,7 +208,7 @@ export default function LcdprPage() {
         />
         <KpiCard
           loading={isLoading}
-          label="Resultado Líquido Apurado no Livro Caixa"
+          label="Resultado líquido apurado no livro caixa"
           value={`R$ ${saldoFiscal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<BarChart3 size={20} />}
           iconColor="blue"
@@ -220,7 +220,7 @@ export default function LcdprPage() {
       <ClayCard>
         <div className="card-header">
           <div>
-            <h2 className="card-title">Cadastro dos Imóveis Rurais (Registro 0030)</h2>
+            <h2 className="card-title">Cadastro dos imóveis rurais (registro 0030)</h2>
             <p className="card-subtitle">Identificação cadastral com SNCR, CAFIR e CAR</p>
           </div>
         </div>
@@ -234,7 +234,7 @@ export default function LcdprPage() {
           }}
         >
           <div className="flex-col" style={{ gap: '2px' }}>
-            <div style={{ fontWeight: 'bold', fontSize: 'var(--text-base)' }}>
+            <div style={{ fontWeight: 600, fontSize: 'var(--text-base)' }}>
               Cód 001 — {activeFarm?.name || 'Fazenda'}
             </div>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
@@ -255,7 +255,7 @@ export default function LcdprPage() {
       <ClayCard>
         <div className="card-header">
           <div>
-            <h2 className="card-title">Lançamentos do Livro Caixa (Registro Q100)</h2>
+            <h2 className="card-title">Lançamentos do livro caixa (registro Q100)</h2>
             <p className="card-subtitle">
               Classificação padronizada por documento, participante e tipo de despesa
             </p>
@@ -275,7 +275,7 @@ export default function LcdprPage() {
         ) : entries.length === 0 ? (
           <EmptyState
             title="Nenhum lançamento registrado em 2026"
-            description="Ainda não há contas pagas ou recebidas classificadas para o Livro Caixa Digital deste ano."
+            description="Ainda não há contas pagas ou recebidas classificadas para o livro caixa digital deste ano."
           />
         ) : (
         <div className="clay-table-wrapper">
@@ -283,9 +283,9 @@ export default function LcdprPage() {
             <thead>
               <tr>
                 <th>Data</th>
-                <th>Tipo / Doc</th>
-                <th>Histórico do Lançamento</th>
-                <th>Participante / Doc</th>
+                <th>Tipo / doc</th>
+                <th>Histórico do lançamento</th>
+                <th>Participante / doc</th>
                 <th>Classificação RFB</th>
                 <th style={{ textAlign: 'right' }}>Valor (R$)</th>
                 <th style={{ textAlign: 'center' }}>E/S</th>
@@ -320,7 +320,7 @@ export default function LcdprPage() {
                     <div
                       style={{
                         fontSize: '10px',
-                        fontFamily: 'monospace',
+                        fontFamily: 'var(--font-mono)',
                         color: 'var(--text-tertiary)',
                       }}
                     >
@@ -366,7 +366,7 @@ export default function LcdprPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setIsPreviewModalOpen(false)}
-          title="Prévia do Arquivo LCDPR (Layout 1.3)"
+          title="Prévia do arquivo LCDPR (layout 1.3)"
           subtitle="Formato oficial delimitado por pipes (|) para validação no PVA da Receita Federal"
           maxWidth="700px"
         >
@@ -379,7 +379,7 @@ export default function LcdprPage() {
                 borderRadius: 'var(--radius-md)',
                 fontSize: '12px',
                 lineHeight: 1.6,
-                fontFamily: 'monospace',
+                fontFamily: 'var(--font-mono)',
                 overflowX: 'auto',
                 maxHeight: '340px',
               }}
@@ -392,7 +392,7 @@ export default function LcdprPage() {
                 Fechar
               </ClayButton>
               <ClayButton variant="primary" onClick={handleDownloadTxt}>
-                📥 Baixar Arquivo .TXT
+                Baixar arquivo .txt
               </ClayButton>
             </div>
           </div>

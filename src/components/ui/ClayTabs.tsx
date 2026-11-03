@@ -44,7 +44,7 @@ export const ClayTabs: React.FC<ClayTabsProps> = ({
                     borderRadius: 'var(--radius-full)',
                     background: isActive ? 'var(--color-primary-100)' : 'var(--color-neutral-300)',
                     color: isActive ? 'var(--color-primary-800)' : 'var(--text-secondary)',
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                   }}
                 >
                   {tab.count}

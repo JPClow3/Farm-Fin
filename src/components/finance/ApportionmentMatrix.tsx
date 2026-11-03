@@ -22,7 +22,7 @@ import {
   Plus,
   Trash2,
   HelpCircle,
-  Sparkles,
+  ScanText,
   Layers,
 } from 'lucide-react';
 
@@ -129,7 +129,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
     setIsAddingExpense(false);
     addToast({
       type: 'success',
-      title: 'Despesa Indireta Adicionada',
+      title: 'Despesa indireta adicionada',
       message: `${newExpenseDesc} incluída no motor de rateio.`,
     });
   };
@@ -138,7 +138,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
     setOverheadItems((prev) => prev.filter((i) => i.id !== itemId));
     addToast({
       type: 'info',
-      title: 'Despesa Removida',
+      title: 'Despesa removida',
       message: 'Item excluído do rateio.',
     });
   };
@@ -157,7 +157,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
       }
       addToast({
         type: 'success',
-        title: 'Rateio Aplicado com Sucesso!',
+        title: 'Rateio aplicado com sucesso',
         message: `R$ ${calculationResult.totalOverheadAmount.toLocaleString('pt-BR')} distribuídos entre ${calculationResult.allocations.length} talhões via critério "${getMethodLabel(method)}".`,
       });
     }
@@ -190,7 +190,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
       <ClayCard>
         <div className="card-header">
           <div>
-            <h2 className="card-title">Critério de Rateio de Custos Fixos & Indiretos</h2>
+            <h2 className="card-title">Critério de rateio de custos fixos & indiretos</h2>
             <p className="card-subtitle">
               Escolha a base agronômica para alocação dos custos gerais e administrativos da fazenda
             </p>
@@ -213,8 +213,8 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             }}
           >
             <div className="flex-between" style={{ marginBottom: '8px' }}>
-              <span style={{ fontWeight: '700', fontSize: 'var(--text-sm)' }}>
-                🌾 Área Plantada (ha)
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                Área plantada (ha)
               </span>
               {method === 'planted_area' && <span className="badge badge--primary">Ativo</span>}
             </div>
@@ -238,9 +238,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             }}
           >
             <div className="flex-between" style={{ marginBottom: '8px' }}>
-              <span style={{ fontWeight: '700', fontSize: 'var(--text-sm)' }}>
-                ⚖️ Divisão Igual
-              </span>
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>Divisão igual</span>
               {method === 'equal_split' && <span className="badge badge--primary">Ativo</span>}
             </div>
             <p style={{ fontSize: '11px', color: 'var(--text-secondary)', margin: 0 }}>
@@ -263,7 +261,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             }}
           >
             <div className="flex-between" style={{ marginBottom: '8px' }}>
-              <span style={{ fontWeight: '700', fontSize: 'var(--text-sm)' }}>💰 Custo Direto</span>
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>Custo direto</span>
               {method === 'direct_cost' && <span className="badge badge--primary">Ativo</span>}
             </div>
             <p style={{ fontSize: '11px', color: 'var(--text-secondary)', margin: 0 }}>
@@ -286,8 +284,8 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             }}
           >
             <div className="flex-between" style={{ marginBottom: '8px' }}>
-              <span style={{ fontWeight: '700', fontSize: 'var(--text-sm)' }}>
-                📦 Volume de Produção (sc)
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                Volume de produção (sc)
               </span>
               {method === 'production_volume' && (
                 <span className="badge badge--primary">Ativo</span>
@@ -313,9 +311,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             }}
           >
             <div className="flex-between" style={{ marginBottom: '8px' }}>
-              <span style={{ fontWeight: '700', fontSize: 'var(--text-sm)' }}>
-                ✍️ Percentual Manual
-              </span>
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>Percentual manual</span>
               {method === 'custom_percentage' && (
                 <span className="badge badge--primary">Ativo</span>
               )}
@@ -334,7 +330,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
           style={{ flexWrap: 'wrap', gap: 'var(--space-2)' }}
         >
           <div>
-            <h2 className="card-title">Despesas Fixas & Indiretas Elegíveis (Overhead Pool)</h2>
+            <h2 className="card-title">Despesas fixas & indiretas elegíveis (overhead pool)</h2>
             <p className="card-subtitle">
               Selecione ou adicione contas gerais da fazenda a serem apportionadas no rateio
             </p>
@@ -345,7 +341,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             onClick={() => setIsAddingExpense(!isAddingExpense)}
           >
             <Plus size={14} style={{ marginRight: '4px' }} />
-            Adicionar Despesa Indireta
+            Adicionar despesa indireta
           </ClayButton>
         </div>
 
@@ -362,8 +358,8 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
               gap: 'var(--space-3)',
             }}
           >
-            <h4 style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}>
-              Nova Despesa Fixa para Rateio
+            <h4 style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+              Nova despesa fixa para rateio
             </h4>
             <div className="grid-3">
               <ClayInput
@@ -395,7 +391,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" size="sm" variant="primary">
-                Incluir no Rateio
+                Incluir no rateio
               </ClayButton>
             </div>
           </form>
@@ -406,9 +402,9 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             <thead>
               <tr>
                 <th style={{ width: '40px', textAlign: 'center' }}>Incluir</th>
-                <th>Descrição da Despesa</th>
+                <th>Descrição da despesa</th>
                 <th>Categoria</th>
-                <th>Fornecedor / Beneficiário</th>
+                <th>Fornecedor / beneficiário</th>
                 <th style={{ textAlign: 'right' }}>Valor (R$)</th>
                 <th style={{ width: '50px', textAlign: 'center' }}>Ações</th>
               </tr>
@@ -441,7 +437,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                   <td style={{ color: 'var(--text-secondary)' }}>
                     {item.supplierName || 'Geral da Fazenda'}
                   </td>
-                  <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                  <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                     R$ {Number(item.amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </td>
                   <td style={{ textAlign: 'center' }}>
@@ -486,7 +482,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             <div
               style={{
                 fontSize: 'var(--text-lg)',
-                fontWeight: 'bold',
+                fontWeight: 600,
                 color: 'var(--color-primary-700)',
               }}
             >
@@ -497,7 +493,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
               Custo Médio de Overhead por Hectare:
             </span>
-            <div style={{ fontSize: 'var(--text-lg)', fontWeight: 'bold' }}>
+            <div style={{ fontSize: 'var(--text-lg)', fontWeight: 600 }}>
               R$ {calculationResult?.summary?.avgOverheadCostPerHa?.toFixed(2) || '0.00'} / ha
             </div>
           </div>
@@ -519,7 +515,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
             </div>
             <ClayButton variant="primary" onClick={handleApplyRateio}>
               <CheckCircle2 size={15} style={{ marginRight: '6px' }} />
-              Aplicar Rateio à Safra
+              Aplicar rateio à safra
             </ClayButton>
           </div>
 
@@ -530,11 +526,11 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                   <th>Talhão</th>
                   <th>Área (ha)</th>
                   <th>Cultura</th>
-                  <th style={{ textAlign: 'right' }}>Custos Diretos (R$)</th>
+                  <th style={{ textAlign: 'right' }}>Custos diretos (R$)</th>
                   <th style={{ textAlign: 'center' }}>% do Rateio</th>
-                  <th style={{ textAlign: 'right' }}>Overhead Alocado (R$)</th>
-                  <th style={{ textAlign: 'right' }}>Custo Final Total (R$)</th>
-                  <th style={{ textAlign: 'right' }}>Custo Final / ha</th>
+                  <th style={{ textAlign: 'right' }}>Overhead alocado (R$)</th>
+                  <th style={{ textAlign: 'right' }}>Custo final total (R$)</th>
+                  <th style={{ textAlign: 'right' }}>Custo final / ha</th>
                 </tr>
               </thead>
               <tbody>
@@ -567,13 +563,17 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                             borderRadius: '4px',
                             border: '1px solid var(--color-primary-400)',
                             fontSize: '12px',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                           }}
                         />
                       ) : (
                         <div className="flex-col" style={{ gap: '2px', alignItems: 'center' }}>
-                          <span style={{ fontWeight: 'bold', fontSize: '11px' }}>
-                            {alloc.allocationPercentage.toFixed(1)}%
+                          <span style={{ fontWeight: 600, fontSize: '11px' }}>
+                            {alloc.allocationPercentage.toLocaleString('pt-BR', {
+                              minimumFractionDigits: 1,
+                              maximumFractionDigits: 1,
+                            })}
+                            %
                           </span>
                           <div className="progress" style={{ width: '80px', height: '6px' }}>
                             <div
@@ -599,7 +599,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                         minimumFractionDigits: 2,
                       })}
                     </td>
-                    <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                    <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                       R${' '}
                       {alloc.finalTotalCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
@@ -607,7 +607,7 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                       className="td-money"
                       style={{
                         textAlign: 'right',
-                        fontWeight: 'bold',
+                        fontWeight: 600,
                         color:
                           alloc.finalTotalCostPerHa > 1200
                             ? 'var(--color-secondary-600)'
@@ -620,8 +620,8 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ background: 'var(--bg-surface-2)', fontWeight: 'bold' }}>
-                  <td>Total Geral</td>
+                <tr style={{ background: 'var(--bg-surface-2)', fontWeight: 600 }}>
+                  <td>Total geral</td>
                   <td>{calculationResult.summary.totalArea} ha</td>
                   <td>-</td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
@@ -650,7 +650,12 @@ export const ApportionmentMatrix: React.FC<ApportionmentMatrixProps> = ({
                     className="td-money"
                     style={{ textAlign: 'right', color: 'var(--color-primary-700)' }}
                   >
-                    R$ {calculationResult.summary.avgFinalCostPerHa.toFixed(2)}/ha
+                    R${' '}
+                    {calculationResult.summary.avgFinalCostPerHa.toLocaleString('pt-BR', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                    /ha
                   </td>
                 </tr>
               </tfoot>

@@ -44,6 +44,7 @@ import {
   ListFilter,
   Repeat,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 export default function ContasAReceberPage() {
   const moduleAllowed = useModuleGuard('contas-a-receber');
@@ -281,7 +282,7 @@ export default function ContasAReceberPage() {
 
       addToast({
         type: 'success',
-        title: 'Venda / Contrato Registrado!',
+        title: 'Venda / contrato registrado',
         message: `Contrato de R$ ${totalCalc.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}${recMsg} com ${selectedCust?.name || 'Cliente'} persistido com sucesso.`,
       });
 
@@ -293,7 +294,7 @@ export default function ContasAReceberPage() {
       console.error(err);
       addToast({
         type: 'error',
-        title: 'Erro ao Salvar Contrato',
+        title: 'Erro ao salvar contrato',
         message: 'Não foi possível cadastrar o contrato no banco de dados. Tente novamente.',
       });
     } finally {
@@ -368,7 +369,7 @@ export default function ContasAReceberPage() {
 
       addToast({
         type: 'success',
-        title: 'Contrato Atualizado!',
+        title: 'Contrato atualizado',
         message: `Alterações em "${editDescription}" salvas com sucesso.`,
       });
 
@@ -377,7 +378,7 @@ export default function ContasAReceberPage() {
       console.error(err);
       addToast({
         type: 'error',
-        title: 'Erro ao Atualizar',
+        title: 'Erro ao atualizar',
         message: 'Não foi possível salvar as alterações no banco de dados. Tente novamente.',
       });
     } finally {
@@ -393,7 +394,7 @@ export default function ContasAReceberPage() {
     if (parsedPrice <= 0) {
       addToast({
         type: 'warning',
-        title: 'Preço Inválido',
+        title: 'Preço inválido',
         message: 'Informe um preço fixado maior que zero.',
       });
       return;
@@ -405,8 +406,8 @@ export default function ContasAReceberPage() {
 
       addToast({
         type: 'success',
-        title: 'Preço Fixado com Sucesso!',
-        message: `Contrato fixado a R$ ${parsedPrice.toFixed(2)}/${fixingPriceItem.commodityUnit || 'sc'}. Receita consolidada!`,
+        title: 'Preço fixado com sucesso',
+        message: `Contrato fixado a R$ ${parsedPrice.toFixed(2)}/${fixingPriceItem.commodityUnit || 'sc'}. Receita consolidada`,
       });
 
       setFixingPriceItem(null);
@@ -431,7 +432,7 @@ export default function ContasAReceberPage() {
 
       addToast({
         type: 'success',
-        title: 'Operação Barter Liquidada!',
+        title: 'Operação barter liquidada',
         message: `Entrega física confirmada e contas a pagar vinculado compensado automaticamente.`,
       });
 
@@ -453,7 +454,7 @@ export default function ContasAReceberPage() {
 
       addToast({
         type: 'success',
-        title: 'Recebimento Confirmado!',
+        title: 'Recebimento confirmado',
         message: `Crédito de R$ ${receivingItem.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} liquidado com sucesso.`,
       });
 
@@ -466,7 +467,7 @@ export default function ContasAReceberPage() {
   const columns: Column<Receivable>[] = [
     {
       key: 'description',
-      header: 'Contrato / Identificação',
+      header: 'Contrato / identificação',
       render: (row) => {
         const linkedPayable = activePayables.find((p) => p.id === row.linkedPayableId);
         return (
@@ -479,8 +480,8 @@ export default function ContasAReceberPage() {
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: '700',
-                    background: '#e0f2fe',
+                    fontWeight: 600,
+                    background: 'var(--color-info-light)',
                     color: '#0369a1',
                     padding: '2px 6px',
                     borderRadius: '4px',
@@ -502,9 +503,9 @@ export default function ContasAReceberPage() {
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: '700',
-                    background: '#fef3c7',
-                    color: '#b45309',
+                    fontWeight: 600,
+                    background: 'var(--color-warning-light)',
+                    color: 'var(--color-warning)',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     display: 'inline-flex',
@@ -519,8 +520,8 @@ export default function ContasAReceberPage() {
                   style={{
                     fontSize: '10px',
                     fontWeight: '600',
-                    background: '#ecfdf5',
-                    color: '#047857',
+                    background: 'var(--color-success-light)',
+                    color: 'var(--color-success-dark)',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     display: 'inline-flex',
@@ -536,9 +537,9 @@ export default function ContasAReceberPage() {
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: '700',
-                    background: '#ede9fe',
-                    color: '#5b21b6',
+                    fontWeight: 600,
+                    background: 'var(--bg-surface-2)',
+                    color: 'var(--text-secondary)',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     display: 'inline-flex',
@@ -577,14 +578,14 @@ export default function ContasAReceberPage() {
     },
     {
       key: 'customerName',
-      header: 'Comprador / Trading',
+      header: 'Comprador / trading',
       render: (row) => (
         <span style={{ fontWeight: '500', color: 'var(--text-primary)' }}>{row.customerName}</span>
       ),
     },
     {
       key: 'volume',
-      header: 'Volume Negociado / Cotação',
+      header: 'Volume negociado / cotação',
       render: (row) => {
         const unit = row.commodityUnit || 'sc';
         const displayQty = row.quantity || row.bagsQuantity;
@@ -593,7 +594,7 @@ export default function ContasAReceberPage() {
         return (
           <div className="flex-col" style={{ gap: '2px' }}>
             <div className="flex-row items-center" style={{ gap: '4px' }}>
-              <span style={{ fontWeight: 'bold', fontSize: 'var(--text-xs)' }}>
+              <span style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>
                 {displayQty.toLocaleString('pt-BR')} {unit} ({row.crop})
               </span>
               {isTon && (
@@ -611,23 +612,23 @@ export default function ContasAReceberPage() {
     },
     {
       key: 'dueDate',
-      header: 'Data Prevista',
-      render: (row) => <span className="td-date">{row.dueDate}</span>,
+      header: 'Data prevista',
+      render: (row) => <span className="td-date">{formatDate(row.dueDate)}</span>,
     },
     {
       key: 'totalAmount',
-      header: 'Valor Total',
+      header: 'Valor total',
       align: 'right',
       render: (row) => (
         <div className="flex-col" style={{ alignItems: 'flex-end', gap: '2px' }}>
           <span
             className="td-money"
-            style={{ color: 'var(--color-primary-700)', fontWeight: '700' }}
+            style={{ color: 'var(--color-primary-700)', fontWeight: 600 }}
           >
             R$ {row.totalAmount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </span>
           {row.priceFixingStatus === 'a_fixar' && (
-            <span style={{ fontSize: '10px', color: '#b45309' }}>Preço estimado</span>
+            <span style={{ fontSize: '10px', color: 'var(--color-warning)' }}>Preço estimado</span>
           )}
         </div>
       ),
@@ -652,16 +653,16 @@ export default function ContasAReceberPage() {
             <ClayButton
               variant="outline"
               size="sm"
-              title="Fixar Preço Definitivo do Contrato"
+              title="Fixar preço definitivo do contrato"
               onClick={() => {
                 setFixingPriceItem(row);
                 setNewFixedPrice(String(row.unitPrice || ''));
                 setPriceFixingDate(todayStr);
               }}
-              style={{ borderColor: '#d97706', color: '#b45309' }}
+              style={{ borderColor: 'var(--color-warning)', color: 'var(--color-warning)' }}
             >
               <TrendingUp size={13} style={{ marginRight: '4px' }} />
-              Fixar Preço
+              Fixar preço
             </ClayButton>
           )}
 
@@ -670,7 +671,7 @@ export default function ContasAReceberPage() {
             <ClayButton
               variant="outline"
               size="sm"
-              title="Liquidar Operação de Barter por Entrega Física de Grãos"
+              title="Liquidar operação de barter por entrega física de grãos"
               onClick={() => {
                 setBarterSettlingItem(row);
                 setBarterSettlementDate(todayStr);
@@ -678,7 +679,7 @@ export default function ContasAReceberPage() {
               style={{ borderColor: '#0284c7', color: '#0369a1' }}
             >
               <RefreshCw size={13} style={{ marginRight: '4px' }} />
-              Liquidar Barter
+              Liquidar barter
             </ClayButton>
           ) : (
             row.status !== 'pago' && (
@@ -699,7 +700,7 @@ export default function ContasAReceberPage() {
             variant="ghost"
             size="sm"
             iconOnly
-            title="Editar Venda"
+            title="Editar venda"
             onClick={() => handleOpenEdit(row)}
           >
             <Pencil size={15} />
@@ -727,15 +728,15 @@ export default function ContasAReceberPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Contas a Receber & Comercialização</h1>
+          <h1 className="page-title">Contas a receber & comercialização</h1>
           <p className="page-subtitle">
-            Gestão de vendas físicas de grãos, operações de Barter, contratos a termo e estratégias
+            Gestão de vendas físicas de grãos, operações de barter, contratos a termo e estratégias
             de Hedge
           </p>
         </div>
         <ClayButton variant="primary" onClick={() => setIsNewModalOpen(true)}>
           <Plus size={16} style={{ marginRight: '6px' }} />
-          Nova Venda / Contrato
+          Nova venda / contrato
         </ClayButton>
       </div>
 
@@ -752,29 +753,29 @@ export default function ContasAReceberPage() {
       {/* KPIs Grid */}
       <div className="grid-4">
         <KpiCard
-          label="Total a Receber (Safra)"
+          label="Total a receber (safra)"
           value={`R$ ${kpis.totalPendingReceivables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CircleDollarSign size={20} />}
           iconColor="green"
           subtext="Contratos em aberto"
         />
         <KpiCard
-          label="Recebido Efetivamente"
+          label="Recebido efetivamente"
           value={`R$ ${kpis.totalReceivedThisMonth.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CheckCircle2 size={20} />}
           iconColor="blue"
           subtext="Liquidações creditadas"
         />
         <KpiCard
-          label="Volume Total Comercializado"
+          label="Volume total comercializado"
           value={`${totalBags.toLocaleString('pt-BR')} sc`}
           icon={<Wheat size={20} />}
           iconColor="amber"
           subtext={`Equivalente a ${totalMetricTons.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ton`}
         />
         <KpiCard
-          label="Hedge & Proteção da Safra"
-          value={`${hedgeStats.hedgedRatio.toFixed(1)}%`}
+          label="Hedge & proteção da safra"
+          value={`${hedgeStats.hedgedRatio.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
           icon={<ShieldCheck size={20} />}
           iconColor="terra"
           subtext={`${hedgeStats.aFixarCount} contrato(s) a fixar`}
@@ -791,10 +792,10 @@ export default function ContasAReceberPage() {
         }}
       >
         {[
-          { id: 'contratos', label: 'Contratos & Vendas Físicas', icon: <ListFilter size={15} /> },
+          { id: 'contratos', label: 'Contratos & vendas físicas', icon: <ListFilter size={15} /> },
           {
             id: 'aging',
-            label: 'Aging List de Recebimento (30/60/90+)',
+            label: 'Aging list de recebimento (30/60/90+)',
             icon: <Layers size={15} />,
           },
         ].map((tab) => (
@@ -835,12 +836,12 @@ export default function ContasAReceberPage() {
               <div className="filter-pills">
                 {(
                   [
-                    { id: 'todos', label: 'Todos os Contratos' },
-                    { id: 'pendente', label: 'Em Aberto' },
+                    { id: 'todos', label: 'Todos os contratos' },
+                    { id: 'pendente', label: 'Em aberto' },
                     { id: 'pago', label: 'Liquidados' },
-                    { id: 'barter', label: '🔄 Barter Insumos' },
-                    { id: 'hedge', label: '📈 Hedge / Futuros' },
-                    { id: 'a_fixar', label: '⏳ A Fixar' },
+                    { id: 'barter', label: 'Barter de insumos' },
+                    { id: 'hedge', label: 'Hedge e futuros' },
+                    { id: 'a_fixar', label: 'A fixar' },
                   ] as const
                 ).map((item) => (
                   <button
@@ -858,7 +859,7 @@ export default function ContasAReceberPage() {
               <div className="flex-row flex-wrap" style={{ gap: 'var(--space-3)' }}>
                 <ClaySelect
                   options={[
-                    { value: '', label: 'Todos os Compradores' },
+                    { value: '', label: 'Todos os compradores' },
                     ...customers.map((c) => ({ value: c.id, label: c.name })),
                   ]}
                   value={customerFilter}
@@ -937,8 +938,8 @@ export default function ContasAReceberPage() {
       <ClayModal
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
-        title="Nova Venda / Contrato de Produção"
-        subtitle="Cadastre contratos físicos, operações de Barter com insumos ou travas de Hedge"
+        title="Nova venda / contrato de produção"
+        subtitle="Cadastre contratos físicos, operações de barter com insumos ou travas de hedge"
       >
         <form
           onSubmit={handleCreateReceivable}
@@ -947,7 +948,7 @@ export default function ContasAReceberPage() {
           noValidate
         >
           <ClayInput
-            label="Identificação do Contrato / Lote"
+            label="Identificação do contrato / lote"
             placeholder="Ex: Contrato Futuro Soja Safra 25/26 - Lote Bunge"
             value={description}
             onChange={(e) => {
@@ -960,7 +961,7 @@ export default function ContasAReceberPage() {
 
           <div className="form-grid-2">
             <ClaySelect
-              label="Comprador / Trading"
+              label="Comprador / trading"
               options={customers.map((c) => ({ value: c.id, label: c.name }))}
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
@@ -969,10 +970,10 @@ export default function ContasAReceberPage() {
             <ClaySelect
               label="Cultura"
               options={[
-                { value: 'Soja', label: 'Soja em Grão' },
-                { value: 'Milho', label: 'Milho Safrinha' },
-                { value: 'Café', label: 'Café Arábica' },
-                { value: 'Algodão', label: 'Algodão em Pluma' },
+                { value: 'Soja', label: 'Soja em grão' },
+                { value: 'Milho', label: 'Milho safrinha' },
+                { value: 'Café', label: 'Café arábica' },
+                { value: 'Algodão', label: 'Algodão em pluma' },
               ]}
               value={crop}
               onChange={(e) => setCrop(e.target.value)}
@@ -985,10 +986,10 @@ export default function ContasAReceberPage() {
             style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 'var(--space-3)' }}
           >
             <ClaySelect
-              label="Unidade de Medida"
+              label="Unidade de medida"
               options={[
                 { value: 'sc', label: 'Sacas de 60kg (sc)' },
-                { value: 'ton', label: 'Toneladas Métricas (ton)' },
+                { value: 'ton', label: 'Toneladas métricas (ton)' },
                 { value: '@', label: 'Arrobas (@ 15kg)' },
                 { value: 'kg', label: 'Quilogramas (kg)' },
               ]}
@@ -1045,18 +1046,18 @@ export default function ContasAReceberPage() {
 
           <div className="form-grid-2">
             <ClaySelect
-              label="Modalidade Comercial"
+              label="Modalidade comercial"
               options={[
-                { value: 'Contrato Futuro', label: 'Contrato a Termo / Futuro' },
-                { value: 'Venda Spot', label: 'Venda Spot (Mercado Físico)' },
-                { value: 'Barter Insumos', label: 'Operação Barter (Troca por Insumo)' },
-                { value: 'Hedge', label: 'Hedge / Derivativo Financeiro' },
+                { value: 'Contrato Futuro', label: 'Contrato a termo / futuro' },
+                { value: 'Venda Spot', label: 'Venda spot (mercado físico)' },
+                { value: 'Barter Insumos', label: 'Operação barter (troca por insumo)' },
+                { value: 'Hedge', label: 'Hedge / derivativo financeiro' },
               ]}
               value={contractType}
               onChange={(e) => setContractType(e.target.value as ContractType)}
             />
             <ClayInput
-              label="Previsão de Liquidação"
+              label="Previsão de liquidação"
               type="date"
               value={dueDate}
               onChange={(e) => {
@@ -1075,19 +1076,19 @@ export default function ContasAReceberPage() {
                 padding: 'var(--space-3)',
                 background: '#f0f9ff',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid #bae6fd',
+                border: '1px solid var(--color-info-light)',
               }}
             >
               <div className="flex-row items-center" style={{ gap: '6px', marginBottom: '8px' }}>
                 <RefreshCw size={16} color="#0284c7" />
                 <span style={{ fontWeight: '600', fontSize: '13px', color: '#0369a1' }}>
-                  Vinculação da Operação Barter (Contas a Pagar ↔ Contas a Receber)
+                  Vinculação da operação barter (contas a pagar ↔ contas a receber)
                 </span>
               </div>
               <ClaySelect
-                label="Vincular a Conta a Pagar de Insumo (Opcional)"
+                label="Vincular a conta a pagar de insumo (opcional)"
                 options={[
-                  { value: '', label: 'Sem vínculo direto / Lançamento avulso' },
+                  { value: '', label: 'Sem vínculo direto / lançamento avulso' },
                   ...openPayables.map((p) => ({
                     value: p.id,
                     label: `${p.supplierName} - ${p.description} (R$ ${p.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
@@ -1108,37 +1109,37 @@ export default function ContasAReceberPage() {
             <div
               style={{
                 padding: 'var(--space-3)',
-                background: '#fffbeb',
+                background: 'var(--color-warning-light)',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid #fde68a',
+                border: '1px solid var(--color-warning-light)',
               }}
             >
               <div className="flex-row items-center" style={{ gap: '6px', marginBottom: '8px' }}>
-                <TrendingUp size={16} color="#d97706" />
-                <span style={{ fontWeight: '600', fontSize: '13px', color: '#b45309' }}>
-                  Parâmetros de Hedge & Fixação de Preço
+                <TrendingUp size={16} color="var(--color-warning)" />
+                <span style={{ fontWeight: '600', fontSize: '13px', color: 'var(--color-warning)' }}>
+                  Parâmetros de hedge & fixação de preço
                 </span>
               </div>
               <div className="form-grid-2">
                 <ClaySelect
-                  label="Instrumento de Proteção"
+                  label="Instrumento de proteção"
                   options={[
-                    { value: 'Futuro CME', label: 'Futuro CME / CBOT Chicago' },
+                    { value: 'Futuro CME', label: 'Futuro CME / CBOT chicago' },
                     { value: 'Futuro B3', label: 'Futuro B3 (Milho/Boi)' },
-                    { value: 'Opcao Venda (Put)', label: 'Opção de Venda (Put)' },
-                    { value: 'Opcao Compra (Call)', label: 'Opção de Compra (Call)' },
-                    { value: 'NDF Cambial', label: 'NDF Cambial (Dólar Travado)' },
-                    { value: 'CPR Financeira', label: 'CPR Financeira' },
-                    { value: 'Termo Físico', label: 'Contrato a Termo com Trading' },
+                    { value: 'Opcao Venda (Put)', label: 'Opção de venda (put)' },
+                    { value: 'Opcao Compra (Call)', label: 'Opção de compra (call)' },
+                    { value: 'NDF Cambial', label: 'NDF cambial (dólar travado)' },
+                    { value: 'CPR Financeira', label: 'CPR financeira' },
+                    { value: 'Termo Físico', label: 'Contrato a termo com trading' },
                   ]}
                   value={hedgeType}
                   onChange={(e) => setHedgeType(e.target.value as HedgeType)}
                 />
                 <ClaySelect
-                  label="Status da Fixação"
+                  label="Status da fixação"
                   options={[
-                    { value: 'fixado', label: 'Preço Já Fixado' },
-                    { value: 'a_fixar', label: 'A Fixar (Basis / Cotação Aberta)' },
+                    { value: 'fixado', label: 'Preço já fixado' },
+                    { value: 'a_fixar', label: 'A fixar (basis / cotação aberta)' },
                   ]}
                   value={priceFixingStatus}
                   onChange={(e) => setPriceFixingStatus(e.target.value as PriceFixingStatus)}
@@ -1156,24 +1157,24 @@ export default function ContasAReceberPage() {
                   }}
                 >
                   <ClaySelect
-                    label="Índice de Referência"
+                    label="Índice de referência"
                     options={[
-                      { value: 'CBOT Chicago (US¢/bu)', label: 'CBOT Chicago (US¢/bu)' },
-                      { value: 'CEPEA/ESALQ Paranaguá', label: 'CEPEA/ESALQ Paranaguá' },
-                      { value: 'B3 Milho Futuro', label: 'B3 Milho Futuro' },
-                      { value: 'Dólar Ptax', label: 'Dólar Ptax BACEN' },
+                      { value: 'CBOT Chicago (US¢/bu)', label: 'CBOT chicago (US¢/bu)' },
+                      { value: 'CEPEA/ESALQ Paranaguá', label: 'CEPEA/ESALQ paranaguá' },
+                      { value: 'B3 Milho Futuro', label: 'B3 milho futuro' },
+                      { value: 'Dólar Ptax', label: 'Dólar ptax BACEN' },
                     ]}
                     value={referenceIndex}
                     onChange={(e) => setReferenceIndex(e.target.value)}
                   />
                   <ClayInput
-                    label="Prêmio Basis (US$)"
+                    label="Prêmio basis (US$)"
                     placeholder="+1.20"
                     value={basis}
                     onChange={(e) => setBasis(e.target.value)}
                   />
                   <ClayInput
-                    label="Alvo Desejado (R$)"
+                    label="Alvo desejado (R$)"
                     placeholder="145.00"
                     value={targetPrice}
                     onChange={(e) => setTargetPrice(e.target.value)}
@@ -1185,9 +1186,9 @@ export default function ContasAReceberPage() {
 
           <div className="form-grid-2">
             <ClaySelect
-              label="Condição de Pagamento / Parcelas"
+              label="Condição de pagamento / parcelas"
               options={[
-                { value: '1', label: 'À Vista / Liquidação Única' },
+                { value: '1', label: 'À vista / liquidação única' },
                 { value: '2', label: 'Parcelado em 2x (30/60 dias)' },
                 { value: '3', label: 'Parcelado em 3x (Safra)' },
                 { value: '6', label: 'Parcelado em 6x' },
@@ -1198,7 +1199,7 @@ export default function ContasAReceberPage() {
             <ClaySelect
               label="Recorrência"
               options={[
-                { value: 'none', label: 'Sem Recorrência (Avulso)' },
+                { value: 'none', label: 'Sem recorrência (avulso)' },
                 { value: 'biweekly', label: 'Quinzenal (a cada 14 dias)' },
                 { value: 'monthly', label: 'Mensal (todo mês)' },
                 { value: 'quarterly', label: 'Trimestral' },
@@ -1237,7 +1238,7 @@ export default function ContasAReceberPage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Salvar Contrato no Banco
+              Salvar contrato no banco
             </ClayButton>
           </div>
         </form>
@@ -1248,7 +1249,7 @@ export default function ContasAReceberPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setFixingPriceItem(null)}
-          title="Fixação de Preço do Contrato"
+          title="Fixação de preço do contrato"
           subtitle={`Executar trava de preço para ${fixingPriceItem.description}`}
         >
           <form
@@ -1259,14 +1260,14 @@ export default function ContasAReceberPage() {
             <div
               style={{
                 padding: 'var(--space-4)',
-                background: '#fffbeb',
+                background: 'var(--color-warning-light)',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid #fde68a',
+                border: '1px solid var(--color-warning-light)',
               }}
             >
               <div className="flex-between" style={{ marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', color: '#92400e' }}>Volume do Contrato:</span>
-                <span style={{ fontWeight: '700', fontSize: '13px' }}>
+                <span style={{ fontSize: '12px', color: 'var(--color-warning-dark)' }}>Volume do Contrato:</span>
+                <span style={{ fontWeight: 600, fontSize: '13px' }}>
                   {(fixingPriceItem.quantity || fixingPriceItem.bagsQuantity).toLocaleString(
                     'pt-BR'
                   )}{' '}
@@ -1274,14 +1275,14 @@ export default function ContasAReceberPage() {
                 </span>
               </div>
               <div className="flex-between" style={{ marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', color: '#92400e' }}>Índice de Referência:</span>
+                <span style={{ fontSize: '12px', color: 'var(--color-warning-dark)' }}>Índice de Referência:</span>
                 <span style={{ fontWeight: '600', fontSize: '13px' }}>
                   {fixingPriceItem.referenceIndex || 'CBOT Chicago'}
                 </span>
               </div>
               {fixingPriceItem.targetPrice && (
                 <div className="flex-between">
-                  <span style={{ fontSize: '12px', color: '#92400e' }}>Preço Alvo / Gatilho:</span>
+                  <span style={{ fontSize: '12px', color: 'var(--color-warning-dark)' }}>Preço Alvo / Gatilho:</span>
                   <span style={{ fontWeight: '600', fontSize: '13px' }}>
                     R$ {fixingPriceItem.targetPrice.toFixed(2)}/
                     {fixingPriceItem.commodityUnit || 'sc'}
@@ -1301,7 +1302,7 @@ export default function ContasAReceberPage() {
                 required
               />
               <ClayInput
-                label="Data da Fixação"
+                label="Data da fixação"
                 type="date"
                 value={priceFixingDate}
                 onChange={(e) => setPriceFixingDate(e.target.value)}
@@ -1324,7 +1325,7 @@ export default function ContasAReceberPage() {
                 </span>
                 <span
                   style={{
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     fontSize: 'var(--text-lg)',
                     color: 'var(--color-primary-800)',
                   }}
@@ -1343,7 +1344,7 @@ export default function ContasAReceberPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-                Confirmar Fixação de Preço
+                Confirmar fixação de preço
               </ClayButton>
             </div>
           </form>
@@ -1355,7 +1356,7 @@ export default function ContasAReceberPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setBarterSettlingItem(null)}
-          title="Liquidação de Operação Barter"
+          title="Liquidação de operação barter"
           subtitle={`Confirmação de entrega física de grãos para quitação de insumos`}
         >
           <form
@@ -1368,18 +1369,18 @@ export default function ContasAReceberPage() {
                 padding: 'var(--space-4)',
                 background: '#f0f9ff',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid #bae6fd',
+                border: '1px solid var(--color-info-light)',
               }}
             >
               <div className="flex-between" style={{ marginBottom: '6px' }}>
                 <span style={{ fontSize: '12px', color: '#0369a1' }}>Contrato de Grãos:</span>
-                <span style={{ fontWeight: '700', fontSize: '13px' }}>
+                <span style={{ fontWeight: 600, fontSize: '13px' }}>
                   {barterSettlingItem.description}
                 </span>
               </div>
               <div className="flex-between" style={{ marginBottom: '6px' }}>
                 <span style={{ fontSize: '12px', color: '#0369a1' }}>Volume Entregue:</span>
-                <span style={{ fontWeight: 'bold', fontSize: '13px' }}>
+                <span style={{ fontWeight: 600, fontSize: '13px' }}>
                   {(barterSettlingItem.quantity || barterSettlingItem.bagsQuantity).toLocaleString(
                     'pt-BR'
                   )}{' '}
@@ -1388,7 +1389,7 @@ export default function ContasAReceberPage() {
               </div>
               <div className="flex-between">
                 <span style={{ fontSize: '12px', color: '#0369a1' }}>Valor da Quitação:</span>
-                <span style={{ fontWeight: 'bold', fontSize: '14px', color: '#0369a1' }}>
+                <span style={{ fontWeight: 600, fontSize: '14px', color: '#0369a1' }}>
                   R${' '}
                   {barterSettlingItem.totalAmount.toLocaleString('pt-BR', {
                     minimumFractionDigits: 2,
@@ -1401,20 +1402,20 @@ export default function ContasAReceberPage() {
               <div
                 style={{
                   padding: 'var(--space-3)',
-                  background: '#f8fafc',
+                  background: 'var(--bg-surface-2)',
                   borderRadius: 'var(--radius-md)',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--hairline)',
                   fontSize: '12px',
                   color: 'var(--text-secondary)',
                 }}
               >
-                ⚠️ <strong>Aviso de Compensação:</strong> O título a pagar correspondente no Contas
+                <strong>Aviso de Compensação:</strong> O título a pagar correspondente no Contas
                 a Pagar será quitado simultaneamente por compensação de Barter.
               </div>
             )}
 
             <ClayInput
-              label="Data Efetiva da Entrega Física"
+              label="Data efetiva da entrega física"
               type="date"
               value={barterSettlementDate}
               onChange={(e) => setBarterSettlementDate(e.target.value)}
@@ -1422,7 +1423,7 @@ export default function ContasAReceberPage() {
             />
 
             <ClayInput
-              label="Observações / Romaneio de Entrega"
+              label="Observações / romaneio de entrega"
               value={barterNotes}
               onChange={(e) => setBarterNotes(e.target.value)}
             />
@@ -1432,7 +1433,7 @@ export default function ContasAReceberPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-                Confirmar Entrega e Liquidar Barter
+                Confirmar entrega e liquidar barter
               </ClayButton>
             </div>
           </form>
@@ -1444,7 +1445,7 @@ export default function ContasAReceberPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setEditingReceivable(null)}
-          title="Editar Contrato de Venda"
+          title="Editar contrato de venda"
           subtitle={`Atualizar dados de ${editingReceivable.description}`}
         >
           <form onSubmit={handleConfirmEdit} className="flex-col" style={{ gap: 'var(--space-4)' }} noValidate>
@@ -1485,7 +1486,7 @@ export default function ContasAReceberPage() {
                 required
               />
               <ClayInput
-                label="Preço Unitário (R$)"
+                label="Preço unitário (R$)"
                 type="number"
                 step="0.01"
                 value={editUnitPrice}
@@ -1501,16 +1502,16 @@ export default function ContasAReceberPage() {
               <ClaySelect
                 label="Modalidade"
                 options={[
-                  { value: 'Contrato Futuro', label: 'Contrato Futuro' },
-                  { value: 'Venda Spot', label: 'Venda Spot' },
-                  { value: 'Barter Insumos', label: 'Barter Insumos' },
+                  { value: 'Contrato Futuro', label: 'Contrato futuro' },
+                  { value: 'Venda Spot', label: 'Venda spot' },
+                  { value: 'Barter Insumos', label: 'Barter insumos' },
                   { value: 'Hedge', label: 'Hedge' },
                 ]}
                 value={editContractType}
                 onChange={(e) => setEditContractType(e.target.value as ContractType)}
               />
               <ClayInput
-                label="Previsão de Liquidação"
+                label="Previsão de liquidação"
                 type="date"
                 value={editDueDate}
                 onChange={(e) => {
@@ -1524,7 +1525,7 @@ export default function ContasAReceberPage() {
 
             {editContractType === 'Barter Insumos' && (
               <ClaySelect
-                label="Conta a Pagar Vinculada (Barter)"
+                label="Conta a pagar vinculada (barter)"
                 options={[
                   { value: '', label: 'Sem vínculo' },
                   ...openPayables.map((p) => ({
@@ -1542,7 +1543,7 @@ export default function ContasAReceberPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-                Salvar Alterações
+                Salvar alterações
               </ClayButton>
             </div>
           </form>
@@ -1554,7 +1555,7 @@ export default function ContasAReceberPage() {
         <ClayModal
           isOpen={true}
           onClose={() => setReceivingItem(null)}
-          title="Liquidação Financeira de Recebimento"
+          title="Liquidação financeira de recebimento"
           subtitle={`Confirmar crédito bancário de ${receivingItem.description}`}
         >
           <form
@@ -1573,7 +1574,7 @@ export default function ContasAReceberPage() {
                 <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   Comprador:
                 </span>
-                <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
+                <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
                   {receivingItem.customerName}
                 </span>
               </div>
@@ -1592,7 +1593,7 @@ export default function ContasAReceberPage() {
             </div>
 
             <ClaySelect
-              label="Conta Bancária de Crédito"
+              label="Conta bancária de crédito"
               options={bankAccounts.map((b) => ({
                 value: b.id,
                 label: `${b.bankName} (Saldo: R$ ${b.balance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
@@ -1603,7 +1604,7 @@ export default function ContasAReceberPage() {
             />
 
             <ClayInput
-              label="Data Efetiva do Crédito"
+              label="Data efetiva do crédito"
               type="date"
               value={receivedDate}
               onChange={(e) => setReceivedDate(e.target.value)}
@@ -1615,7 +1616,7 @@ export default function ContasAReceberPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-                Confirmar Crédito no Banco
+                Confirmar crédito no banco
               </ClayButton>
             </div>
           </form>

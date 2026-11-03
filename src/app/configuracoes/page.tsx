@@ -48,7 +48,7 @@ export default function ConfiguracoesPage() {
     resetToDefaults();
     addToast({
       type: 'info',
-      title: 'Dados Restaurados',
+      title: 'Dados restaurados',
       message:
         'O ambiente foi restaurado com o cenário completo de demonstração da Fazenda Santa Fé.',
     });
@@ -64,7 +64,7 @@ export default function ConfiguracoesPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Configurações & Preferências</h1>
+          <h1 className="page-title">Configurações & preferências</h1>
           <p className="page-subtitle">
             Dados cadastrais do produtor, perfis de acesso, notificações e gerenciamento do ambiente
           </p>
@@ -78,7 +78,7 @@ export default function ConfiguracoesPage() {
           <ClayCard>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Dados Cadastrais do Produtor Rural</h2>
+                <h2 className="card-title">Dados cadastrais do produtor rural</h2>
                 <p className="card-subtitle">
                   Informações utilizadas para emissão de LCDPR e relatórios
                 </p>
@@ -106,7 +106,7 @@ export default function ConfiguracoesPage() {
 
             <form className="flex-col" style={{ gap: 'var(--space-4)' }}>
               <ClayInput
-                label="Nome Completo / Razão Social"
+                label="Nome completo / razão social"
                 value={producerName}
                 onChange={(e) => setProducerName(e.target.value)}
                 disabled
@@ -120,7 +120,7 @@ export default function ConfiguracoesPage() {
                   disabled
                 />
                 <ClayInput
-                  label="Inscrição Estadual (IE Produtor)"
+                  label="Inscrição estadual (IE produtor)"
                   value={stateReg}
                   onChange={(e) => setStateReg(e.target.value)}
                   disabled
@@ -129,7 +129,7 @@ export default function ConfiguracoesPage() {
 
               <div className="form-grid-2">
                 <ClayInput
-                  label="E-mail Principal"
+                  label="E-mail principal"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -145,7 +145,7 @@ export default function ConfiguracoesPage() {
 
               <div style={{ marginTop: 'var(--space-2)' }}>
                 <ClayButton type="button" variant="primary" disabled title="Ainda não disponível">
-                  Salvar Alterações
+                  Salvar alterações
                 </ClayButton>
               </div>
             </form>
@@ -155,7 +155,7 @@ export default function ConfiguracoesPage() {
           <ClayCard>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Canais de Notificação & Alertas</h2>
+                <h2 className="card-title">Canais de notificação & alertas</h2>
                 <p className="card-subtitle">
                   Receba avisos automáticos de vencimento e estoque no campo
                 </p>
@@ -196,7 +196,7 @@ export default function ConfiguracoesPage() {
                     }}
                   >
                     <Smartphone size={16} color="var(--color-primary-600)" />
-                    Alertas de Vencimento via WhatsApp
+                    Alertas de vencimento via WhatsApp
                   </div>
                   <div
                     style={{
@@ -226,7 +226,7 @@ export default function ConfiguracoesPage() {
                     }}
                   >
                     <Mail size={16} color="var(--color-primary-600)" />
-                    Resumo Financeiro Semanal por E-mail
+                    Resumo financeiro semanal por e-mail
                   </div>
                   <div
                     style={{
@@ -256,7 +256,7 @@ export default function ConfiguracoesPage() {
                     }}
                   >
                     <Package size={16} color="var(--color-primary-600)" />
-                    Aviso de Estoque Mínimo no Galpão
+                    Aviso de estoque mínimo no galpão
                   </div>
                   <div
                     style={{
@@ -282,18 +282,18 @@ export default function ConfiguracoesPage() {
           {/* Perfil Ativo */}
           <ClayCard>
             <div className="card-header">
-              <h2 className="card-title">Perfil de Acesso (RBAC)</h2>
+              <h2 className="card-title">Perfil de acesso (RBAC)</h2>
             </div>
 
             <div className="flex-col" style={{ gap: 'var(--space-4)' }}>
               <ClaySelect
-                label="Simular Papel no Sistema"
+                label="Simular papel no sistema"
                 options={[
-                  { value: 'Produtor', label: 'Produtor Rural (Acesso Total)' },
-                  { value: 'Gestor', label: 'Gestor de Fazenda (Operacional)' },
-                  { value: 'Financeiro', label: 'Assistente Financeiro (Lançamentos)' },
-                  { value: 'Contador', label: 'Contador Rural (DRE / LCDPR)' },
-                  { value: 'Operador', label: 'Operador de Campo (Estoque / Maquinário)' },
+                  { value: 'Produtor', label: 'Produtor rural (acesso total)' },
+                  { value: 'Gestor', label: 'Gestor de fazenda (operacional)' },
+                  { value: 'Financeiro', label: 'Assistente financeiro (lançamentos)' },
+                  { value: 'Contador', label: 'Contador rural (DRE / LCDPR)' },
+                  { value: 'Operador', label: 'Operador de campo (estoque / maquinário)' },
                 ]}
                 value={activeRole}
                 onChange={async (e) => {
@@ -330,7 +330,7 @@ export default function ConfiguracoesPage() {
                   } catch {}
                   addToast({
                     type: 'info',
-                    title: 'Perfil RBAC Alterado',
+                    title: 'Perfil RBAC alterado',
                     message: `Permissões e visualização agora ajustadas para: ${newRole}.`,
                   });
                   router.refresh();
@@ -364,7 +364,7 @@ export default function ConfiguracoesPage() {
           <ClayCard className="clay-card--secondary">
             <div className="card-header">
               <div>
-                <h2 className="card-title">Dados de Demonstração</h2>
+                <h2 className="card-title">Dados de demonstração</h2>
                 <p className="card-subtitle">Restaurar estado inicial do agro</p>
               </div>
             </div>
@@ -377,7 +377,7 @@ export default function ConfiguracoesPage() {
 
               <ClayButton variant="danger" size="sm" onClick={() => setIsResetConfirmOpen(true)}>
                 <RotateCcw size={14} style={{ marginRight: '6px' }} />
-                Restaurar Cenário Demo
+                Restaurar cenário demo
               </ClayButton>
             </div>
           </ClayCard>
@@ -388,9 +388,9 @@ export default function ConfiguracoesPage() {
         isOpen={isResetConfirmOpen}
         onClose={() => setIsResetConfirmOpen(false)}
         onConfirm={handleReset}
-        title="Restaurar Cenário Demo"
-        description="Tem certeza que deseja restaurar os dados de demonstração da safra 2025/2026? Todas as edições locais feitas nesta sessão serão perdidas e substituídas pelo cenário inicial da Fazenda Santa Fé."
-        confirmLabel="Restaurar Dados"
+        title="Restaurar cenário demo"
+        description="Tem certeza que deseja restaurar os dados de demonstração da safra 2025/2026? Todas as edições locais feitas nesta sessão serão perdidas e substituídas pelo cenário inicial da fazenda Santa Fé."
+        confirmLabel="Restaurar dados"
         variant="danger"
       />
     </div>

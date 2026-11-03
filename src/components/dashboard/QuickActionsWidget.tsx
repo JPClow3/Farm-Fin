@@ -3,14 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { ClayCard } from '../ui/ClayCard';
-import { ClayButton } from '../ui/ClayButton';
 import {
   CreditCard,
   CircleDollarSign,
   PackagePlus,
   Receipt,
   FileSpreadsheet,
-  Wheat,
   TrendingUp,
 } from 'lucide-react';
 
@@ -21,159 +19,122 @@ interface QuickActionsWidgetProps {
 export const QuickActionsWidget: React.FC<QuickActionsWidgetProps> = ({ onOpenQuickNew }) => {
   const actions = [
     {
-      label: 'Novo Pagamento',
-      desc: 'Lançar despesa ou insumo',
-      icon: <CreditCard size={18} color="var(--color-danger)" />,
+      label: 'Novo pagamento',
+      desc: 'Despesa ou insumo',
+      icon: CreditCard,
       onClick: onOpenQuickNew,
       href: onOpenQuickNew ? undefined : '/contas-a-pagar',
-      badge: 'Contas a Pagar',
     },
     {
-      label: 'Nova Venda / Contrato',
-      desc: 'Registrar venda spot ou futura',
-      icon: <CircleDollarSign size={18} color="var(--color-primary-600)" />,
+      label: 'Nova venda',
+      desc: 'Contrato spot ou futuro',
+      icon: CircleDollarSign,
       href: '/contas-a-receber',
-      badge: 'Recebíveis',
     },
     {
-      label: 'Movimentar Estoque',
-      desc: 'Entrada ou aplicação de campo',
-      icon: <PackagePlus size={18} color="#d97706" />,
+      label: 'Movimentar estoque',
+      desc: 'Entrada ou aplicação',
+      icon: PackagePlus,
       href: '/estoque',
-      badge: 'Almoxarifado',
     },
     {
-      label: 'Conciliação Bancária',
-      desc: 'Importar extrato OFX/Pix',
-      icon: <Receipt size={18} color="#7c3aed" />,
+      label: 'Conciliar banco',
+      desc: 'Importar extrato OFX',
+      icon: Receipt,
       href: '/conciliacao',
-      badge: 'Bancos',
     },
     {
-      label: 'DRE da Safra',
-      desc: 'Demonstrativo e Margem EBITDA',
-      icon: <FileSpreadsheet size={18} color="#059669" />,
+      label: 'DRE da safra',
+      desc: 'Resultado e margem',
+      icon: FileSpreadsheet,
       href: '/dre',
-      badge: 'Resultados',
     },
     {
-      label: 'Fluxo de Caixa',
-      desc: 'Projeção diária e mensal',
-      icon: <TrendingUp size={18} color="#2563eb" />,
+      label: 'Fluxo de caixa',
+      desc: 'Projeção mensal',
+      icon: TrendingUp,
       href: '/fluxo-de-caixa',
-      badge: 'Tesouraria',
     },
   ];
 
+  const itemStyle: React.CSSProperties = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    height: '48px',
+    padding: '0 var(--space-3)',
+    borderRadius: 'var(--radius-md)',
+    color: 'var(--text-primary)',
+    textDecoration: 'none',
+    minWidth: 0,
+    background: 'transparent',
+    border: 'none',
+    font: 'inherit',
+    textAlign: 'left',
+    width: '100%',
+    cursor: 'pointer',
+  };
+
   return (
-    <ClayCard>
-      <div className="card-header" style={{ marginBottom: 'var(--space-3)' }}>
-        <div>
-          <h2 className="card-title">Ações Rápidas do Produtor</h2>
-          <p className="card-subtitle">Atalhos para as operações diárias mais frequentes</p>
-        </div>
+    <ClayCard style={{ height: '100%' }}>
+      <div className="card-header">
+        <h2 className="card-title">Atalhos</h2>
       </div>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-          gap: 'var(--space-3)',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+          gap: 'var(--space-1)',
+          margin: '0 calc(var(--space-3) * -1)',
         }}
       >
-        {actions.map((act, idx) => {
-          const content = (
-            <div
-              key={idx}
-              onClick={act.onClick}
-              className="quick-action-item"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '10px 12px',
-                borderRadius: 'var(--radius-lg)',
-                background: 'var(--bg-surface-2)',
-                border: '1px solid var(--border-subtle)',
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
-                userSelect: 'none',
-                minWidth: 0,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.borderColor = 'var(--color-primary-300)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.06)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-              onMouseDown={(e) => {
-                e.currentTarget.style.transform = 'scale(0.96)';
-              }}
-              onMouseUp={(e) => {
-                e.currentTarget.style.transform = 'none';
-              }}
-              onTouchStart={(e) => {
-                e.currentTarget.style.transform = 'scale(0.96)';
-              }}
-              onTouchEnd={(e) => {
-                e.currentTarget.style.transform = 'none';
-              }}
-            >
-              <div
-                style={{
-                  padding: '7px',
-                  borderRadius: '8px',
-                  background: 'var(--bg-surface)',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                  flexShrink: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                {act.icon}
-              </div>
-              <div className="flex-col" style={{ gap: '2px', minWidth: 0, flex: 1 }}>
+        {actions.map((act) => {
+          const Icon = act.icon;
+          const inner = (
+            <>
+              <Icon
+                size={16}
+                strokeWidth={1.5}
+                color="var(--text-tertiary)"
+                style={{ flexShrink: 0 }}
+              />
+              <span style={{ minWidth: 0 }}>
                 <span
-                  style={{
-                    fontWeight: '600',
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--text-primary)',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
+                  className="truncate-1"
+                  style={{ display: 'block', fontSize: 'var(--text-sm)' }}
                 >
                   {act.label}
                 </span>
                 <span
+                  className="truncate-1"
                   style={{
-                    fontSize: '10px',
+                    display: 'block',
+                    fontSize: 'var(--text-xs)',
                     color: 'var(--text-tertiary)',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
                   }}
                 >
                   {act.desc}
                 </span>
-              </div>
-            </div>
+              </span>
+            </>
           );
 
-          if (act.href) {
-            return (
-              <Link key={idx} href={act.href} style={{ textDecoration: 'none' }}>
-                {content}
-              </Link>
-            );
-          }
-
-          return content;
+          return act.href ? (
+            <Link key={act.label} href={act.href} className="quick-action-item" style={itemStyle}>
+              {inner}
+            </Link>
+          ) : (
+            <button
+              key={act.label}
+              type="button"
+              onClick={act.onClick}
+              className="quick-action-item"
+              style={itemStyle}
+            >
+              {inner}
+            </button>
+          );
         })}
       </div>
     </ClayCard>

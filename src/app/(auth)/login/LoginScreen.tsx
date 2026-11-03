@@ -208,24 +208,24 @@ export function LoginScreen({ methods }: { methods: EnabledAuthMethods }) {
     <main className={styles.page}>
       <div className={styles.shell}>
         <section className={styles.brand} aria-label="Farm-Fin">
-          <div className={styles.logo}>
-            <Sprout size={30} strokeWidth={2.2} aria-hidden="true" />
+          <div className={styles.wordmark}>
+            <span className={styles.logo}>
+              <Sprout size={16} strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span className={styles.brandName}>Farm-Fin</span>
           </div>
-          <span className={styles.brandName}>Farm-Fin</span>
-          <p className={styles.tagline}>
-            Gestão financeira do produtor rural, com a linguagem do campo.
-          </p>
+          <p className={styles.tagline}>Gestão financeira do produtor rural, safra a safra</p>
           <ul className={styles.brandHighlights}>
             <li>
-              <BarChart3 size={18} aria-hidden="true" />
+              <BarChart3 size={16} strokeWidth={1.5} aria-hidden="true" />
               Contas, fluxo de caixa e custo por talhão em um só lugar
             </li>
             <li>
-              <ShieldCheck size={18} aria-hidden="true" />
+              <ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />
               Permissões pensadas para cada integrante da fazenda
             </li>
             <li>
-              <Smartphone size={18} aria-hidden="true" />
+              <Smartphone size={16} strokeWidth={1.5} aria-hidden="true" />
               Feito para usar no escritório e no campo, pelo celular
             </li>
           </ul>

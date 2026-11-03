@@ -1,39 +1,37 @@
 'use client';
 
 import React, { useState } from 'react';
+import { formatBRL, formatBRLCompact } from '../../lib/format';
 
 interface CashFlowMonthData {
   month: string;
   inflow: number;
   outflow: number;
   balance: number;
+  isCurrent?: boolean;
+  isProjected?: boolean;
 }
 
 interface CashFlowChartProps {
   data?: CashFlowMonthData[];
   scenario?: 'realista' | 'otimista' | 'pessimista' | 'personalizado';
   isPreCalculated?: boolean;
+  height?: number;
 }
 
-const DEFAULT_DATA: CashFlowMonthData[] = [
-  { month: 'Mar', inflow: 350000, outflow: 480000, balance: 1290000 },
-  { month: 'Abr', inflow: 920000, outflow: 320000, balance: 1890000 },
-  { month: 'Mai', inflow: 2150000, outflow: 560000, balance: 3480000 },
-  { month: 'Jun', inflow: 1450000, outflow: 610000, balance: 4320000 },
-  { month: 'Jul', inflow: 880000, outflow: 420000, balance: 4780000 },
-  { month: 'Ago', inflow: 1350000, outflow: 649000, balance: 5481000 },
-  { month: 'Set (Proj)', inflow: 1870000, outflow: 750000, balance: 6601000 },
-  { month: 'Out (Proj)', inflow: 950000, outflow: 890000, balance: 6661000 },
-];
-
+/**
+ * Mirrored monthly cash flow: entradas rise above the axis, saídas hang below.
+ * Past months sit in neutral steps, the current month carries the accent and
+ * projected months are hatched, so the eye lands on "now" and reads forward.
+ */
 export const CashFlowChart: React.FC<CashFlowChartProps> = ({
-  data = DEFAULT_DATA,
+  data = [],
   scenario = 'realista',
   isPreCalculated = true,
+  height = 280,
 }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // If not pre-calculated, apply fallback multipliers
   const multiplier = isPreCalculated
     ? 1.0
     : scenario === 'otimista'
@@ -43,170 +41,261 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({
         : 1.0;
   const outMultiplier = isPreCalculated ? 1.0 : scenario === 'pessimista' ? 1.08 : 1.0;
 
-  const adjustedData = data.map((d) => ({
+  const rows = data.map((d) => ({
     ...d,
     inflow: d.inflow * multiplier,
     outflow: d.outflow * outMultiplier,
     balance: d.balance * multiplier,
   }));
 
-  const maxVal = Math.max(...adjustedData.map((d) => Math.max(d.inflow, d.outflow, 100000)));
-
-  return (
-    <div style={{ width: '100%', position: 'relative' }}>
-      {/* Legend */}
-      <div className="flex-row flex-between" style={{ marginBottom: 'var(--space-4)' }}>
-        <div className="flex-row" style={{ gap: 'var(--space-4)' }}>
-          <div className="flex-row" style={{ gap: '6px' }}>
-            <span
-              style={{
-                width: '12px',
-                height: '12px',
-                borderRadius: '3px',
-                background: 'var(--color-primary-500)',
-                display: 'inline-block',
-              }}
-            />
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-              Recebimentos (Entradas)
-            </span>
-          </div>
-          <div className="flex-row" style={{ gap: '6px' }}>
-            <span
-              style={{
-                width: '12px',
-                height: '12px',
-                borderRadius: '3px',
-                background: 'var(--color-secondary-400)',
-                display: 'inline-block',
-              }}
-            />
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-              Pagamentos (Saídas)
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* SVG Chart Container */}
+  if (rows.length === 0) {
+    return (
       <div
         style={{
+          height,
           display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          height: '220px',
-          padding: 'var(--space-2) var(--space-4) 0',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--text-tertiary)',
+          fontSize: 'var(--text-sm)',
+          borderRadius: 'var(--radius-md)',
           background: 'var(--bg-surface-2)',
-          borderRadius: 'var(--radius-lg)',
-          boxShadow: 'var(--clay-shadow-inset)',
-          gap: '8px',
         }}
       >
-        {adjustedData.map((item, idx) => {
-          const inflowHeight = (item.inflow / maxVal) * 160;
-          const outflowHeight = (item.outflow / maxVal) * 160;
-          const isHovered = hoveredIdx === idx;
+        Sem movimentos no período
+      </div>
+    );
+  }
 
-          return (
-            <div
-              key={item.month}
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                height: '100%',
-                justifyContent: 'flex-end',
-                position: 'relative',
-                cursor: 'pointer',
-              }}
-              onMouseEnter={() => setHoveredIdx(idx)}
-              onMouseLeave={() => setHoveredIdx(null)}
-            >
-              {/* Tooltip on Hover */}
-              {isHovered && (
+  const maxIn = Math.max(...rows.map((d) => d.inflow), 1);
+  const maxOut = Math.max(...rows.map((d) => d.outflow), 1);
+  const scaleMax = Math.max(maxIn, maxOut);
+  // Each half gets the same scale so heights compare honestly across the axis
+  const half = (height - 24) / 2;
+
+  const barColor = (row: (typeof rows)[number], kind: 'in' | 'out') => {
+    if (row.isCurrent)
+      return kind === 'in' ? 'var(--color-primary-600)' : 'var(--color-primary-300)';
+    return kind === 'in' ? 'var(--color-secondary-500)' : 'var(--color-secondary-300)';
+  };
+
+  const hatch =
+    'repeating-linear-gradient(135deg, transparent 0 3px, rgba(255, 255, 255, 0.55) 3px 5px)';
+
+  return (
+    <div style={{ width: '100%' }}>
+      <div
+        className="flex-row flex-wrap"
+        style={{
+          gap: 'var(--space-4)',
+          marginBottom: 'var(--space-4)',
+          fontSize: 'var(--text-xs)',
+          color: 'var(--text-secondary)',
+        }}
+      >
+        <LegendSwatch color="var(--color-secondary-500)" label="Entradas" />
+        <LegendSwatch color="var(--color-secondary-300)" label="Saídas" />
+        <LegendSwatch color="var(--color-primary-600)" label="Mês atual" />
+        <LegendSwatch color="var(--color-secondary-400)" label="Projetado" hatched={hatch} />
+      </div>
+
+      <div style={{ display: 'flex', gap: 'var(--space-3)' }}>
+        {/* Y axis */}
+        <div
+          className="mono"
+          aria-hidden="true"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            height: height - 24,
+            fontSize: '11px',
+            color: 'var(--text-tertiary)',
+            textAlign: 'right',
+            minWidth: '56px',
+          }}
+        >
+          <span>{formatBRLCompact(scaleMax)}</span>
+          <span>0</span>
+          <span>−{formatBRLCompact(scaleMax)}</span>
+        </div>
+
+        <div style={{ flex: 1, minWidth: 0, position: 'relative' }}>
+          {/* Grid: top, axis, bottom */}
+          <div
+            aria-hidden="true"
+            style={{ position: 'absolute', inset: `0 0 24px 0`, pointerEvents: 'none' }}
+          >
+            {[0, 50, 100].map((pct) => (
+              <div
+                key={pct}
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  top: `${pct}%`,
+                  borderTop:
+                    pct === 50 ? '1px solid var(--hairline-strong)' : '1px dashed var(--hairline)',
+                }}
+              />
+            ))}
+          </div>
+
+          <div
+            role="list"
+            aria-label="Fluxo de caixa mensal"
+            style={{ display: 'flex', height, position: 'relative' }}
+          >
+            {rows.map((row, idx) => {
+              const inH = Math.max((row.inflow / scaleMax) * half, row.inflow > 0 ? 2 : 0);
+              const outH = Math.max((row.outflow / scaleMax) * half, row.outflow > 0 ? 2 : 0);
+              const isHovered = hoveredIdx === idx;
+              const shortMonth = row.month.split(/[\s/]/)[0];
+
+              return (
                 <div
+                  key={row.month}
+                  role="listitem"
+                  aria-label={`${row.month}: entradas ${formatBRL(row.inflow)}, saídas ${formatBRL(row.outflow)}`}
+                  tabIndex={0}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  onFocus={() => setHoveredIdx(idx)}
+                  onBlur={() => setHoveredIdx(null)}
                   style={{
-                    position: 'absolute',
-                    top: '-65px',
-                    left: 'clamp(0px, 50%, calc(100% - 0px))',
-                    transform: 'translateX(-50%)',
-                    background: 'var(--text-primary)',
-                    color: 'white',
-                    padding: '6px 10px',
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    position: 'relative',
                     borderRadius: 'var(--radius-sm)',
-                    fontSize: '11px',
-                    whiteSpace: 'nowrap',
-                    zIndex: 10,
-                    boxShadow: 'var(--clay-shadow-md)',
-                    pointerEvents: 'none',
+                    background: isHovered ? 'rgba(31, 29, 26, 0.03)' : 'transparent',
+                    transition: 'background-color var(--transition-fast)',
+                    outline: 'none',
                   }}
                 >
-                  <div style={{ fontWeight: 'bold' }}>{item.month}</div>
-                  <div style={{ color: 'var(--color-primary-300)' }}>
-                    + R$ {(item.inflow / 1000).toFixed(1)}k
+                  <div
+                    style={{
+                      height: half,
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'flex-end',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '44%',
+                        maxWidth: '28px',
+                        height: inH,
+                        borderRadius: '3px 3px 0 0',
+                        backgroundColor: barColor(row, 'in'),
+                        backgroundImage: row.isProjected ? hatch : undefined,
+                      }}
+                    />
                   </div>
-                  <div style={{ color: 'var(--color-secondary-300)' }}>
-                    - R$ {(item.outflow / 1000).toFixed(1)}k
+                  <div
+                    style={{
+                      height: half,
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '44%',
+                        maxWidth: '28px',
+                        height: outH,
+                        borderRadius: '0 0 3px 3px',
+                        backgroundColor: barColor(row, 'out'),
+                        backgroundImage: row.isProjected ? hatch : undefined,
+                      }}
+                    />
                   </div>
+                  <span
+                    className="mono"
+                    style={{
+                      marginTop: 'auto',
+                      height: '24px',
+                      display: 'flex',
+                      alignItems: 'flex-end',
+                      fontSize: '11px',
+                      color:
+                        row.isCurrent || isHovered ? 'var(--text-primary)' : 'var(--text-tertiary)',
+                    }}
+                  >
+                    {shortMonth}
+                  </span>
+
+                  {isHovered && (
+                    <div
+                      role="tooltip"
+                      style={{
+                        position: 'absolute',
+                        bottom: 'calc(100% - 8px)',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        background: 'var(--color-neutral-900)',
+                        color: 'var(--text-inverse)',
+                        padding: 'var(--space-2) var(--space-3)',
+                        borderRadius: 'var(--radius-md)',
+                        fontSize: 'var(--text-xs)',
+                        whiteSpace: 'nowrap',
+                        zIndex: 10,
+                        pointerEvents: 'none',
+                        display: 'grid',
+                        gridTemplateColumns: 'auto auto',
+                        columnGap: 'var(--space-3)',
+                        rowGap: '2px',
+                      }}
+                    >
+                      <span style={{ gridColumn: '1 / -1', fontWeight: 500, marginBottom: '2px' }}>
+                        {row.month}
+                        {row.isProjected ? ' · projetado' : ''}
+                      </span>
+                      <span style={{ opacity: 0.7 }}>Entradas</span>
+                      <span className="mono" style={{ textAlign: 'right' }}>
+                        {formatBRL(row.inflow)}
+                      </span>
+                      <span style={{ opacity: 0.7 }}>Saídas</span>
+                      <span className="mono" style={{ textAlign: 'right' }}>
+                        {formatBRL(row.outflow)}
+                      </span>
+                      <span style={{ opacity: 0.7 }}>Saldo</span>
+                      <span className="mono" style={{ textAlign: 'right' }}>
+                        {formatBRL(row.balance)}
+                      </span>
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {/* Bars container */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-end',
-                  gap: '4px',
-                  height: '160px',
-                  width: '100%',
-                  justifyContent: 'center',
-                }}
-              >
-                {/* Inflow Bar */}
-                <div
-                  style={{
-                    width: '35%',
-                    maxWidth: '22px',
-                    height: `${Math.max(inflowHeight, 4)}px`,
-                    background: isHovered ? 'var(--color-primary-600)' : 'var(--color-primary-500)',
-                    borderRadius: '4px 4px 0 0',
-                    transition: 'all var(--transition-fast)',
-                    boxShadow: 'var(--clay-shadow-xs)',
-                  }}
-                />
-                {/* Outflow Bar */}
-                <div
-                  style={{
-                    width: '35%',
-                    maxWidth: '22px',
-                    height: `${Math.max(outflowHeight, 4)}px`,
-                    background: isHovered
-                      ? 'var(--color-secondary-500)'
-                      : 'var(--color-secondary-400)',
-                    borderRadius: '4px 4px 0 0',
-                    transition: 'all var(--transition-fast)',
-                    boxShadow: 'var(--clay-shadow-xs)',
-                  }}
-                />
-              </div>
-
-              {/* Month Label */}
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: isHovered ? 'bold' : 'normal',
-                  color: isHovered ? 'var(--text-primary)' : 'var(--text-tertiary)',
-                  marginTop: '8px',
-                  marginBottom: '4px',
-                }}
-              >
-                {item.month}
-              </span>
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );
 };
+
+const LegendSwatch: React.FC<{ color: string; label: string; hatched?: string }> = ({
+  color,
+  label,
+  hatched,
+}) => (
+  <span className="flex-row" style={{ gap: 'var(--space-2)' }}>
+    <span
+      aria-hidden="true"
+      style={{
+        width: '8px',
+        height: '8px',
+        borderRadius: '2px',
+        backgroundColor: color,
+        backgroundImage: hatched,
+        display: 'inline-block',
+      }}
+    />
+    {label}
+  </span>
+);

@@ -156,14 +156,14 @@ export default function DrePage() {
 
       addToast({
         type: 'success',
-        title: 'Exportação Concluída!',
+        title: 'Exportação concluída',
         message: `Planilha multi-abas da DRE (${getPeriodLabel()}) gerada em formato .xlsx com sucesso.`,
       });
     } catch (err) {
       console.error('Error exporting DRE to Excel:', err);
       addToast({
         type: 'error',
-        title: 'Erro na Exportação',
+        title: 'Erro na exportação',
         message: 'Não foi possível gerar a planilha Excel da DRE.',
       });
     } finally {
@@ -189,7 +189,7 @@ export default function DrePage() {
       console.error('Error generating DRE PDF report:', err);
       addToast({
         type: 'error',
-        title: 'Erro ao Gerar Relatório',
+        title: 'Erro ao gerar relatório',
         message: 'Não foi possível gerar o relatório de impressão da DRE.',
       });
     } finally {
@@ -208,7 +208,7 @@ export default function DrePage() {
         <div className="page-title-group">
           <h1 className="page-title">DRE Agrícola — {getPeriodLabel()}</h1>
           <p className="page-subtitle">
-            Demonstrativo de Resultado do Exercício: Margem Bruta, EBITDA e Lucro Líquido apurados
+            Demonstrativo de resultado do exercício: margem bruta, EBITDA e lucro líquido apurados
             por Safra, Talhão (Field) e Período
           </p>
         </div>
@@ -229,7 +229,7 @@ export default function DrePage() {
             disabled={!dreData}
           >
             <Printer size={15} style={{ marginRight: '6px' }} />
-            Imprimir / Relatório PDF
+            Imprimir / relatório PDF
           </ClayButton>
         </div>
       </div>
@@ -237,14 +237,14 @@ export default function DrePage() {
       {/* Tabs for Navigation */}
       <ClayTabs
         tabs={[
-          { id: 'safra', label: 'Demonstrativo Geral', icon: <Sprout size={16} /> },
+          { id: 'safra', label: 'Demonstrativo geral', icon: <Sprout size={16} /> },
           {
             id: 'talhoes',
-            label: 'DRE por Talhão (Comparativo)',
+            label: 'DRE por talhão (comparativo)',
             icon: <Layers size={16} />,
             count: fieldsDRE.length,
           },
-          { id: 'mensal', label: 'Evolução Mensal (12 Meses)', icon: <Calendar size={16} /> },
+          { id: 'mensal', label: 'Evolução mensal (12 meses)', icon: <Calendar size={16} /> },
         ]}
         activeTab={activeTab}
         onChange={(tabId) => setActiveTab(tabId as any)}
@@ -274,7 +274,7 @@ export default function DrePage() {
             value={selectedFieldId}
             onChange={(e) => setSelectedFieldId(e.target.value)}
           >
-            <option value="">Todos os Talhões (Fazenda Total)</option>
+            <option value="">Todos os talhões (fazenda total)</option>
             {activeFields.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name} ({f.area} ha - {f.currentCrop || 'Soja'})
@@ -296,9 +296,9 @@ export default function DrePage() {
               if (e.target.value === 'season') setSelectedMonth('');
             }}
           >
-            <option value="season">Safra Completa (Ciclo)</option>
-            <option value="annual">Ano Civil (12 Meses)</option>
-            <option value="monthly">Mês Específico</option>
+            <option value="season">Safra completa (ciclo)</option>
+            <option value="annual">Ano civil (12 meses)</option>
+            <option value="monthly">Mês específico</option>
           </select>
         </div>
 
@@ -359,7 +359,7 @@ export default function DrePage() {
               textDecoration: 'underline',
             }}
           >
-            Limpar Filtro de Talhão
+            Limpar filtro de talhão
           </button>
         )}
       </div>
@@ -416,32 +416,32 @@ export default function DrePage() {
       {/* KPIs Summary Strip */}
       <div className="grid-4">
         <KpiCard
-          label="Receita Líquida Operacional"
+          label="Receita líquida operacional"
           value={`R$ ${netRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<CircleDollarSign size={20} />}
           iconColor="blue"
           subtext={`R$ ${(totalPlantedArea > 0 ? netRevenue / totalPlantedArea : 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} / ha`}
         />
         <KpiCard
-          label="Margem Bruta Agro"
-          value={`${grossMarginPct.toFixed(1)}%`}
+          label="Margem bruta agro"
+          value={`${grossMarginPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
           icon={<Sprout size={20} />}
           iconColor="green"
-          subtext={`R$ ${grossMargin.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • R$ ${(totalPlantedArea > 0 ? grossMargin / totalPlantedArea : 0).toFixed(0)}/ha`}
+          subtext={`R$ ${grossMargin.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • R$ ${(totalPlantedArea > 0 ? grossMargin / totalPlantedArea : 0).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha`}
         />
         <KpiCard
-          label="EBITDA Agrícola"
-          value={`${ebitdaPct.toFixed(1)}%`}
+          label="EBITDA agrícola"
+          value={`${ebitdaPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
           icon={<TrendingUp size={20} />}
           iconColor="amber"
-          subtext={`R$ ${ebitda.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • R$ ${(totalPlantedArea > 0 ? ebitda / totalPlantedArea : 0).toFixed(0)}/ha`}
+          subtext={`R$ ${ebitda.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} • R$ ${(totalPlantedArea > 0 ? ebitda / totalPlantedArea : 0).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha`}
         />
         <KpiCard
-          label="Lucro Líquido da Safra"
+          label="Lucro líquido da safra"
           value={`R$ ${netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<Trophy size={20} />}
           iconColor="terra"
-          subtext={`${netProfitPct.toFixed(1)}% • R$ ${(totalPlantedArea > 0 ? netProfit / totalPlantedArea : 0).toFixed(0)}/ha`}
+          subtext={`${netProfitPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% • R$ ${(totalPlantedArea > 0 ? netProfit / totalPlantedArea : 0).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha`}
         />
       </div>
 
@@ -450,7 +450,7 @@ export default function DrePage() {
         <ClayCard>
           <div className="card-header">
             <div>
-              <h2 className="card-title">Estrutura Contábil e Financeira da Safra</h2>
+              <h2 className="card-title">Estrutura contábil e financeira da safra</h2>
               <p className="card-subtitle">
                 Propriedade: {activeFarm?.name || 'Fazenda'} ({totalPlantedArea} ha) • Regime:{' '}
                 {getPeriodLabel()}
@@ -462,7 +462,7 @@ export default function DrePage() {
             <table className="clay-table">
               <thead>
                 <tr>
-                  <th style={{ width: '50%' }}>Conta Contábil / Descrição</th>
+                  <th style={{ width: '50%' }}>Conta contábil / descrição</th>
                   <th style={{ textAlign: 'right', width: '18%' }}>Valor (R$)</th>
                   <th style={{ textAlign: 'right', width: '16%' }}>% da Rec. Líquida</th>
                   <th style={{ textAlign: 'right', width: '16%' }}>Valor / ha (R$/ha)</th>
@@ -471,16 +471,16 @@ export default function DrePage() {
               <tbody>
                 {/* 1. Receita Bruta */}
                 <tr style={{ background: 'var(--bg-surface-2)' }}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--text-primary)' }}>
+                  <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                     (+) RECEITA OPERACIONAL BRUTA DA PRODUÇÃO
                   </td>
-                  <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                  <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                     R$ {grossRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </td>
-                  <td style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                  <td style={{ textAlign: 'right', fontWeight: 600 }}>
                     {netRevenue > 0 ? ((grossRevenue / netRevenue) * 100).toFixed(1) : 0}%
                   </td>
-                  <td style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                  <td style={{ textAlign: 'right', fontWeight: 600 }}>
                     R${' '}
                     {(totalPlantedArea > 0 ? grossRevenue / totalPlantedArea : 0).toLocaleString(
                       'pt-BR',
@@ -529,14 +529,14 @@ export default function DrePage() {
 
                 {/* 2. Receita Líquida */}
                 <tr style={{ background: 'var(--color-primary-50)' }}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--color-primary-900)' }}>
+                  <td style={{ fontWeight: 600, color: 'var(--color-primary-900)' }}>
                     (=) RECEITA OPERACIONAL LÍQUIDA
                   </td>
                   <td
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
@@ -545,7 +545,7 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
@@ -554,7 +554,7 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
@@ -568,14 +568,14 @@ export default function DrePage() {
 
                 {/* 3. Custos Diretos */}
                 <tr style={{ background: 'var(--bg-surface-2)' }}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--color-secondary-900)' }}>
+                  <td style={{ fontWeight: 600, color: 'var(--color-secondary-900)' }}>
                     (-) CUSTOS DIRETOS DE PRODUÇÃO AGRÍCOLA (CPV)
                   </td>
                   <td
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-secondary-700)',
                     }}
                   >
@@ -584,7 +584,7 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-secondary-700)',
                     }}
                   >
@@ -593,7 +593,7 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-secondary-700)',
                     }}
                   >
@@ -603,7 +603,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Fertilizantes, Corretivos e Adubação
+                    Fertilizantes, corretivos e adubação
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -628,7 +628,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Defensivos Químicos (Herbicidas, Fungicidas, Inseticidas)
+                    Defensivos químicos (herbicidas, fungicidas, inseticidas)
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -647,7 +647,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Sementes Certificadas e Tratamento
+                    Sementes certificadas e tratamento
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -665,7 +665,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Combustíveis e Lubrificantes (Diesel S10)
+                    Combustíveis e lubrificantes (diesel S10)
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -686,7 +686,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Mão de Obra Direta e Operadores de Campo
+                    Mão de obra direta e operadores de campo
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -704,7 +704,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Manutenção Preventiva de Tratores e Colheitadeiras
+                    Manutenção preventiva de tratores e colheitadeiras
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -724,14 +724,14 @@ export default function DrePage() {
 
                 {/* 4. Margem Bruta */}
                 <tr style={{ background: 'var(--color-primary-100)' }}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--color-primary-900)' }}>
+                  <td style={{ fontWeight: 600, color: 'var(--color-primary-900)' }}>
                     (=) MARGEM BRUTA DA SAFRA (LUCRO BRUTO)
                   </td>
                   <td
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
@@ -740,16 +740,16 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
-                    {grossMarginPct.toFixed(1)}%
+                    {grossMarginPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                   </td>
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-primary-800)',
                     }}
                   >
@@ -763,12 +763,12 @@ export default function DrePage() {
 
                 {/* 5. Despesas Operacionais */}
                 <tr style={{ background: 'var(--bg-surface-2)' }}>
-                  <td style={{ fontWeight: 'bold' }}>
+                  <td style={{ fontWeight: 600 }}>
                     (-) DESPESAS OPERACIONAIS E ADMINISTRATIVAS (SG&A)
                   </td>
                   <td
                     className="td-money"
-                    style={{ textAlign: 'right', fontWeight: 'bold', color: 'var(--color-danger)' }}
+                    style={{ textAlign: 'right', fontWeight: 600, color: 'var(--color-danger)' }}
                   >
                     - R${' '}
                     {operatingExpenses.total.toLocaleString('pt-BR', {
@@ -776,14 +776,14 @@ export default function DrePage() {
                     })}
                   </td>
                   <td
-                    style={{ textAlign: 'right', fontWeight: 'bold', color: 'var(--color-danger)' }}
+                    style={{ textAlign: 'right', fontWeight: 600, color: 'var(--color-danger)' }}
                   >
                     -
                     {netRevenue > 0 ? ((operatingExpenses.total / netRevenue) * 100).toFixed(1) : 0}
                     %
                   </td>
                   <td
-                    style={{ textAlign: 'right', fontWeight: 'bold', color: 'var(--color-danger)' }}
+                    style={{ textAlign: 'right', fontWeight: 600, color: 'var(--color-danger)' }}
                   >
                     - R${' '}
                     {(totalPlantedArea > 0
@@ -793,7 +793,7 @@ export default function DrePage() {
                   </td>
                 </tr>
                 <tr>
-                  <td style={{ paddingLeft: 'var(--space-8)' }}>Arrendamentos Rurais</td>
+                  <td style={{ paddingLeft: 'var(--space-8)' }}>Arrendamentos rurais</td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
                     {operatingExpenses.arrendamento.toLocaleString('pt-BR', {
@@ -817,7 +817,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Seguro Agrícola Paramétrico e Multirrisco
+                    Seguro agrícola paramétrico e multirrisco
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -842,7 +842,7 @@ export default function DrePage() {
                 </tr>
                 <tr>
                   <td style={{ paddingLeft: 'var(--space-8)' }}>
-                    Despesas de Escritório, Contabilidade e Consultoria
+                    Despesas de escritório, contabilidade e consultoria
                   </td>
                   <td className="td-money" style={{ textAlign: 'right' }}>
                     - R${' '}
@@ -868,14 +868,14 @@ export default function DrePage() {
 
                 {/* 6. EBITDA */}
                 <tr style={{ background: 'var(--color-accent-100)' }}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--color-accent-900)' }}>
+                  <td style={{ fontWeight: 600, color: 'var(--color-accent-900)' }}>
                     (=) EBITDA AGRÍCOLA (RESULTADO OPERACIONAL)
                   </td>
                   <td
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-accent-800)',
                     }}
                   >
@@ -884,16 +884,16 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-accent-800)',
                     }}
                   >
-                    {ebitdaPct.toFixed(1)}%
+                    {ebitdaPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                   </td>
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--color-accent-800)',
                     }}
                   >
@@ -947,7 +947,7 @@ export default function DrePage() {
                 >
                   <td
                     style={{
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       fontSize: 'var(--text-base)',
                       color: 'var(--color-primary-900)',
                     }}
@@ -968,17 +968,17 @@ export default function DrePage() {
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       fontSize: 'var(--text-md)',
                       color: 'var(--color-primary-900)',
                     }}
                   >
-                    {netProfitPct.toFixed(1)}%
+                    {netProfitPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                   </td>
                   <td
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       fontSize: 'var(--text-md)',
                       color: 'var(--color-primary-900)',
                     }}
@@ -1001,7 +1001,7 @@ export default function DrePage() {
         <ClayCard>
           <div className="card-header">
             <div>
-              <h2 className="card-title">Demonstrativo de Resultado por Talhão (Field)</h2>
+              <h2 className="card-title">Demonstrativo de resultado por talhão (field)</h2>
               <p className="card-subtitle">
                 Análise comparativa de margens agrícolas, custos por hectare e ponto de equilíbrio
                 (break-even sc/ha)
@@ -1016,11 +1016,11 @@ export default function DrePage() {
                   <th>Talhão</th>
                   <th style={{ textAlign: 'right' }}>Área (ha)</th>
                   <th>Cultura</th>
-                  <th style={{ textAlign: 'right' }}>Receita Rateada</th>
+                  <th style={{ textAlign: 'right' }}>Receita rateada</th>
                   <th style={{ textAlign: 'right' }}>Custos CPV</th>
-                  <th style={{ textAlign: 'right' }}>Margem Bruta</th>
+                  <th style={{ textAlign: 'right' }}>Margem bruta</th>
                   <th style={{ textAlign: 'right' }}>EBITDA</th>
-                  <th style={{ textAlign: 'right' }}>Lucro Líquido</th>
+                  <th style={{ textAlign: 'right' }}>Lucro líquido</th>
                   <th style={{ textAlign: 'right' }}>Margem / ha</th>
                   <th style={{ textAlign: 'right' }}>Lucro / ha</th>
                   <th style={{ textAlign: 'right' }}>Break-even (sc/ha)</th>
@@ -1098,7 +1098,7 @@ export default function DrePage() {
                           color: 'var(--text-secondary)',
                         }}
                       >
-                        {f.grossMarginPct.toFixed(1)}%
+                        {f.grossMarginPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                       </span>
                     </td>
                     <td
@@ -1115,23 +1115,23 @@ export default function DrePage() {
                       className="td-money"
                       style={{
                         textAlign: 'right',
-                        fontWeight: 'bold',
+                        fontWeight: 600,
                         color: 'var(--color-primary-900)',
                       }}
                     >
                       R$ {f.netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 0 })}
                     </td>
                     <td style={{ textAlign: 'right', fontWeight: 600 }}>
-                      R$ {f.grossMarginPerHa.toFixed(0)}/ha
+                      R$ {f.grossMarginPerHa.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha
                     </td>
                     <td
                       style={{
                         textAlign: 'right',
-                        fontWeight: 'bold',
+                        fontWeight: 600,
                         color: 'var(--color-primary-800)',
                       }}
                     >
-                      R$ {f.netProfitPerHa.toFixed(0)}/ha
+                      R$ {f.netProfitPerHa.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha
                     </td>
                     <td style={{ textAlign: 'right', fontWeight: 600 }}>
                       {f.breakEvenScHa.toFixed(1)} sc/ha
@@ -1174,15 +1174,15 @@ export default function DrePage() {
             <table className="clay-table">
               <thead>
                 <tr>
-                  <th>Mês / Período</th>
-                  <th style={{ textAlign: 'right' }}>Receita Bruta</th>
+                  <th>Mês / período</th>
+                  <th style={{ textAlign: 'right' }}>Receita bruta</th>
                   <th style={{ textAlign: 'right' }}>Deduções</th>
-                  <th style={{ textAlign: 'right' }}>Receita Líquida</th>
-                  <th style={{ textAlign: 'right' }}>Custos Diretos (CPV)</th>
-                  <th style={{ textAlign: 'right' }}>Margem Bruta</th>
+                  <th style={{ textAlign: 'right' }}>Receita líquida</th>
+                  <th style={{ textAlign: 'right' }}>Custos diretos (CPV)</th>
+                  <th style={{ textAlign: 'right' }}>Margem bruta</th>
                   <th style={{ textAlign: 'right' }}>Despesas SG&A</th>
                   <th style={{ textAlign: 'right' }}>EBITDA</th>
-                  <th style={{ textAlign: 'right' }}>Lucro Líquido</th>
+                  <th style={{ textAlign: 'right' }}>Lucro líquido</th>
                 </tr>
               </thead>
               <tbody>
@@ -1245,7 +1245,7 @@ export default function DrePage() {
                       className="td-money"
                       style={{
                         textAlign: 'right',
-                        fontWeight: 'bold',
+                        fontWeight: 600,
                         color:
                           m.netProfit >= 0 ? 'var(--color-primary-900)' : 'var(--color-danger)',
                       }}

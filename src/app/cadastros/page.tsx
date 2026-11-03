@@ -267,7 +267,7 @@ export default function CadastrosPage() {
       });
       addToast({
         type: 'success',
-        title: 'Fazenda Cadastrada!',
+        title: 'Fazenda cadastrada',
         message: `${farmName} adicionada com sucesso.`,
       });
       setIsNewFarmModal(false);
@@ -324,7 +324,7 @@ export default function CadastrosPage() {
       });
       addToast({
         type: 'success',
-        title: 'Talhão Cadastrado!',
+        title: 'Talhão cadastrado',
         message: `${fieldName} vinculado à fazenda ativa com coordenadas GPS.`,
       });
       setIsNewFieldModal(false);
@@ -363,7 +363,7 @@ export default function CadastrosPage() {
       });
       addToast({
         type: 'success',
-        title: 'Safra Cadastrada!',
+        title: 'Safra cadastrada',
         message: `${seasonName} adicionada com ciclo produtivo definido.`,
       });
       setIsNewSeasonModal(false);
@@ -403,7 +403,7 @@ export default function CadastrosPage() {
       });
       addToast({
         type: 'success',
-        title: 'Fornecedor Cadastrado!',
+        title: 'Fornecedor cadastrado',
         message: `${supplierName} cadastrado com sucesso.`,
       });
       setIsNewSupplierModal(false);
@@ -413,7 +413,7 @@ export default function CadastrosPage() {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Erro de Duplicidade / Validação',
+        title: 'Erro de duplicidade / validação',
         message: err?.message || 'Erro ao cadastrar fornecedor.',
       });
     } finally {
@@ -445,7 +445,7 @@ export default function CadastrosPage() {
       });
       addToast({
         type: 'success',
-        title: 'Cliente Cadastrado!',
+        title: 'Cliente cadastrado',
         message: `${customerName} cadastrado com sucesso.`,
       });
       setIsNewCustomerModal(false);
@@ -455,7 +455,7 @@ export default function CadastrosPage() {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Erro de Duplicidade / Validação',
+        title: 'Erro de duplicidade / validação',
         message: err?.message || 'Erro ao cadastrar comprador.',
       });
     } finally {
@@ -494,14 +494,14 @@ export default function CadastrosPage() {
         await updateMachinery(editingMachineId, payload);
         addToast({
           type: 'success',
-          title: 'Máquina Atualizada!',
+          title: 'Máquina atualizada',
           message: `${machineName} alterada com sucesso.`,
         });
       } else {
         await addMachinery(payload);
         addToast({
           type: 'success',
-          title: 'Máquina Cadastrada!',
+          title: 'Máquina cadastrada',
           message: `${machineName} adicionada à frota com especificações completas.`,
         });
       }
@@ -525,7 +525,7 @@ export default function CadastrosPage() {
       await deleteMachinery(m.id);
       addToast({
         type: 'info',
-        title: 'Máquina Removida',
+        title: 'Máquina removida',
         message: `${m.name} foi removida da frota.`,
       });
     } catch (err: any) {
@@ -574,14 +574,14 @@ export default function CadastrosPage() {
         await updateEmployee(editingEmployeeId, payload);
         addToast({
           type: 'success',
-          title: 'Colaborador Atualizado!',
+          title: 'Colaborador atualizado',
           message: `${employeeName} alterado com sucesso.`,
         });
       } else {
         await addEmployee(payload);
         addToast({
           type: 'success',
-          title: 'Colaborador Cadastrado!',
+          title: 'Colaborador cadastrado',
           message: `${employeeName} adicionado à equipe com custo hora de R$ ${payload.hourCost.toFixed(2)}/h.`,
         });
       }
@@ -605,7 +605,7 @@ export default function CadastrosPage() {
       await deleteEmployee(emp.id);
       addToast({
         type: 'info',
-        title: 'Colaborador Removido',
+        title: 'Colaborador removido',
         message: `${emp.name} foi removido do quadro de colaboradores.`,
       });
     } catch (err: any) {
@@ -647,7 +647,7 @@ export default function CadastrosPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Cadastros Base do Sistema</h1>
+          <h1 className="page-title">Cadastros base do sistema</h1>
           <p className="page-subtitle">
             Gestão de propriedades rurais, talhões, safras, fornecedores, frota de maquinário,
             colaboradores e bancos
@@ -663,7 +663,7 @@ export default function CadastrosPage() {
               }}
             >
               <Plus size={16} style={{ marginRight: '6px' }} />
-              Nova Fazenda
+              Nova fazenda
             </ClayButton>
           )}
           {activeTab === 'talhoes' && (
@@ -675,7 +675,7 @@ export default function CadastrosPage() {
               }}
             >
               <Plus size={16} style={{ marginRight: '6px' }} />
-              Novo Talhão
+              Novo talhão
             </ClayButton>
           )}
           {activeTab === 'safras' && (
@@ -700,7 +700,7 @@ export default function CadastrosPage() {
                 }}
               >
                 <Plus size={16} style={{ marginRight: '6px' }} />
-                Novo Cliente
+                Novo cliente
               </ClayButton>
               <ClayButton
                 variant="primary"
@@ -710,20 +710,20 @@ export default function CadastrosPage() {
                 }}
               >
                 <Plus size={16} style={{ marginRight: '6px' }} />
-                Novo Fornecedor
+                Novo fornecedor
               </ClayButton>
             </>
           )}
           {activeTab === 'maquinas' && (
             <ClayButton variant="primary" onClick={handleOpenNewMachineModal}>
               <Plus size={16} style={{ marginRight: '6px' }} />
-              Nova Máquina
+              Nova máquina
             </ClayButton>
           )}
           {activeTab === 'funcionarios' && (
             <ClayButton variant="primary" onClick={handleOpenNewEmployeeModal}>
               <Plus size={16} style={{ marginRight: '6px' }} />
-              Novo Colaborador
+              Novo colaborador
             </ClayButton>
           )}
         </div>
@@ -744,43 +744,43 @@ export default function CadastrosPage() {
         tabs={[
           {
             id: 'fazendas',
-            label: 'Fazendas & Propriedades',
+            label: 'Fazendas & propriedades',
             count: farms.length,
             icon: <Home size={15} />,
           },
           {
             id: 'talhoes',
-            label: 'Talhões & Áreas',
+            label: 'Talhões & áreas',
             count: fields.length,
             icon: <Sprout size={15} />,
           },
           {
             id: 'safras',
-            label: 'Safras & Culturas',
+            label: 'Safras & culturas',
             count: seasons.length,
             icon: <Wheat size={15} />,
           },
           {
             id: 'fornecedores',
-            label: 'Fornecedores & Clientes',
+            label: 'Fornecedores & clientes',
             count: suppliers.length + customers.length,
             icon: <Users size={15} />,
           },
           {
             id: 'maquinas',
-            label: 'Maquinário & Frota',
+            label: 'Maquinário & frota',
             count: machinery.length,
             icon: <Tractor size={15} />,
           },
           {
             id: 'funcionarios',
-            label: 'Funcionários & Equipe',
+            label: 'Funcionários & equipe',
             count: employees.length,
             icon: <Briefcase size={15} />,
           },
           {
             id: 'bancos',
-            label: 'Contas Bancárias',
+            label: 'Contas bancárias',
             count: bankAccounts.length,
             icon: <Building2 size={15} />,
           },
@@ -805,14 +805,14 @@ export default function CadastrosPage() {
             <ClayCard key={f.id}>
               <div className="flex-between" style={{ marginBottom: '8px' }}>
                 <span className="badge badge--success">Ativa</span>
-                <span style={{ fontWeight: 'bold', fontSize: 'var(--text-lg)' }}>
+                <span style={{ fontWeight: 600, fontSize: 'var(--text-lg)' }}>
                   {f.totalArea.toLocaleString('pt-BR')} ha
                 </span>
               </div>
               <h3
                 style={{
                   fontSize: 'var(--text-lg)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--text-primary)',
                   marginBottom: '4px',
                 }}
@@ -873,7 +873,7 @@ export default function CadastrosPage() {
         <ClayCard>
           <div className="card-header">
             <div>
-              <h2 className="card-title">Talhões Cadastrados & Georreferenciamento</h2>
+              <h2 className="card-title">Talhões cadastrados & georreferenciamento</h2>
               <p className="card-subtitle">Áreas de plantio, tipologia de solo e coordenadas GPS</p>
             </div>
           </div>
@@ -881,14 +881,14 @@ export default function CadastrosPage() {
             columns={[
               {
                 key: 'name',
-                header: 'Nome do Talhão',
+                header: 'Nome do talhão',
                 render: (r) => <span style={{ fontWeight: '600' }}>{r.name}</span>,
               },
               { key: 'area', header: 'Área', render: (r) => `${r.area} ha` },
-              { key: 'soilType', header: 'Tipo de Solo' },
+              { key: 'soilType', header: 'Tipo de solo' },
               {
                 key: 'currentCrop',
-                header: 'Cultura & Variedade',
+                header: 'Cultura & variedade',
                 render: (r) => (
                   <span className="badge badge--primary">
                     {r.currentCrop} {r.variety ? `• ${r.variety}` : ''}
@@ -897,7 +897,7 @@ export default function CadastrosPage() {
               },
               {
                 key: 'coordinates',
-                header: 'GPS / Coordenadas',
+                header: 'GPS / coordenadas',
                 render: (r) => (
                   <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
                     {r.coordinates ||
@@ -917,7 +917,7 @@ export default function CadastrosPage() {
         <ClayCard>
           <div className="card-header">
             <div>
-              <h2 className="card-title">Ciclos Agrícolas e Safras Planejadas</h2>
+              <h2 className="card-title">Ciclos agrícolas e safras planejadas</h2>
               <p className="card-subtitle">
                 Planejamento de plantio, previsão de colheita e encerramento
               </p>
@@ -927,17 +927,17 @@ export default function CadastrosPage() {
             columns={[
               {
                 key: 'name',
-                header: 'Safra / Ciclo',
+                header: 'Safra / ciclo',
                 render: (r) => <span style={{ fontWeight: '600' }}>{r.name}</span>,
               },
               {
                 key: 'plantingDate',
-                header: 'Início (Plantio)',
+                header: 'Início (plantio)',
                 render: (r) => <span className="td-date">{r.plantingDate || r.startDate}</span>,
               },
               {
                 key: 'expectedHarvestDate',
-                header: 'Previsão Colheita',
+                header: 'Previsão colheita',
                 render: (r) => (
                   <span className="td-date">{r.expectedHarvestDate || r.endDate}</span>
                 ),
@@ -952,7 +952,7 @@ export default function CadastrosPage() {
                 header: 'Status',
                 render: (r) =>
                   r.isCurrent ? (
-                    <span className="badge badge--success">Safra Vigente</span>
+                    <span className="badge badge--success">Safra vigente</span>
                   ) : (
                     <span className="badge badge--neutral">Encerrada</span>
                   ),
@@ -970,7 +970,7 @@ export default function CadastrosPage() {
           <ClayCard>
             <div className="card-header flex-between">
               <div>
-                <h2 className="card-title">Fornecedores Homologados</h2>
+                <h2 className="card-title">Fornecedores homologados</h2>
                 <p className="card-subtitle">Parceiros comerciais de insumos e serviços</p>
               </div>
               <ClayButton variant="ghost" size="sm" onClick={() => setIsNewSupplierModal(true)}>
@@ -1035,7 +1035,7 @@ export default function CadastrosPage() {
           <ClayCard>
             <div className="card-header flex-between">
               <div>
-                <h2 className="card-title">Compradores / Tradings</h2>
+                <h2 className="card-title">Compradores / tradings</h2>
                 <p className="card-subtitle">Clientes de grãos e contratos futuros</p>
               </div>
               <ClayButton variant="ghost" size="sm" onClick={() => setIsNewCustomerModal(true)}>
@@ -1119,12 +1119,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Frota Total
+                Frota total
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--text-primary)',
                 }}
               >
@@ -1151,7 +1151,7 @@ export default function CadastrosPage() {
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-success-700)',
                 }}
               >
@@ -1173,12 +1173,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Em Manutenção
+                Em manutenção
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-warning-700)',
                 }}
               >
@@ -1200,12 +1200,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Custo Médio / Hora
+                Custo médio / hora
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-primary-800)',
                 }}
               >
@@ -1217,20 +1217,20 @@ export default function CadastrosPage() {
           <ClayCard>
             <div className="card-header flex-between">
               <div>
-                <h2 className="card-title">Frota de Máquinas, Implementos e Veículos</h2>
+                <h2 className="card-title">Frota de máquinas, implementos e veículos</h2>
                 <p className="card-subtitle">
                   Taxa de hora-máquina, controle de placas, chassi e parâmetros de custo
                 </p>
               </div>
               <ClayButton variant="primary" size="sm" onClick={handleOpenNewMachineModal}>
-                <Plus size={14} style={{ marginRight: '4px' }} /> Nova Máquina
+                <Plus size={14} style={{ marginRight: '4px' }} /> Nova máquina
               </ClayButton>
             </div>
             <ClayTable
               columns={[
                 {
                   key: 'name',
-                  header: 'Equipamento / Modelo',
+                  header: 'Equipamento / modelo',
                   render: (r: Machinery) => (
                     <div>
                       <div style={{ fontWeight: '600', color: 'var(--text-primary)' }}>
@@ -1247,7 +1247,7 @@ export default function CadastrosPage() {
                 { key: 'type', header: 'Categoria' },
                 {
                   key: 'identifiers',
-                  header: 'Placa & Chassi / Série',
+                  header: 'Placa & chassi / série',
                   render: (r: Machinery) => (
                     <div style={{ fontSize: '12px' }}>
                       <div style={{ fontWeight: '600', color: 'var(--text-secondary)' }}>
@@ -1261,7 +1261,7 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'fuelConsumption',
-                  header: 'Consumo Médio',
+                  header: 'Consumo médio',
                   render: (r: Machinery) => (
                     <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
                       {r.fuelConsumption ? `${r.fuelConsumption} L/h` : '—'}
@@ -1270,10 +1270,10 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'hourCost',
-                  header: 'Custo / Hora',
+                  header: 'Custo / hora',
                   align: 'right',
                   render: (r: Machinery) => (
-                    <span className="td-money" style={{ fontWeight: '700' }}>
+                    <span className="td-money" style={{ fontWeight: 600 }}>
                       R$ {r.hourCost.toFixed(2)}/h
                     </span>
                   ),
@@ -1302,7 +1302,7 @@ export default function CadastrosPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleOpenEditMachineModal(r)}
-                        title="Editar Máquina"
+                        title="Editar máquina"
                       >
                         <Edit2 size={14} />
                       </ClayButton>
@@ -1345,12 +1345,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Colaboradores Ativos
+                Colaboradores ativos
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-success-700)',
                 }}
               >
@@ -1372,12 +1372,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Folha Mensal Total (Salários + Encargos)
+                Folha mensal total (salários + encargos)
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-primary-800)',
                 }}
               >
@@ -1399,12 +1399,12 @@ export default function CadastrosPage() {
                   marginBottom: '4px',
                 }}
               >
-                Custo Médio / Hora (Mão de Obra)
+                Custo médio / hora (mão de obra)
               </div>
               <div
                 style={{
                   fontSize: 'var(--text-2xl)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-primary-700)',
                 }}
               >
@@ -1416,21 +1416,21 @@ export default function CadastrosPage() {
           <ClayCard>
             <div className="card-header flex-between">
               <div>
-                <h2 className="card-title">Quadro de Colaboradores & Mão de Obra Rural</h2>
+                <h2 className="card-title">Quadro de colaboradores & mão de obra rural</h2>
                 <p className="card-subtitle">
                   Gestão de funções, encargos, remuneração e taxa horária para apropriação em
                   talhões e operações
                 </p>
               </div>
               <ClayButton variant="primary" size="sm" onClick={handleOpenNewEmployeeModal}>
-                <Plus size={14} style={{ marginRight: '4px' }} /> Novo Colaborador
+                <Plus size={14} style={{ marginRight: '4px' }} /> Novo colaborador
               </ClayButton>
             </div>
             <ClayTable
               columns={[
                 {
                   key: 'name',
-                  header: 'Colaborador / Função',
+                  header: 'Colaborador / função',
                   render: (r: Employee) => (
                     <div>
                       <div style={{ fontWeight: '600', color: 'var(--text-primary)' }}>
@@ -1450,7 +1450,7 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'documents',
-                  header: 'Documento & Contato',
+                  header: 'Documento & contato',
                   render: (r: Employee) => (
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
                       <div>CPF: {r.document || 'Não informado'}</div>
@@ -1471,7 +1471,7 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'remuneration',
-                  header: 'Salário Base',
+                  header: 'Salário base',
                   align: 'right',
                   render: (r: Employee) => (
                     <span style={{ fontSize: '12px', fontWeight: '500' }}>
@@ -1481,7 +1481,7 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'additionalCosts',
-                  header: 'Encargos / Benefícios',
+                  header: 'Encargos / benefícios',
                   align: 'right',
                   render: (r: Employee) => (
                     <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -1491,12 +1491,12 @@ export default function CadastrosPage() {
                 },
                 {
                   key: 'hourCost',
-                  header: 'Custo / Hora',
+                  header: 'Custo / hora',
                   align: 'right',
                   render: (r: Employee) => (
                     <span
                       className="td-money"
-                      style={{ fontWeight: '700', color: 'var(--color-primary-800)' }}
+                      style={{ fontWeight: 600, color: 'var(--color-primary-800)' }}
                     >
                       R$ {r.hourCost.toFixed(2)}/h
                     </span>
@@ -1528,7 +1528,7 @@ export default function CadastrosPage() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleOpenEditEmployeeModal(r)}
-                        title="Editar Colaborador"
+                        title="Editar colaborador"
                       >
                         <Edit2 size={14} />
                       </ClayButton>
@@ -1567,7 +1567,7 @@ export default function CadastrosPage() {
                 <span className="badge badge--primary">{b.type}</span>
                 <Building2 size={18} color="var(--color-primary-600)" />
               </div>
-              <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 'bold', marginBottom: '4px' }}>
+              <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, marginBottom: '4px' }}>
                 {b.bankName}
               </h3>
               <div
@@ -1579,7 +1579,7 @@ export default function CadastrosPage() {
               >
                 Agência: {b.agency} • Conta: {b.accountNumber}
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>Saldo Atual</div>
+              <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>Saldo atual</div>
               <div
                 className="td-money"
                 style={{ fontSize: 'var(--text-xl)', color: 'var(--color-primary-800)' }}
@@ -1595,12 +1595,12 @@ export default function CadastrosPage() {
       <ClayModal
         isOpen={isNewFarmModal}
         onClose={() => setIsNewFarmModal(false)}
-        title="Cadastrar Nova Fazenda"
+        title="Cadastrar nova fazenda"
         subtitle="Adicione uma nova propriedade rural com CAR, CNPJ/CPF e localização"
       >
         <form onSubmit={handleSaveFarm} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome da Fazenda"
+            label="Nome da fazenda"
             placeholder="Ex: Fazenda Boa Esperança"
             value={farmName}
             onChange={(e) => {
@@ -1612,13 +1612,13 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClayInput
-              label="CNPJ ou CPF do Produtor"
+              label="CNPJ ou CPF do produtor"
               placeholder="00.000.000/0001-00"
               value={farmCnpjCpf}
               onChange={(e) => setFarmCnpjCpf(e.target.value)}
             />
             <ClayInput
-              label="Área Total (Hectares)"
+              label="Área total (hectares)"
               type="number"
               value={farmArea}
               onChange={(e) => {
@@ -1630,20 +1630,20 @@ export default function CadastrosPage() {
             />
           </div>
           <ClayInput
-            label="Endereço / Rodovia / Linha"
+            label="Endereço / rodovia / linha"
             placeholder="Ex: Rodovia BR-163, Km 740, Zona Rural"
             value={farmAddress}
             onChange={(e) => setFarmAddress(e.target.value)}
           />
           <div className="form-grid-2">
             <ClayInput
-              label="Localização / Município e UF"
+              label="Localização / município e UF"
               placeholder="Ex: Nova Mutum - MT"
               value={farmLocation}
               onChange={(e) => setFarmLocation(e.target.value)}
             />
             <ClayInput
-              label="Número do CAR (Cadastro Ambiental Rural)"
+              label="Número do CAR (cadastro ambiental rural)"
               placeholder="MT-5107909-ABCD.1234.EFGH.5678"
               value={farmCar}
               onChange={(e) => setFarmCar(e.target.value)}
@@ -1654,7 +1654,7 @@ export default function CadastrosPage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Cadastrar Propriedade
+              Cadastrar propriedade
             </ClayButton>
           </div>
         </form>
@@ -1664,12 +1664,12 @@ export default function CadastrosPage() {
       <ClayModal
         isOpen={isNewFieldModal}
         onClose={() => setIsNewFieldModal(false)}
-        title="Cadastrar Novo Talhão"
+        title="Cadastrar novo talhão"
         subtitle="Defina área, tipo de solo, variedade e coordenadas GPS"
       >
         <form onSubmit={handleSaveField} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome / Identificação do Talhão"
+            label="Nome / identificação do talhão"
             placeholder="Ex: Talhão 06 - Chapadão Sul"
             value={fieldName}
             onChange={(e) => {
@@ -1681,7 +1681,7 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClayInput
-              label="Área Útil (Hectares)"
+              label="Área útil (hectares)"
               type="number"
               value={fieldArea}
               onChange={(e) => {
@@ -1692,14 +1692,14 @@ export default function CadastrosPage() {
               error={formErrors.fieldArea}
             />
             <ClaySelect
-              label="Cultura Atual"
+              label="Cultura atual"
               options={[
                 { value: 'Soja', label: 'Soja' },
                 { value: 'Milho', label: 'Milho' },
                 { value: 'Algodão', label: 'Algodão' },
                 { value: 'Trigo', label: 'Trigo' },
                 { value: 'Café', label: 'Café' },
-                { value: 'Pousio', label: 'Pousio / Cobertura' },
+                { value: 'Pousio', label: 'Pousio / cobertura' },
               ]}
               value={fieldCrop}
               onChange={(e) => setFieldCrop(e.target.value)}
@@ -1707,39 +1707,39 @@ export default function CadastrosPage() {
           </div>
           <div className="form-grid-2">
             <ClayInput
-              label="Variedade / Cultivar / Híbrido"
+              label="Variedade / cultivar / híbrido"
               placeholder="Ex: BRS 580, Monsoy 5917, DKB 390"
               value={fieldVariety}
               onChange={(e) => setFieldVariety(e.target.value)}
             />
             <ClaySelect
-              label="Tipo de Solo / Textura"
+              label="Tipo de solo / textura"
               options={[
-                { value: 'Latossolo Vermelho', label: 'Latossolo Vermelho (Argiloso)' },
-                { value: 'Latossolo Amarelo', label: 'Latossolo Amarelo (Médio)' },
-                { value: 'Argissolo Vermelho', label: 'Argissolo Vermelho' },
-                { value: 'Neossolo Quartzarênico', label: 'Neossolo Quartzarênico (Arenoso)' },
-                { value: 'Gleissolo', label: 'Gleissolo (Várzea)' },
+                { value: 'Latossolo Vermelho', label: 'Latossolo vermelho (argiloso)' },
+                { value: 'Latossolo Amarelo', label: 'Latossolo amarelo (médio)' },
+                { value: 'Argissolo Vermelho', label: 'Argissolo vermelho' },
+                { value: 'Neossolo Quartzarênico', label: 'Neossolo quartzarênico (arenoso)' },
+                { value: 'Gleissolo', label: 'Gleissolo (várzea)' },
               ]}
               value={fieldSoil}
               onChange={(e) => setFieldSoil(e.target.value)}
             />
           </div>
           <ClayInput
-            label="Coordenadas Geográficas / GPS (Lat, Lng)"
+            label="Coordenadas geográficas / GPS (lat, lng)"
             placeholder="Ex: -12.5428, -55.7214"
             value={fieldCoordinates}
             onChange={(e) => setFieldCoordinates(e.target.value)}
           />
           <div className="form-grid-2">
             <ClayInput
-              label="Data de Plantio"
+              label="Data de plantio"
               type="date"
               value={fieldPlantingDate}
               onChange={(e) => setFieldPlantingDate(e.target.value)}
             />
             <ClayInput
-              label="Previsão de Colheita"
+              label="Previsão de colheita"
               type="date"
               value={fieldExpectedHarvest}
               onChange={(e) => setFieldExpectedHarvest(e.target.value)}
@@ -1750,7 +1750,7 @@ export default function CadastrosPage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Salvar Talhão
+              Salvar talhão
             </ClayButton>
           </div>
         </form>
@@ -1760,12 +1760,12 @@ export default function CadastrosPage() {
       <ClayModal
         isOpen={isNewSeasonModal}
         onClose={() => setIsNewSeasonModal(false)}
-        title="Cadastrar Nova Safra / Ciclo"
+        title="Cadastrar nova safra / ciclo"
         subtitle="Defina as datas de plantio, previsão de colheita e fechamento da safra"
       >
         <form onSubmit={handleSaveSeason} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome da Safra / Ciclo"
+            label="Nome da safra / ciclo"
             placeholder="Ex: Safra 2026/2027 (Principal)"
             value={seasonName}
             onChange={(e) => {
@@ -1777,7 +1777,7 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClayInput
-              label="Data Início (Plantio)"
+              label="Data início (plantio)"
               type="date"
               value={seasonStartDate}
               onChange={(e) => {
@@ -1787,7 +1787,7 @@ export default function CadastrosPage() {
               required
             />
             <ClayInput
-              label="Previsão de Colheita"
+              label="Previsão de colheita"
               type="date"
               value={seasonExpectedHarvest}
               onChange={(e) => setSeasonExpectedHarvest(e.target.value)}
@@ -1795,7 +1795,7 @@ export default function CadastrosPage() {
             />
           </div>
           <ClayInput
-            label="Data de Encerramento da Safra"
+            label="Data de encerramento da safra"
             type="date"
             value={seasonEndDate}
             onChange={(e) => setSeasonEndDate(e.target.value)}
@@ -1812,7 +1812,7 @@ export default function CadastrosPage() {
               htmlFor="isCurrentSeason"
               style={{ fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}
             >
-              Definir como Safra Vigente principal
+              Definir como safra vigente principal
             </label>
           </div>
           <div className="modal__footer">
@@ -1830,12 +1830,12 @@ export default function CadastrosPage() {
       <ClayModal
         isOpen={isNewSupplierModal}
         onClose={() => setIsNewSupplierModal(false)}
-        title="Cadastrar Fornecedor"
+        title="Cadastrar fornecedor"
         subtitle="Cadastro com validação automática contra duplicidade de CPF/CNPJ"
       >
         <form onSubmit={handleSaveSupplier} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Razão Social / Nome do Fornecedor"
+            label="Razão social / nome do fornecedor"
             placeholder="Ex: Agrodefesas & Sementes MT"
             value={supplierName}
             onChange={(e) => {
@@ -1847,15 +1847,15 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClaySelect
-              label="Categoria de Fornecimento"
+              label="Categoria de fornecimento"
               options={[
-                { value: 'Insumos Agrícolas', label: 'Insumos Agrícolas' },
-                { value: 'Fertilizantes & Corretivos', label: 'Fertilizantes & Corretivos' },
-                { value: 'Defensivos & Químicos', label: 'Defensivos & Químicos' },
-                { value: 'Sementes & Mudas', label: 'Sementes & Mudas' },
-                { value: 'Combustíveis & Lubrificantes', label: 'Combustíveis & Lubrificantes' },
-                { value: 'Peças & Manutenção', label: 'Peças & Manutenção' },
-                { value: 'Serviços Agrícolas / Fretes', label: 'Serviços Agrícolas / Fretes' },
+                { value: 'Insumos Agrícolas', label: 'Insumos agrícolas' },
+                { value: 'Fertilizantes & Corretivos', label: 'Fertilizantes & corretivos' },
+                { value: 'Defensivos & Químicos', label: 'Defensivos & químicos' },
+                { value: 'Sementes & Mudas', label: 'Sementes & mudas' },
+                { value: 'Combustíveis & Lubrificantes', label: 'Combustíveis & lubrificantes' },
+                { value: 'Peças & Manutenção', label: 'Peças & manutenção' },
+                { value: 'Serviços Agrícolas / Fretes', label: 'Serviços agrícolas / fretes' },
               ]}
               value={supplierCategory}
               onChange={(e) => setSupplierCategory(e.target.value)}
@@ -1873,7 +1873,7 @@ export default function CadastrosPage() {
             />
           </div>
           <ClayInput
-            label="Contato / Telefone / E-mail"
+            label="Contato / telefone / e-mail"
             placeholder="Ex: (65) 3549-0000 / comercial@agro.com.br"
             value={supplierContact}
             onChange={(e) => setSupplierContact(e.target.value)}
@@ -1883,7 +1883,7 @@ export default function CadastrosPage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Cadastrar Fornecedor
+              Cadastrar fornecedor
             </ClayButton>
           </div>
         </form>
@@ -1893,12 +1893,12 @@ export default function CadastrosPage() {
       <ClayModal
         isOpen={isNewCustomerModal}
         onClose={() => setIsNewCustomerModal(false)}
-        title="Cadastrar Cliente / Trading"
+        title="Cadastrar cliente / trading"
         subtitle="Cadastro com validação automática contra duplicidade de CPF/CNPJ"
       >
         <form onSubmit={handleSaveCustomer} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Razão Social / Nome do Comprador"
+            label="Razão social / nome do comprador"
             placeholder="Ex: Cargill Agrícola S.A."
             value={customerName}
             onChange={(e) => {
@@ -1910,13 +1910,13 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClaySelect
-              label="Segmento de Mercado"
+              label="Segmento de mercado"
               options={[
-                { value: 'Trading / Exportação', label: 'Trading / Exportação' },
-                { value: 'Cooperativa Agropecuária', label: 'Cooperativa Agropecuária' },
-                { value: 'Indústria / Esmagadora', label: 'Indústria / Esmagadora' },
-                { value: 'Mercado Interno / Granjeiro', label: 'Mercado Interno / Granjeiro' },
-                { value: 'Barter Insumos', label: 'Barter Insumos' },
+                { value: 'Trading / Exportação', label: 'Trading / exportação' },
+                { value: 'Cooperativa Agropecuária', label: 'Cooperativa agropecuária' },
+                { value: 'Indústria / Esmagadora', label: 'Indústria / esmagadora' },
+                { value: 'Mercado Interno / Granjeiro', label: 'Mercado interno / granjeiro' },
+                { value: 'Barter Insumos', label: 'Barter insumos' },
               ]}
               value={customerSegment}
               onChange={(e) => setCustomerSegment(e.target.value)}
@@ -1934,7 +1934,7 @@ export default function CadastrosPage() {
             />
           </div>
           <ClayInput
-            label="Contato / Telefone / E-mail"
+            label="Contato / telefone / e-mail"
             placeholder="Ex: mesa.graos@cargill.com"
             value={customerContact}
             onChange={(e) => setCustomerContact(e.target.value)}
@@ -1944,7 +1944,7 @@ export default function CadastrosPage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Cadastrar Cliente
+              Cadastrar cliente
             </ClayButton>
           </div>
         </form>
@@ -1962,7 +1962,7 @@ export default function CadastrosPage() {
       >
         <form onSubmit={handleSaveMachine} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome / Identificação do Equipamento"
+            label="Nome / identificação do equipamento"
             placeholder="Ex: Colheitadeira Case IH Axial-Flow 8250"
             value={machineName}
             onChange={(e) => {
@@ -1974,24 +1974,24 @@ export default function CadastrosPage() {
           />
           <div className="form-grid-2">
             <ClaySelect
-              label="Tipo / Categoria de Equipamento"
+              label="Tipo / categoria de equipamento"
               options={[
-                { value: 'Trator Pesado', label: 'Trator Pesado (> 250 CV)' },
-                { value: 'Trator Médio', label: 'Trator Médio (100 - 250 CV)' },
-                { value: 'Colheitadeira de Grãos', label: 'Colheitadeira de Grãos' },
-                { value: 'Pulverizador Autopropelido', label: 'Pulverizador Autopropelido' },
-                { value: 'Plantadeira / Semeadora', label: 'Plantadeira / Semeadora' },
-                { value: 'Caminhão Graneleiro', label: 'Caminhão Graneleiro' },
+                { value: 'Trator Pesado', label: 'Trator pesado (> 250 CV)' },
+                { value: 'Trator Médio', label: 'Trator médio (100 - 250 CV)' },
+                { value: 'Colheitadeira de Grãos', label: 'Colheitadeira de grãos' },
+                { value: 'Pulverizador Autopropelido', label: 'Pulverizador autopropelido' },
+                { value: 'Plantadeira / Semeadora', label: 'Plantadeira / semeadora' },
+                { value: 'Caminhão Graneleiro', label: 'Caminhão graneleiro' },
                 {
                   value: 'Implemento / Grade / Descompactador',
-                  label: 'Implemento / Grade / Descompactador',
+                  label: 'Implemento / grade / descompactador',
                 },
               ]}
               value={machineType}
               onChange={(e) => setMachineType(e.target.value)}
             />
             <ClaySelect
-              label="Marca / Fabricante"
+              label="Marca / fabricante"
               options={[
                 { value: 'John Deere', label: 'John Deere' },
                 { value: 'Case IH', label: 'Case IH' },
@@ -2001,7 +2001,7 @@ export default function CadastrosPage() {
                 { value: 'Massey Ferguson', label: 'Massey Ferguson' },
                 { value: 'Fendt', label: 'Fendt' },
                 { value: 'Stara', label: 'Stara' },
-                { value: 'Outra / Implemento', label: 'Outra Marca / Fabricante' },
+                { value: 'Outra / Implemento', label: 'Outra marca / fabricante' },
               ]}
               value={machineBrand}
               onChange={(e) => setMachineBrand(e.target.value)}
@@ -2010,13 +2010,13 @@ export default function CadastrosPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Modelo Específico"
+              label="Modelo específico"
               placeholder="Ex: 8R 370 ou 8250"
               value={machineModel}
               onChange={(e) => setMachineModel(e.target.value)}
             />
             <ClayInput
-              label="Ano de Fabricação"
+              label="Ano de fabricação"
               type="number"
               placeholder="2023"
               value={machineYear}
@@ -2026,14 +2026,14 @@ export default function CadastrosPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Placa / Identificador Interno"
+              label="Placa / identificador interno"
               placeholder="Ex: AGRO-JD01 ou MT-SRR-8250"
               value={machinePlate}
               onChange={(e) => setMachinePlate(e.target.value)}
               required
             />
             <ClayInput
-              label="Número do Chassi / Série do Fabricante"
+              label="Número do chassi / série do fabricante"
               placeholder="Ex: 1RW8370PCPC049281"
               value={machineChassis}
               onChange={(e) => setMachineChassis(e.target.value)}
@@ -2042,7 +2042,7 @@ export default function CadastrosPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Custo Operacional Total (R$/hora)"
+              label="Custo operacional total (R$/hora)"
               type="number"
               step="0.01"
               value={machineHourCost}
@@ -2050,7 +2050,7 @@ export default function CadastrosPage() {
               required
             />
             <ClayInput
-              label="Consumo Estimado (L/hora)"
+              label="Consumo estimado (L/hora)"
               type="number"
               step="0.1"
               value={machineFuelConsumption}
@@ -2059,11 +2059,11 @@ export default function CadastrosPage() {
           </div>
 
           <ClaySelect
-            label="Status Operacional"
+            label="Status operacional"
             options={[
-              { value: 'Operacional', label: 'Operacional (Pronto para campo)' },
-              { value: 'Manutenção', label: 'Em Manutenção / Oficina' },
-              { value: 'Inativo', label: 'Inativo / Desmobilizado' },
+              { value: 'Operacional', label: 'Operacional (pronto para campo)' },
+              { value: 'Manutenção', label: 'Em manutenção / oficina' },
+              { value: 'Inativo', label: 'Inativo / desmobilizado' },
             ]}
             value={machineStatus}
             onChange={(e) => setMachineStatus(e.target.value)}
@@ -2099,7 +2099,7 @@ export default function CadastrosPage() {
       >
         <form onSubmit={handleSaveEmployee} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome Completo do Colaborador"
+            label="Nome completo do colaborador"
             placeholder="Ex: José Carlos Ribeiro"
             value={employeeName}
             onChange={(e) => {
@@ -2112,7 +2112,7 @@ export default function CadastrosPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Cargo / Função no Campo"
+              label="Cargo / função no campo"
               placeholder="Ex: Tratorista Sênior, Operador de Colheitadeira, Agrônomo"
               value={employeeRole}
               onChange={(e) => {
@@ -2123,12 +2123,12 @@ export default function CadastrosPage() {
               error={formErrors.employeeRole}
             />
             <ClaySelect
-              label="Regime de Trabalho"
+              label="Regime de trabalho"
               options={[
-                { value: 'CLT', label: 'CLT (Mensalista Rural)' },
-                { value: 'Diarista', label: 'Diarista (Trabalhador Eventual)' },
-                { value: 'Temporário', label: 'Temporário (Safra / Colheita)' },
-                { value: 'PJ', label: 'Prestador de Serviço (PJ)' },
+                { value: 'CLT', label: 'CLT (mensalista rural)' },
+                { value: 'Diarista', label: 'Diarista (trabalhador eventual)' },
+                { value: 'Temporário', label: 'Temporário (safra / colheita)' },
+                { value: 'PJ', label: 'Prestador de serviço (PJ)' },
               ]}
               value={employeeType}
               onChange={(e) => setEmployeeType(e.target.value)}
@@ -2152,7 +2152,7 @@ export default function CadastrosPage() {
 
           <div className="form-grid-3">
             <ClayInput
-              label="Salário / Remuneração Base (R$)"
+              label="Salário / remuneração base (R$)"
               type="number"
               step="0.01"
               value={employeeRemuneration}
@@ -2163,7 +2163,7 @@ export default function CadastrosPage() {
               required
             />
             <ClayInput
-              label="Encargos & Benefícios (R$)"
+              label="Encargos & benefícios (R$)"
               type="number"
               step="0.01"
               value={employeeAdditionalCosts}
@@ -2173,7 +2173,7 @@ export default function CadastrosPage() {
               }}
             />
             <ClayInput
-              label="Custo / Hora Final (R$/h)"
+              label="Custo / hora final (R$/h)"
               type="number"
               step="0.01"
               value={employeeHourCost}
@@ -2184,17 +2184,17 @@ export default function CadastrosPage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Data de Admissão"
+              label="Data de admissão"
               type="date"
               value={employeeAdmissionDate}
               onChange={(e) => setEmployeeAdmissionDate(e.target.value)}
             />
             <ClaySelect
-              label="Situação / Status"
+              label="Situação / status"
               options={[
-                { value: 'Ativo', label: 'Ativo (Em atividade no campo)' },
-                { value: 'Férias', label: 'Em Férias Regulamentares' },
-                { value: 'Afastado', label: 'Afastado (INSS / Licença)' },
+                { value: 'Ativo', label: 'Ativo (em atividade no campo)' },
+                { value: 'Férias', label: 'Em férias regulamentares' },
+                { value: 'Afastado', label: 'Afastado (INSS / licença)' },
                 { value: 'Desligado', label: 'Desligado' },
               ]}
               value={employeeStatus}
@@ -2203,7 +2203,7 @@ export default function CadastrosPage() {
           </div>
 
           <ClayInput
-            label="Observações / Treinamentos / Certificados (NR-31, CNH, etc.)"
+            label="Observações / treinamentos / certificados (NR-31, CNH, etc.)"
             placeholder="Ex: CNH Categoria C, Treinamento de Piloto Automático Trimble/JD, NR-31"
             value={employeeNotes}
             onChange={(e) => setEmployeeNotes(e.target.value)}
@@ -2245,7 +2245,7 @@ export default function CadastrosPage() {
         isOpen={!!deletingEmployee}
         onClose={() => setDeletingEmployee(null)}
         onConfirm={confirmDeleteEmployee}
-        title="Remover Colaborador"
+        title="Remover colaborador"
         description={
           deletingEmployee
             ? `Deseja realmente remover "${deletingEmployee.name}" do quadro de colaboradores? Esta ação não pode ser desfeita.`

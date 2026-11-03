@@ -26,6 +26,7 @@ import {
   Check,
   Link2,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 export default function ConciliacaoPage() {
   const moduleAllowed = useModuleGuard('conciliacao');
@@ -97,7 +98,7 @@ export default function ConciliacaoPage() {
       await matchStatement(matchModalStatement.id, selectedCandidateIds);
       addToast({
         type: 'success',
-        title: 'Lançamento Conciliado',
+        title: 'Lançamento conciliado',
         message:
           selectedCandidateIds.length > 1
             ? `Extrato vinculado a ${selectedCandidateIds.length} lançamentos do sistema.`
@@ -129,14 +130,14 @@ export default function ConciliacaoPage() {
       if (res.success) {
         addToast({
           type: 'success',
-          title: 'Extrato Importado!',
+          title: 'Extrato importado',
           message: res.message || `${res.count} lançamentos importados com sucesso.`,
         });
         await reloadFromDB();
       } else {
         addToast({
           type: 'danger',
-          title: 'Falha na Importação',
+          title: 'Falha na importação',
           message: res.error || 'Não foi possível interpretar o arquivo de extrato.',
         });
       }
@@ -232,14 +233,14 @@ NEWFILEUID:NONE
       if (res.success) {
         addToast({
           type: 'success',
-          title: 'Extrato OFX Importado!',
+          title: 'Extrato OFX importado',
           message: `${res.count} lançamentos bancários carregados e salvos no banco.`,
         });
         await reloadFromDB();
       } else {
         addToast({
           type: 'danger',
-          title: 'Falha na Importação',
+          title: 'Falha na importação',
           message: res.error || 'Não foi possível carregar o extrato simulado.',
         });
       }
@@ -247,7 +248,7 @@ NEWFILEUID:NONE
       console.error(err);
       addToast({
         type: 'danger',
-        title: 'Erro de Conexão',
+        title: 'Erro de conexão',
         message: 'Não foi possível importar o extrato. Verifique o servidor.',
       });
     } finally {
@@ -262,7 +263,7 @@ NEWFILEUID:NONE
       if (res.success) {
         addToast({
           type: 'success',
-          title: 'Conciliação Automática Concluída!',
+          title: 'Conciliação automática concluída',
           message: res.message || 'Lançamentos bancários conferidos com sucesso.',
         });
         await reloadFromDB();
@@ -303,7 +304,7 @@ NEWFILEUID:NONE
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Conciliação Bancária</h1>
+          <h1 className="page-title">Conciliação bancária</h1>
           <p className="page-subtitle">
             Importação real de arquivos OFX/CSV, motor de auto-matching com lançamentos e
             conferência de saldo
@@ -351,7 +352,7 @@ NEWFILEUID:NONE
           <div className="flex-row" style={{ gap: 'var(--space-3)', alignItems: 'center' }}>
             <Building2 size={22} color="var(--color-primary-600)" />
             <ClaySelect
-              label="Conta Bancária Selecionada"
+              label="Conta bancária selecionada"
               options={bankAccounts.map((b) => ({
                 value: b.id,
                 label: `${b.bankName} (Ag: ${b.agency} • CC: ${b.accountNumber})`,
@@ -365,9 +366,9 @@ NEWFILEUID:NONE
           <div className="flex-row" style={{ gap: 'var(--space-6)' }}>
             <div>
               <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                Saldo Registrado no Sistema
+                Saldo registrado no sistema
               </div>
-              <div className="td-money" style={{ fontSize: 'var(--text-lg)', fontWeight: 'bold' }}>
+              <div className="td-money" style={{ fontSize: 'var(--text-lg)', fontWeight: 600 }}>
                 R${' '}
                 {selectedBank?.balance?.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) ||
                   '0,00'}
@@ -375,13 +376,13 @@ NEWFILEUID:NONE
             </div>
             <div>
               <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                Saldo no Extrato OFX
+                Saldo no extrato OFX
               </div>
               <div
                 className="td-money"
                 style={{
                   fontSize: 'var(--text-lg)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--color-primary-700)',
                 }}
               >
@@ -397,21 +398,21 @@ NEWFILEUID:NONE
       {/* KPIs */}
       <div className="grid-3">
         <KpiCard
-          label="Itens no Extrato Importado"
+          label="Itens no extrato importado"
           value={`${bankItems.length} transações`}
           icon={<FileText size={20} />}
           iconColor="blue"
           subtext="Último período bancário"
         />
         <KpiCard
-          label="Transações Conciliadas"
+          label="Transações conciliadas"
           value={`${matchedCount} itens`}
           icon={<CheckCircle2 size={20} />}
           iconColor="green"
           subtext="Saldos conferidos e validados"
         />
         <KpiCard
-          label="Pendências de Match"
+          label="Pendências de match"
           value={`${pendingCount} itens`}
           icon={<AlertTriangle size={20} />}
           iconColor="amber"
@@ -440,7 +441,7 @@ NEWFILEUID:NONE
         <h3
           style={{
             fontSize: 'var(--text-md)',
-            fontWeight: 'bold',
+            fontWeight: 600,
             color: 'var(--text-primary)',
             marginBottom: '4px',
           }}
@@ -457,7 +458,7 @@ NEWFILEUID:NONE
           Suporte automático a Banco do Brasil, Sicredi, Sicoob, Bradesco, Santander e Itaú
         </p>
         <ClayButton variant="ghost" size="sm">
-          Selecionar Arquivo do Computador
+          Selecionar arquivo do computador
         </ClayButton>
       </div>
 
@@ -465,7 +466,7 @@ NEWFILEUID:NONE
       <ClayCard>
         <div className="card-header">
           <div>
-            <h2 className="card-title">Transações do Extrato vs Lançamentos do Sistema</h2>
+            <h2 className="card-title">Transações do extrato vs lançamentos do sistema</h2>
             <p className="card-subtitle">
               O motor de correspondência identifica automaticamente contas a pagar e receber por
               valor e proximidade de data
@@ -485,11 +486,11 @@ NEWFILEUID:NONE
             <table className="clay-table">
               <thead>
                 <tr>
-                  <th>Data Extrato</th>
-                  <th>Histórico no Banco</th>
+                  <th>Data extrato</th>
+                  <th>Histórico no banco</th>
                   <th style={{ textAlign: 'right' }}>Valor</th>
-                  <th>Correspondência Identificada</th>
-                  <th style={{ textAlign: 'center' }}>Grau de Confiança</th>
+                  <th>Correspondência identificada</th>
+                  <th style={{ textAlign: 'center' }}>Grau de confiança</th>
                   <th style={{ textAlign: 'center' }}>Status</th>
                   <th style={{ textAlign: 'right' }}>Ação</th>
                 </tr>
@@ -497,7 +498,7 @@ NEWFILEUID:NONE
               <tbody>
                 {bankItems.map((item) => (
                   <tr key={item.id}>
-                    <td className="td-date">{item.date}</td>
+                    <td className="td-date">{formatDate(item.date)}</td>
                     <td
                       style={{
                         fontWeight: '600',
@@ -530,7 +531,7 @@ NEWFILEUID:NONE
                         </span>
                       ) : item.matchedTransactionId ? (
                         <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                          ✓ Lançamento #{item.matchedTransactionId.slice(0, 8)}... (Correspondência
+                          Lançamento #{item.matchedTransactionId.slice(0, 8)}... (Correspondência
                           encontrada)
                         </span>
                       ) : (
@@ -576,7 +577,7 @@ NEWFILEUID:NONE
       <ClayModal
         isOpen={!!matchModalStatement}
         onClose={() => setMatchModalStatement(null)}
-        title="Vincular Lançamento do Extrato"
+        title="Vincular lançamento do extrato"
         subtitle={
           matchModalStatement
             ? `${matchModalStatement.description} • R$ ${matchModalStatement.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
@@ -626,7 +627,7 @@ NEWFILEUID:NONE
           {matchModalStatement && (
             <span
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 color:
                   Math.abs(selectedTotal - Math.abs(matchModalStatement.amount)) < 0.05
                     ? 'var(--color-primary-700)'
@@ -634,7 +635,7 @@ NEWFILEUID:NONE
               }}
             >
               {Math.abs(selectedTotal - Math.abs(matchModalStatement.amount)) < 0.05
-                ? '✓ Soma confere'
+                ? 'Soma confere'
                 : `Diferença: R$ ${(Math.abs(matchModalStatement.amount) - selectedTotal).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
             </span>
           )}

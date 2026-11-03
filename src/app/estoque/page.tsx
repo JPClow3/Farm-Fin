@@ -40,6 +40,7 @@ import {
   TrendingDown,
   ShoppingBag,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 export default function EstoquePage() {
   const moduleAllowed = useModuleGuard('estoque');
@@ -344,7 +345,7 @@ export default function EstoquePage() {
     if (!itemName.trim() || qty <= 0) {
       addToast({
         type: 'warning',
-        title: 'Dados Incompletos',
+        title: 'Dados incompletos',
         message: 'Preencha o nome do insumo e informe uma quantidade válida.',
       });
       return;
@@ -371,7 +372,7 @@ export default function EstoquePage() {
 
       addToast({
         type: 'success',
-        title: 'Entrada Registrada com Sucesso!',
+        title: 'Entrada registrada com sucesso',
         message: `${qty} ${unit} de "${itemName}" integrados ao almoxarifado. Custo Médio Ponderado (CMP) atualizado para R$ ${projectedCMP.newAvgCost.toFixed(2)}/${unit}.`,
       });
 
@@ -392,7 +393,7 @@ export default function EstoquePage() {
     if (!targetItem || qty <= 0) {
       addToast({
         type: 'warning',
-        title: 'Dados Inválidos',
+        title: 'Dados inválidos',
         message: 'Selecione o insumo e a quantidade a aplicar.',
       });
       return;
@@ -401,7 +402,7 @@ export default function EstoquePage() {
     if (qty > targetItem.quantity) {
       addToast({
         type: 'danger',
-        title: 'Estoque Insuficiente',
+        title: 'Estoque insuficiente',
         message: `Saldo disponível no galpão: ${targetItem.quantity} ${targetItem.unit}.`,
       });
       return;
@@ -431,7 +432,7 @@ export default function EstoquePage() {
 
       addToast({
         type: 'success',
-        title: 'Aplicação no Talhão Registrada!',
+        title: 'Aplicação no talhão registrada',
         message: `Baixa de ${qty} ${targetItem.unit} no ${targetField?.name}. Custo direto alocado: R$ ${exitCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (CMP: R$ ${targetItem.averageCost.toFixed(2)}/${targetItem.unit}).`,
       });
 
@@ -463,14 +464,14 @@ export default function EstoquePage() {
 
       addToast({
         type: 'success',
-        title: 'Download Iniciado',
-        message: 'Planilha Excel do Livro Kardex gerada com sucesso!',
+        title: 'Download iniciado',
+        message: 'Planilha Excel do Livro Kardex gerada com sucesso',
       });
     } catch (err) {
       console.error('Error exporting Kardex to Excel:', err);
       addToast({
         type: 'danger',
-        title: 'Erro na Exportação',
+        title: 'Erro na exportação',
         message: 'Não foi possível gerar a planilha do Livro Kardex.',
       });
     } finally {
@@ -482,11 +483,11 @@ export default function EstoquePage() {
     {
       key: 'date',
       header: 'Data',
-      render: (row) => <span className="td-date">{row.date}</span>,
+      render: (row) => <span className="td-date">{formatDate(row.date)}</span>,
     },
     {
       key: 'itemName',
-      header: 'Insumo & Lote',
+      header: 'Insumo & lote',
       render: (row) => (
         <div className="flex-col" style={{ gap: '2px' }}>
           <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>{row.itemName}</span>
@@ -511,7 +512,7 @@ export default function EstoquePage() {
     },
     {
       key: 'fieldOrSupplier',
-      header: 'Origem / Destino',
+      header: 'Origem / destino',
       render: (row) => (
         <div className="flex-col" style={{ gap: '2px' }}>
           <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: '500' }}>
@@ -530,7 +531,7 @@ export default function EstoquePage() {
       render: (row) => (
         <span
           style={{
-            fontWeight: 'bold',
+            fontWeight: 600,
             color: row.type === 'entrada' ? 'var(--color-success-700)' : 'var(--color-danger-700)',
           }}
         >
@@ -540,7 +541,7 @@ export default function EstoquePage() {
     },
     {
       key: 'unitCost',
-      header: 'Custo Unit. (CMP)',
+      header: 'Custo unit. (CMP)',
       align: 'right',
       render: (row) => (
         <span className="td-money" style={{ fontSize: 'var(--text-xs)' }}>
@@ -550,7 +551,7 @@ export default function EstoquePage() {
     },
     {
       key: 'runningBalanceQty',
-      header: 'Saldo Físico',
+      header: 'Saldo físico',
       align: 'right',
       render: (row) => (
         <span style={{ fontWeight: '600', color: 'var(--text-primary)' }}>
@@ -560,10 +561,10 @@ export default function EstoquePage() {
     },
     {
       key: 'runningBalanceValue',
-      header: 'Saldo Valorizado (CMP)',
+      header: 'Saldo valorizado (CMP)',
       align: 'right',
       render: (row) => (
-        <span className="td-money" style={{ fontWeight: 'bold' }}>
+        <span className="td-money" style={{ fontWeight: 600 }}>
           R$ {row.runningBalanceValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
         </span>
       ),
@@ -579,19 +580,19 @@ export default function EstoquePage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Estoque de Insumos & Livro Kardex</h1>
+          <h1 className="page-title">Estoque de insumos & livro Kardex</h1>
           <p className="page-subtitle">
-            Gestão física e contábil com Custo Médio Ponderado (CMP), rastreabilidade ponta-a-ponta de lotes e alertas de ressuprimento
+            Gestão física e contábil com custo médio ponderado (CMP), rastreabilidade ponta-a-ponta de lotes e alertas de ressuprimento
           </p>
         </div>
         <div className="flex-row flex-wrap" style={{ gap: 'var(--space-2)' }}>
           <ClayButton variant="secondary" onClick={() => setIsExitModalOpen(true)}>
             <ArrowUpFromLine size={15} style={{ marginRight: '6px' }} />
-            Baixa / Aplicação no Talhão
+            Baixa / aplicação no talhão
           </ClayButton>
           <ClayButton variant="primary" onClick={() => setIsEntryModalOpen(true)}>
             <ArrowDownToLine size={15} style={{ marginRight: '6px' }} />
-            Nova Entrada (Compra)
+            Nova entrada (compra)
           </ClayButton>
         </div>
       </div>
@@ -627,7 +628,7 @@ export default function EstoquePage() {
               </ClayButton>
               <ClayButton size="sm" variant="danger" onClick={() => setIsEntryModalOpen(true)}>
                 <ShoppingBag size={14} style={{ marginRight: '4px' }} />
-                Comprar / Repor
+                Comprar / repor
               </ClayButton>
             </div>
           </div>
@@ -637,21 +638,21 @@ export default function EstoquePage() {
       {/* Top Analytical KPIs */}
       <div className="grid-4">
         <KpiCard
-          label="Valor Total em Almoxarifado"
+          label="Valor total em almoxarifado"
           value={`R$ ${totalStockValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<Package size={20} />}
           iconColor="blue"
           subtext="Patrimônio imobilizado avaliado por CMP"
         />
         <KpiCard
-          label="Insumos Cadastrados"
+          label="Insumos cadastrados"
           value={`${activeStockItems.length} itens`}
           icon={<Sprout size={20} />}
           iconColor="green"
           subtext="Fertilizantes, defensivos, sementes, diesel"
         />
         <KpiCard
-          label="Alertas de Ressuprimento"
+          label="Alertas de ressuprimento"
           value={`${alertSummary.lowStockCount} em risco`}
           icon={<AlertTriangle size={20} />}
           iconColor="red"
@@ -705,10 +706,10 @@ export default function EstoquePage() {
                 <ClaySelect
                   label=""
                   options={[
-                    { value: 'todos', label: 'Todos os Status' },
-                    { value: 'minimo', label: 'Abaixo do Mínimo' },
-                    { value: 'critico', label: 'Estoque Crítico / Zerado' },
-                    { value: 'vencendo', label: 'Vencendo / Vencidos' },
+                    { value: 'todos', label: 'Todos os status' },
+                    { value: 'minimo', label: 'Abaixo do mínimo' },
+                    { value: 'critico', label: 'Estoque crítico / zerado' },
+                    { value: 'vencendo', label: 'Vencendo / vencidos' },
                   ]}
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as any)}
@@ -770,7 +771,7 @@ export default function EstoquePage() {
                       )}
                       {stockCat === 'minimo' && (
                         <span className="badge badge--warning" style={{ fontSize: '10px' }}>
-                          Abaixo Mínimo
+                          Abaixo mínimo
                         </span>
                       )}
                       {expiryCat === 'vencido' && (
@@ -789,7 +790,7 @@ export default function EstoquePage() {
                   <h3
                     style={{
                       fontSize: 'var(--text-md)',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: 'var(--text-primary)',
                       marginBottom: '4px',
                       whiteSpace: 'nowrap',
@@ -823,12 +824,12 @@ export default function EstoquePage() {
                   <div className="flex-between" style={{ marginBottom: '12px' }}>
                     <div>
                       <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                        Saldo Disponível
+                        Saldo disponível
                       </div>
                       <div
                         style={{
                           fontSize: 'var(--text-xl)',
-                          fontWeight: 'bold',
+                          fontWeight: 600,
                           color: isLow ? 'var(--color-danger-700)' : 'var(--text-primary)',
                         }}
                       >
@@ -838,7 +839,7 @@ export default function EstoquePage() {
 
                     <div style={{ textAlign: 'right' }}>
                       <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                        Custo Médio (CMP)
+                        Custo médio (CMP)
                       </div>
                       <div
                         className="td-money"
@@ -854,7 +855,7 @@ export default function EstoquePage() {
                       className="flex-between"
                       style={{ fontSize: '11px', color: 'var(--text-secondary)' }}
                     >
-                      <span>Nível de Segurança</span>
+                      <span>Nível de segurança</span>
                       <span>Mínimo: {item.minQuantity} {item.unit}</span>
                     </div>
                     <ProgressBar
@@ -873,7 +874,7 @@ export default function EstoquePage() {
                     </span>
                     <span
                       className="td-money"
-                      style={{ fontSize: 'var(--text-sm)', fontWeight: 'bold' }}
+                      style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}
                     >
                       R$ {(item.quantity * item.averageCost).toLocaleString('pt-BR', {
                         minimumFractionDigits: 2,
@@ -893,7 +894,7 @@ export default function EstoquePage() {
         <ClayCard>
           <div className="card-header flex-between flex-wrap" style={{ gap: 'var(--space-4)' }}>
             <div>
-              <h2 className="card-title">Ficha Kardex — Movimentações Contábeis</h2>
+              <h2 className="card-title">Ficha Kardex — movimentações contábeis</h2>
               <p className="card-subtitle">
                 Livro contábil de entradas por NF-e e saídas para aplicação com apuração contínua do saldo físico e valorizado (CMP)
               </p>
@@ -924,9 +925,9 @@ export default function EstoquePage() {
             }}
           >
             <ClaySelect
-              label="Filtrar Insumo"
+              label="Filtrar insumo"
               options={[
-                { value: 'todos', label: 'Todos os Insumos' },
+                { value: 'todos', label: 'Todos os insumos' },
                 ...activeStockItems.map((i) => ({ value: i.id, label: i.name })),
               ]}
               value={kardexItemFilter}
@@ -934,25 +935,25 @@ export default function EstoquePage() {
             />
 
             <ClaySelect
-              label="Tipo de Operação"
+              label="Tipo de operação"
               options={[
-                { value: 'todos', label: 'Todas as Operações' },
+                { value: 'todos', label: 'Todas as operações' },
                 { value: 'entrada', label: 'Entradas (Compras/NF)' },
-                { value: 'saida', label: 'Saídas (Aplicações)' },
+                { value: 'saida', label: 'Saídas (aplicações)' },
               ]}
               value={kardexTypeFilter}
               onChange={(e) => setKardexTypeFilter(e.target.value as any)}
             />
 
             <ClayInput
-              label="Data Inicial"
+              label="Data inicial"
               type="date"
               value={kardexStartDate}
               onChange={(e) => setKardexStartDate(e.target.value)}
             />
 
             <ClayInput
-              label="Data Final"
+              label="Data final"
               type="date"
               value={kardexEndDate}
               onChange={(e) => setKardexEndDate(e.target.value)}
@@ -974,8 +975,8 @@ export default function EstoquePage() {
           <ClayCard size="sm">
             <div className="flex-between flex-wrap" style={{ gap: 'var(--space-3)' }}>
               <div>
-                <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 'bold' }}>
-                  Rastreabilidade Completa de Lotes e Aplicação Agronômica
+                <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                  Rastreabilidade completa de lotes e aplicação agronômica
                 </h3>
                 <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   Acompanhe cada lote adquirido desde a nota fiscal até os talhões de aplicação, maquinários e operadores
@@ -1001,7 +1002,7 @@ export default function EstoquePage() {
               <ClayCard key={lot.batchNumber}>
                 <div className="flex-between" style={{ marginBottom: '8px' }}>
                   <div className="flex-row" style={{ gap: '6px', alignItems: 'center' }}>
-                    <span className="badge badge--primary" style={{ fontWeight: 'bold' }}>
+                    <span className="badge badge--primary" style={{ fontWeight: 600 }}>
                       LOTE: {lot.batchNumber}
                     </span>
                     <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
@@ -1026,7 +1027,7 @@ export default function EstoquePage() {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 'bold', marginBottom: '6px' }}>
+                <h3 style={{ fontSize: 'var(--text-md)', fontWeight: 600, marginBottom: '6px' }}>
                   {lot.itemName}
                 </h3>
 
@@ -1041,20 +1042,20 @@ export default function EstoquePage() {
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Entrada Total</div>
-                    <div style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
+                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Entrada total</div>
+                    <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
                       {lot.totalEnteredQty.toLocaleString('pt-BR')} {lot.unit}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Aplicado em Campo</div>
-                    <div style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)', color: 'var(--color-danger-700)' }}>
+                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Aplicado em campo</div>
+                    <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--color-danger-700)' }}>
                       {lot.totalExitedQty.toLocaleString('pt-BR')} {lot.unit}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Saldo em Galpão</div>
-                    <div style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)', color: 'var(--color-success-700)' }}>
+                    <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>Saldo em galpão</div>
+                    <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--color-success-700)' }}>
                       {lot.remainingQty.toLocaleString('pt-BR')} {lot.unit}
                     </div>
                   </div>
@@ -1073,7 +1074,7 @@ export default function EstoquePage() {
                   )}
                   <div className="flex-between">
                     <span style={{ color: 'var(--text-secondary)' }}>Patrimônio Restante:</span>
-                    <span className="td-money" style={{ fontWeight: 'bold' }}>
+                    <span className="td-money" style={{ fontWeight: 600 }}>
                       R$ {lot.totalImmobilizedValue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
@@ -1082,7 +1083,7 @@ export default function EstoquePage() {
                 {/* Applications list */}
                 {lot.applications.length > 0 ? (
                   <div style={{ borderTop: '1px solid rgba(212, 201, 186, 0.4)', paddingTop: '8px' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '6px', color: 'var(--text-secondary)' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 600, marginBottom: '6px', color: 'var(--text-secondary)' }}>
                       Destinação nos Talhões ({lot.applications.length} aplicações):
                     </div>
                     <div className="flex-col" style={{ gap: '4px' }}>
@@ -1100,10 +1101,10 @@ export default function EstoquePage() {
                           <div>
                             <strong>{app.fieldName || 'Talhão Geral'}</strong>
                             <span style={{ color: 'var(--text-tertiary)', marginLeft: '6px' }}>
-                              ({app.date} • {app.machinery || 'Trator'})
+                              ({formatDate(app.date)} • {app.machinery || 'Trator'})
                             </span>
                           </div>
-                          <span style={{ fontWeight: 'bold', color: 'var(--color-danger-700)' }}>
+                          <span style={{ fontWeight: 600, color: 'var(--color-danger-700)' }}>
                             -{app.quantity} {app.unit} (R$ {app.totalCost.toLocaleString('pt-BR')})
                           </span>
                         </div>
@@ -1127,14 +1128,14 @@ export default function EstoquePage() {
         <ClayCard>
           <div className="card-header flex-between flex-wrap">
             <div>
-              <h2 className="card-title">Central de Alertas & Plano de Ressuprimento</h2>
+              <h2 className="card-title">Central de alertas & plano de ressuprimento</h2>
               <p className="card-subtitle">
                 Diagnóstico de ruptura de insumos, pontos de reposição preventiva e estimativa de compras
               </p>
             </div>
             <ClayButton variant="primary" size="sm" onClick={() => setIsEntryModalOpen(true)}>
               <ShoppingBag size={14} style={{ marginRight: '6px' }} />
-              Nova Ordem de Compra
+              Nova ordem de compra
             </ClayButton>
           </div>
 
@@ -1148,7 +1149,7 @@ export default function EstoquePage() {
                 }}
               >
                 <CheckCircle2 size={40} color="var(--color-success-600)" style={{ margin: '0 auto 8px auto' }} />
-                <h3 style={{ color: 'var(--text-primary)', fontWeight: 'bold' }}>
+                <h3 style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
                   Todos os insumos estão em níveis seguros de estoque!
                 </h3>
                 <p style={{ fontSize: 'var(--text-xs)' }}>
@@ -1175,7 +1176,7 @@ export default function EstoquePage() {
                 >
                   <div className="flex-col" style={{ gap: '2px', minWidth: '220px' }}>
                     <div className="flex-row" style={{ gap: '6px', alignItems: 'center' }}>
-                      <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
+                      <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
                         {al.name}
                       </span>
                       <span className="badge badge--primary" style={{ fontSize: '10px' }}>
@@ -1194,9 +1195,9 @@ export default function EstoquePage() {
 
                   <div className="flex-col" style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                      Sugestão de Reposição
+                      Sugestão de reposição
                     </div>
-                    <div style={{ fontWeight: 'bold', color: 'var(--color-primary-700)' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--color-primary-700)' }}>
                       +{al.suggestedReorderQty} {al.unit}
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
@@ -1230,12 +1231,12 @@ export default function EstoquePage() {
       <ClayModal
         isOpen={isEntryModalOpen}
         onClose={() => setIsEntryModalOpen(false)}
-        title="Entrada de Insumo no Almoxarifado"
-        subtitle="Registre uma nota fiscal de compra com recálculo automático de Custo Médio Ponderado (CMP)"
+        title="Entrada de insumo no almoxarifado"
+        subtitle="Registre uma nota fiscal de compra com recálculo automático de custo médio ponderado (CMP)"
       >
         <form onSubmit={handleCreateEntry} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClayInput
-            label="Nome do Produto / Insumo"
+            label="Nome do produto / insumo"
             placeholder="Ex: Fertilizante NPK 04-14-08 Granel"
             value={itemName}
             onChange={(e) => setItemName(e.target.value)}
@@ -1246,10 +1247,10 @@ export default function EstoquePage() {
             <ClaySelect
               label="Categoria"
               options={[
-                { value: 'Fertilizantes', label: 'Fertilizantes & Corretivos' },
-                { value: 'Defensivos', label: 'Defensivos Químicos' },
-                { value: 'Sementes', label: 'Sementes & Mudas' },
-                { value: 'Combustíveis', label: 'Combustíveis & Lubrificantes' },
+                { value: 'Fertilizantes', label: 'Fertilizantes & corretivos' },
+                { value: 'Defensivos', label: 'Defensivos químicos' },
+                { value: 'Sementes', label: 'Sementes & mudas' },
+                { value: 'Combustíveis', label: 'Combustíveis & lubrificantes' },
               ]}
               value={itemCategory}
               onChange={(e) =>
@@ -1259,7 +1260,7 @@ export default function EstoquePage() {
               }
             />
             <ClaySelect
-              label="Unidade de Medida"
+              label="Unidade de medida"
               options={[
                 { value: 'ton', label: 'Toneladas (ton)' },
                 { value: 'kg', label: 'Quilogramas (kg)' },
@@ -1273,14 +1274,14 @@ export default function EstoquePage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Quantidade Comprada"
+              label="Quantidade comprada"
               type="number"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               required
             />
             <ClayInput
-              label="Preço Unitário da NF (R$)"
+              label="Preço unitário da NF (R$)"
               type="number"
               step="0.01"
               value={unitPrice}
@@ -1299,7 +1300,7 @@ export default function EstoquePage() {
             }}
           >
             <div className="flex-between" style={{ marginBottom: '4px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--text-secondary)' }}>
+              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary)' }}>
                 {matchedExistingItem ? 'Simulador de Custo Médio Ponderado (CMP)' : 'Novo Cadastro de Insumo'}
               </span>
               <span className="badge badge--success" style={{ fontSize: '10px' }}>
@@ -1309,7 +1310,7 @@ export default function EstoquePage() {
             {matchedExistingItem ? (
               <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
                 Saldo atual: <strong>{matchedExistingItem.quantity} {unit}</strong> (CMP atual: R$ {matchedExistingItem.averageCost.toFixed(2)}) + 
-                Entrada: <strong>{quantity || 0} {unit}</strong> (a R$ {unitPrice || 0}) ➔ 
+                Entrada: <strong>{quantity || 0} {unit}</strong> (a R$ {unitPrice || 0}) → 
                 Novo Estoque Total: <strong>{projectedCMP.totalQty} {unit}</strong>
               </div>
             ) : (
@@ -1321,13 +1322,13 @@ export default function EstoquePage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Número do Lote do Fabricante"
+              label="Número do lote do fabricante"
               placeholder="LT-2026-0482"
               value={batchNumber}
               onChange={(e) => setBatchNumber(e.target.value)}
             />
             <ClayInput
-              label="Data de Validade do Lote"
+              label="Data de validade do lote"
               type="date"
               value={expiryDate}
               onChange={(e) => setExpiryDate(e.target.value)}
@@ -1342,7 +1343,7 @@ export default function EstoquePage() {
               onChange={(e) => setSupplierId(e.target.value)}
             />
             <ClayInput
-              label="Local de Armazenamento"
+              label="Local de armazenamento"
               placeholder="Galpão 01 - Baia A"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -1351,13 +1352,13 @@ export default function EstoquePage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Estoque Mínimo de Segurança"
+              label="Estoque mínimo de segurança"
               type="number"
               value={minQuantity}
               onChange={(e) => setMinQuantity(e.target.value)}
             />
             <ClayInput
-              label="Número da NF-e / Documento"
+              label="Número da NF-e / documento"
               placeholder="NF-e 84920"
               value={documentNumber}
               onChange={(e) => setDocumentNumber(e.target.value)}
@@ -1365,7 +1366,7 @@ export default function EstoquePage() {
           </div>
 
           <ClayInput
-            label="Data da Entrada"
+            label="Data da entrada"
             type="date"
             value={entryDate}
             onChange={(e) => setEntryDate(e.target.value)}
@@ -1377,7 +1378,7 @@ export default function EstoquePage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Salvar Entrada no Almoxarifado
+              Salvar entrada no almoxarifado
             </ClayButton>
           </div>
         </form>
@@ -1387,12 +1388,12 @@ export default function EstoquePage() {
       <ClayModal
         isOpen={isExitModalOpen}
         onClose={() => setIsExitModalOpen(false)}
-        title="Baixa / Aplicação de Insumo no Talhão"
+        title="Baixa / aplicação de insumo no talhão"
         subtitle="Aloque insumos diretamente em um talhão com baixa automática no estoque e rastreabilidade de lote"
       >
         <form onSubmit={handleCreateExit} className="flex-col" style={{ gap: 'var(--space-4)' }}>
           <ClaySelect
-            label="Insumo a Aplicar"
+            label="Insumo a aplicar"
             options={activeStockItems.map((s) => ({
               value: s.id,
               label: `${s.name} (Saldo: ${s.quantity} ${s.unit} • CMP: R$ ${s.averageCost.toFixed(2)}/${s.unit}${s.batchNumber ? ` • Lote: ${s.batchNumber}` : ''})`,
@@ -1404,14 +1405,14 @@ export default function EstoquePage() {
 
           <div className="form-grid-2">
             <ClayInput
-              label="Quantidade a Aplicar"
+              label="Quantidade a aplicar"
               type="number"
               value={exitQuantity}
               onChange={(e) => setExitQuantity(e.target.value)}
               required
             />
             <ClaySelect
-              label="Talhão de Destino"
+              label="Talhão de destino"
               options={activeFields.map((f) => ({
                 value: f.id,
                 label: `${f.name} (${f.area} ha - ${f.currentCrop})`,
@@ -1424,9 +1425,9 @@ export default function EstoquePage() {
 
           <div className="form-grid-2">
             <ClaySelect
-              label="Maquinário Utilizado"
+              label="Maquinário utilizado"
               options={[
-                { value: 'Manual / Costal', label: 'Aplicação Manual / Pulverizador Costal' },
+                { value: 'Manual / Costal', label: 'Aplicação manual / pulverizador costal' },
                 ...machinery.map((m) => ({
                   value: m.name,
                   label: `${m.name} (${m.plate ? `Placa: ${m.plate}` : m.type})`,
@@ -1436,13 +1437,13 @@ export default function EstoquePage() {
               onChange={(e) => setSelectedMachinery(e.target.value)}
             />
             <ClaySelect
-              label="Operador Responsável"
+              label="Operador responsável"
               options={[
                 ...employees.map((e) => ({
                   value: e.name,
                   label: `${e.name} (${e.role})`,
                 })),
-                { value: 'Operador Terceirizado', label: 'Operador Terceirizado / Diarista' },
+                { value: 'Operador Terceirizado', label: 'Operador terceirizado / diarista' },
               ]}
               value={operator}
               onChange={(e) => setOperator(e.target.value)}
@@ -1450,7 +1451,7 @@ export default function EstoquePage() {
           </div>
 
           <ClayInput
-            label="Data da Aplicação"
+            label="Data da aplicação"
             type="date"
             value={applicationDate}
             onChange={(e) => setApplicationDate(e.target.value)}
@@ -1462,7 +1463,7 @@ export default function EstoquePage() {
               Cancelar
             </ClayButton>
             <ClayButton type="submit" variant="primary" loading={isSubmitting}>
-              Confirmar Aplicação no Talhão
+              Confirmar aplicação no talhão
             </ClayButton>
           </div>
         </form>

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronRight, LayoutDashboard } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { findNavContext } from '../../lib/navigation';
 
 export const Breadcrumbs: React.FC = () => {
@@ -19,7 +19,7 @@ export const Breadcrumbs: React.FC = () => {
       aria-label="Breadcrumb"
       className="flex-row items-center"
       style={{
-        gap: '6px',
+        gap: 'var(--space-1)',
         fontSize: 'var(--text-xs)',
         color: 'var(--text-tertiary)',
         marginBottom: 'var(--space-3)',
@@ -28,15 +28,16 @@ export const Breadcrumbs: React.FC = () => {
       <Link
         href="/"
         className="flex-row items-center"
-        style={{ gap: '4px', color: 'var(--text-tertiary)', textDecoration: 'none' }}
+        style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}
       >
-        <LayoutDashboard size={12} />
-        <span>Dashboard</span>
+        Painel
       </Link>
-      <ChevronRight size={12} />
+      <ChevronRight size={12} strokeWidth={1.5} aria-hidden="true" />
       <span>{context.section}</span>
-      <ChevronRight size={12} />
-      <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{context.item.label}</span>
+      <ChevronRight size={12} strokeWidth={1.5} aria-hidden="true" />
+      <span style={{ color: 'var(--text-secondary)' }} aria-current="page">
+        {context.item.label}
+      </span>
     </nav>
   );
 };

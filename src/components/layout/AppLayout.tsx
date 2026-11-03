@@ -14,6 +14,7 @@ import { ClayButton } from '../ui/ClayButton';
 import { useFarm } from '../../context/FarmContext';
 import { useToast } from '../../context/ToastContext';
 import { getTodayDateString } from '../../lib/dateUtils';
+import { formatBRL } from '../../lib/format';
 import { CreditCard, CircleDollarSign } from 'lucide-react';
 import { NotaDraftProvider } from '@/context/NotaDraftContext';
 
@@ -77,8 +78,8 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       });
       addToast({
         type: 'success',
-        title: 'Conta Lançada!',
-        message: `R$ ${numAmount.toLocaleString('pt-BR')} a pagar para ${selectedSupplier.name}.`,
+        title: 'Conta lançada',
+        message: `${formatBRL(numAmount)} a pagar para ${selectedSupplier.name}.`,
       });
     } else {
       const selectedCustomer = customers.find((c) => c.id === entityId) || customers[0];
@@ -98,8 +99,8 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       });
       addToast({
         type: 'success',
-        title: 'Recebimento Lançado!',
-        message: `R$ ${numAmount.toLocaleString('pt-BR')} a receber de ${selectedCustomer.name}.`,
+        title: 'Recebimento lançado',
+        message: `${formatBRL(numAmount)} a receber de ${selectedCustomer.name}.`,
       });
     }
 
@@ -117,7 +118,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
           onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
           onOpenQuickNew={() => setIsQuickNewOpen(true)}
         />
-        <main className="app-main">
+        <main className="app-main" id="conteudo">
           {isLoading ? (
             <AppShellSkeleton />
           ) : (
@@ -135,57 +136,35 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
         <ClayModal
           isOpen={isQuickNewOpen}
           onClose={() => setIsQuickNewOpen(false)}
-          title="Novo Lançamento Rápido"
-          subtitle="Adicione rapidamente uma conta a pagar ou a receber na safra ativa"
+          title="Novo lançamento"
+          subtitle="Conta a pagar ou a receber na safra ativa"
         >
           <form onSubmit={handleSaveQuick} className="flex-col" style={{ gap: 'var(--space-4)' }}>
-            <div className="flex-row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-              <ClayButton
+            <div className="tabs" role="tablist" aria-label="Tipo de lançamento">
+              <button
                 type="button"
-                variant={quickType === 'pagar' ? 'primary' : 'ghost'}
-                size="sm"
-                style={{
-                  flex: '1 1 auto',
-                  minWidth: '180px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  whiteSpace: 'normal',
-                  height: 'auto',
-                }}
+                role="tab"
+                aria-selected={quickType === 'pagar'}
+                className={`tab ${quickType === 'pagar' ? 'active' : ''}`}
                 onClick={() => setQuickType('pagar')}
               >
-                <CreditCard size={15} />
-                <span>Conta a Pagar (Despesa)</span>
-              </ClayButton>
-              <ClayButton
+                <CreditCard size={16} strokeWidth={1.5} />A pagar
+              </button>
+              <button
                 type="button"
-                variant={quickType === 'receber' ? 'primary' : 'ghost'}
-                size="sm"
-                style={{
-                  flex: '1 1 auto',
-                  minWidth: '180px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  whiteSpace: 'normal',
-                  height: 'auto',
-                }}
+                role="tab"
+                aria-selected={quickType === 'receber'}
+                className={`tab ${quickType === 'receber' ? 'active' : ''}`}
                 onClick={() => setQuickType('receber')}
               >
-                <CircleDollarSign size={15} />
-                <span>Conta a Receber (Receita)</span>
-              </ClayButton>
+                <CircleDollarSign size={16} strokeWidth={1.5} />A receber
+              </button>
             </div>
 
             <ClayInput
-              label="Descrição do Lançamento"
+              label="Descrição"
               placeholder={
-                quickType === 'pagar'
-                  ? 'Ex: Fertilizante Yara NPK Talhão 01'
-                  : 'Ex: Venda de Soja Lote Bunge'
+                quickType === 'pagar' ? 'Fertilizante NPK, talhão 01' : 'Venda de soja, lote Bunge'
               }
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -203,7 +182,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 required
               />
               <ClayInput
-                label="Data de Vencimento"
+                label="Vencimento"
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
@@ -221,17 +200,17 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                     onChange={(e) => setEntityId(e.target.value)}
                   />
                   <ClaySelect
-                    label="Categoria Financeira"
+                    label="Categoria"
                     options={[
-                      { value: 'Insumos > Fertilizantes', label: 'Insumos > Fertilizantes' },
-                      { value: 'Insumos > Defensivos', label: 'Insumos > Defensivos' },
-                      { value: 'Insumos > Sementes', label: 'Insumos > Sementes' },
+                      { value: 'Insumos > Fertilizantes', label: 'Insumos > fertilizantes' },
+                      { value: 'Insumos > Defensivos', label: 'Insumos > defensivos' },
+                      { value: 'Insumos > Sementes', label: 'Insumos > sementes' },
                       {
                         value: 'Combustíveis e Lubrificantes',
-                        label: 'Combustíveis e Lubrificantes',
+                        label: 'Combustíveis e lubrificantes',
                       },
-                      { value: 'Manutenção de Maquinário', label: 'Manutenção de Maquinário' },
-                      { value: 'Despesas Administrativas', label: 'Despesas Administrativas' },
+                      { value: 'Manutenção de Maquinário', label: 'Manutenção de maquinário' },
+                      { value: 'Despesas Administrativas', label: 'Despesas administrativas' },
                     ]}
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
@@ -239,9 +218,9 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 </div>
 
                 <ClaySelect
-                  label="Talhão Vinculado (Opcional)"
+                  label="Talhão (opcional)"
                   options={[
-                    { value: '', label: 'Rateio Geral da Fazenda' },
+                    { value: '', label: 'Rateio geral da fazenda' },
                     ...activeFields.map((f) => ({
                       value: f.id,
                       label: `${f.name} (${f.area} ha)`,
@@ -253,7 +232,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               </>
             ) : (
               <ClaySelect
-                label="Cliente / Comprador"
+                label="Cliente"
                 options={customers.map((c) => ({ value: c.id, label: c.name }))}
                 value={entityId || (customers[0]?.id ?? '')}
                 onChange={(e) => setEntityId(e.target.value)}
@@ -265,7 +244,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary">
-                Salvar Lançamento
+                Salvar
               </ClayButton>
             </div>
           </form>

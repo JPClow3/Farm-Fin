@@ -18,57 +18,57 @@ export const NAV_SECTIONS: NavSectionConfig[] = [
   {
     title: 'Principal',
     items: [
-      { href: '/', label: 'Dashboard', module: 'dashboard' },
-      { href: '/fluxo-de-caixa', label: 'Fluxo de Caixa', module: 'fluxo-de-caixa' },
+      { href: '/', label: 'Painel', module: 'dashboard' },
+      { href: '/fluxo-de-caixa', label: 'Fluxo de caixa', module: 'fluxo-de-caixa' },
     ],
   },
   {
     title: 'Financeiro',
     items: [
-      { href: '/contas-a-pagar', label: 'Contas a Pagar', module: 'contas-a-pagar' },
-      { href: '/contas-a-receber', label: 'Contas a Receber', module: 'contas-a-receber' },
-      { href: '/conciliacao', label: 'Conciliação Bancária', module: 'conciliacao' },
+      { href: '/contas-a-pagar', label: 'Contas a pagar', module: 'contas-a-pagar' },
+      { href: '/contas-a-receber', label: 'Contas a receber', module: 'contas-a-receber' },
+      { href: '/conciliacao', label: 'Conciliação bancária', module: 'conciliacao' },
     ],
   },
   {
-    title: 'Operacional & Custos',
+    title: 'Operação e custos',
     items: [
-      { href: '/estoque', label: 'Estoque de Insumos', module: 'estoque' },
-      { href: '/custos', label: 'Custo por Talhão', module: 'custos' },
+      { href: '/estoque', label: 'Estoque de insumos', module: 'estoque' },
+      { href: '/custos', label: 'Custo por talhão', module: 'custos' },
     ],
   },
   {
-    title: 'Contábil & Fiscal',
+    title: 'Contábil e fiscal',
     items: [
-      { href: '/dre', label: 'DRE Agrícola', module: 'dre' },
-      { href: '/lcdpr', label: 'LCDPR (Receita Federal)', module: 'lcdpr' },
+      { href: '/dre', label: 'DRE agrícola', module: 'dre' },
+      { href: '/lcdpr', label: 'LCDPR', module: 'lcdpr' },
     ],
   },
   {
     title: 'Sistema',
     items: [
-      { href: '/cadastros', label: 'Cadastros Base', module: 'cadastros' },
+      { href: '/cadastros', label: 'Cadastros', module: 'cadastros' },
       { href: '/configuracoes', label: 'Configurações', module: 'configuracoes' },
     ],
   },
   {
-    title: 'Atividades Acadêmicas',
+    title: 'Atividades acadêmicas',
     items: [
       {
         href: '/atividades/processador-nf',
-        label: 'Processador de NF (IA)',
+        label: 'Leitura de NF',
         module: 'processador-nf',
       },
       { href: '/atividades/pessoas', label: 'Pessoas', module: 'processador-nf' },
       { href: '/atividades/classificacoes', label: 'Classificações', module: 'processador-nf' },
       {
         href: '/atividades/contas-a-pagar',
-        label: 'Registrar Contas a Pagar',
+        label: 'Registrar contas a pagar',
         module: 'processador-nf',
       },
       {
         href: '/atividades/contas-a-receber',
-        label: 'Registrar Contas a Receber',
+        label: 'Registrar contas a receber',
         module: 'processador-nf',
       },
     ],

@@ -30,7 +30,7 @@ import {
   Download,
   RotateCcw,
   AlertTriangle,
-  Sparkles,
+  ScanText,
   Building2,
   Package,
   CheckCircle2,
@@ -358,9 +358,9 @@ export default function ProcessadorNfPage() {
       <header className="page-header">
         <div className="page-title-group">
           <span className="badge badge--primary">
-            <Sparkles size={13} aria-hidden="true" /> Leitura com IA
+            <ScanText size={13} aria-hidden="true" /> Leitura com IA
           </span>
-          <h1 className="page-title">Leitor de Nota Fiscal</h1>
+          <h1 className="page-title">Leitor de nota fiscal</h1>
           <p className="page-subtitle">
             Do PDF ao cadastro. Leia a nota, confira os itens e resolva o que falta em um só lugar.
           </p>
@@ -409,7 +409,7 @@ export default function ProcessadorNfPage() {
                 />
                 <UploadCloud size={32} aria-hidden="true" />
                 <strong>{file ? file.name : 'Escolha um PDF ou arraste aqui'}</strong>
-                <span>DANFE, NF-e ou NFS-e · Até 20 MB</span>
+                <span>DANFE, NF-e ou NFS-e · até 20 MB</span>
               </label>
               {error && (
                 <div className={styles.alert} role="alert">
@@ -431,7 +431,7 @@ export default function ProcessadorNfPage() {
                   disabled={!file || !canManage}
                   onClick={processPdf}
                 >
-                  <Sparkles size={16} aria-hidden="true" /> Extrair dados da nota
+                  <ScanText size={16} aria-hidden="true" /> Extrair dados da nota
                 </ClayButton>
                 {file && (
                   <ClayButton variant="ghost" disabled={busy} onClick={reset}>

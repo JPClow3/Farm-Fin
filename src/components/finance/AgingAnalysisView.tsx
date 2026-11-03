@@ -16,6 +16,7 @@ import {
   TrendingDown,
   Layers,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 interface AgingAnalysisViewProps<T extends Payable | Receivable> {
   items: T[];
@@ -43,11 +44,11 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
     AgingBucketKey,
     { bg: string; text: string; border: string; bar: string }
   > = {
-    a_vencer: { bg: '#ecfdf5', text: '#065f46', border: '#a7f3d0', bar: '#10b981' },
-    '1_30': { bg: '#fefce8', text: '#854d0e', border: '#fef08a', bar: '#eab308' },
-    '31_60': { bg: '#fff7ed', text: '#9a3412', border: '#fed7aa', bar: '#f97316' },
-    '61_90': { bg: '#fef2f2', text: '#991b1b', border: '#fecaca', bar: '#ef4444' },
-    '90_plus': { bg: '#450a0a', text: '#ffffff', border: '#7f1d1d', bar: '#991b1b' },
+    a_vencer: { bg: 'var(--color-success-light)', text: 'var(--color-success-dark)', border: 'var(--color-success-light)', bar: 'var(--color-success)' },
+    '1_30': { bg: 'var(--color-warning-light)', text: 'var(--color-warning-dark)', border: 'var(--color-warning-light)', bar: '#eab308' },
+    '31_60': { bg: 'var(--color-warning-light)', text: 'var(--color-warning-dark)', border: 'var(--color-warning-light)', bar: '#f97316' },
+    '61_90': { bg: 'var(--color-danger-light)', text: 'var(--color-danger-dark)', border: 'var(--color-danger-light)', bar: 'var(--color-danger)' },
+    '90_plus': { bg: '#450a0a', text: '#ffffff', border: 'var(--color-danger-dark)', bar: 'var(--color-danger-dark)' },
   };
 
   const displayedItems = useMemo(() => {
@@ -72,7 +73,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
       <div className="flex-between flex-wrap" style={{ gap: 'var(--space-3)' }}>
         <div>
           <h2
-            style={{ fontSize: 'var(--text-lg)', fontWeight: '700', color: 'var(--text-primary)' }}
+            style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--text-primary)' }}
           >
             {title ||
               (type === 'payable'
@@ -104,10 +105,10 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                 fontSize: 'var(--text-xs)',
                 padding: '6px 12px',
                 borderRadius: 'var(--radius-full)',
-                background: '#fee2e2',
-                color: '#991b1b',
+                background: 'var(--color-danger-light)',
+                color: 'var(--color-danger-dark)',
                 fontWeight: '600',
-                border: '1px solid #fecaca',
+                border: '1px solid var(--color-danger-light)',
               }}
             >
               Em Atraso: R$ {overdueTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
@@ -133,7 +134,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
               color: 'var(--text-secondary)',
             }}
           >
-            Distribuição da Carteira por Faixa
+            Distribuição da carteira por faixa
           </span>
           <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
             {agingSummary.totalCount} título(s) ativos
@@ -234,7 +235,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                 <span
                   style={{
                     fontSize: 'var(--text-xs)',
-                    fontWeight: '700',
+                    fontWeight: 600,
                     color: isSelected ? colors.text : 'var(--text-primary)',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -250,7 +251,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                     borderRadius: 'var(--radius-full)',
                     background: colors.bg,
                     color: colors.text,
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     flexShrink: 0,
                   }}
                 >
@@ -262,7 +263,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                 className="tabular-nums"
                 style={{
                   fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)',
-                  fontWeight: '800',
+                  fontWeight: 600,
                   color: isSelected ? colors.text : 'var(--text-primary)',
                   marginTop: '4px',
                   overflowWrap: 'break-word',
@@ -307,7 +308,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
               fontSize: 'var(--text-xs)',
             }}
           >
-            Limpar Filtro de Faixa
+            Limpar filtro de faixa
           </button>
         </div>
       )}
@@ -324,10 +325,10 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
         <table className="clay-table">
           <thead>
             <tr>
-              <th style={{ textAlign: 'left', padding: '12px 16px' }}>Documento / Descrição</th>
+              <th style={{ textAlign: 'left', padding: '12px 16px' }}>Documento / descrição</th>
               <th style={{ textAlign: 'left', padding: '12px 16px' }}>{partyHeader}</th>
               <th style={{ textAlign: 'center', padding: '12px 16px' }}>Vencimento</th>
-              <th style={{ textAlign: 'center', padding: '12px 16px' }}>Dias de Atraso</th>
+              <th style={{ textAlign: 'center', padding: '12px 16px' }}>Dias de atraso</th>
               <th style={{ textAlign: 'right', padding: '12px 16px' }}>{amountHeader}</th>
               <th style={{ textAlign: 'center', padding: '12px 16px' }}>Status</th>
               {onSelectAction && <th style={{ textAlign: 'right', padding: '12px 16px' }}>Ação</th>}
@@ -384,7 +385,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                           color: isOverdue ? 'var(--color-danger)' : undefined,
                         }}
                       >
-                        {item.dueDate}
+                        {formatDate(item.dueDate)}
                       </span>
                     </td>
                     <td style={{ padding: '12px 16px', textAlign: 'center' }}>
@@ -395,11 +396,11 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                             padding: '2px 8px',
                             borderRadius: 'var(--radius-full)',
                             fontSize: '11px',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                             background:
-                              delayDays > 60 ? '#fee2e2' : delayDays > 30 ? '#fff7ed' : '#fefce8',
+                              delayDays > 60 ? 'var(--color-danger-light)' : delayDays > 30 ? 'var(--color-warning-light)' : 'var(--color-warning-light)',
                             color:
-                              delayDays > 60 ? '#991b1b' : delayDays > 30 ? '#9a3412' : '#854d0e',
+                              delayDays > 60 ? 'var(--color-danger-dark)' : delayDays > 30 ? 'var(--color-warning-dark)' : 'var(--color-warning-dark)',
                           }}
                         >
                           +{delayDays} dia(s)
@@ -416,7 +417,7 @@ export function AgingAnalysisView<T extends Payable | Receivable>({
                         </span>
                       )}
                     </td>
-                    <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 'bold' }}>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 600 }}>
                       R$ {amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                     </td>
                     <td style={{ padding: '12px 16px', textAlign: 'center' }}>

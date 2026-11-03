@@ -23,8 +23,8 @@ describe('ExecutiveAlertsPanel Component', () => {
 
     render(<ExecutiveAlertsPanel />);
 
-    expect(screen.getByText('Painel de Alertas Prioritários')).toBeInTheDocument();
-    expect(screen.getByText('Nenhum alerta crítico ativo no momento!')).toBeInTheDocument();
+    expect(screen.getByText('Alertas')).toBeInTheDocument();
+    expect(screen.getByText('Nada urgente no momento')).toBeInTheDocument();
   });
 
   it('aggregates and displays top critical alerts when payables are overdue and stock is low', () => {
@@ -59,11 +59,11 @@ describe('ExecutiveAlertsPanel Component', () => {
 
     render(<ExecutiveAlertsPanel />);
 
-    expect(screen.getByText('Painel de Alertas Prioritários')).toBeInTheDocument();
-    expect(screen.getByText('Top 2')).toBeInTheDocument();
-    expect(screen.getByText('Conta Vencida: Defensivos Glifosato')).toBeInTheDocument();
-    expect(screen.getByText('Estoque Crítico: Óleo Diesel S10')).toBeInTheDocument();
-    expect(screen.getByText('Pagar Agora')).toBeInTheDocument();
-    expect(screen.getByText('Repor Insumo')).toBeInTheDocument();
+    expect(screen.getByText('Alertas')).toBeInTheDocument();
+    expect(screen.getByText('2 pontos pedem atenção agora')).toBeInTheDocument();
+    expect(screen.getByText('Defensivos Glifosato')).toBeInTheDocument();
+    expect(screen.getByText('Óleo Diesel S10')).toBeInTheDocument();
+    expect(screen.getByText('Pagar')).toBeInTheDocument();
+    expect(screen.getByText('Repor')).toBeInTheDocument();
   });
 });

@@ -25,7 +25,7 @@ export default function Error({
       }}
     >
       <AlertTriangle size={56} color="var(--color-danger)" strokeWidth={1.8} />
-      <h1 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--text-primary)' }}>
+      <h1 style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--text-primary)' }}>
         Ocorreu um erro no sistema
       </h1>
       <p style={{ color: 'var(--text-secondary)', maxWidth: '480px' }}>
@@ -33,7 +33,7 @@ export default function Error({
       </p>
       <ClayButton variant="primary" onClick={() => reset()}>
         <RotateCcw size={16} style={{ marginRight: '6px' }} />
-        Tentar Novamente
+        Tentar novamente
       </ClayButton>
     </div>
   );

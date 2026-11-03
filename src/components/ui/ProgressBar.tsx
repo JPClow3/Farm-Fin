@@ -25,7 +25,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
             Progresso
           </span>
           <span
-            style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold', color: 'var(--text-primary)' }}
+            style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}
           >
             {clampedValue}%
           </span>

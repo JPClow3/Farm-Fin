@@ -15,7 +15,9 @@ import { ClaySelect } from '../components/ui/ClaySelect';
 import { ClayInput } from '../components/ui/ClayInput';
 import { Payable } from '../lib/types';
 import { getDashboardKPIs } from '../actions/analytics';
+import { getCashFlowReport, CashFlowRow } from '../actions/finance';
 import { getTodayDateString } from '../lib/dateUtils';
+import { formatBRL, formatDate, formatNumber, formatPercent } from '../lib/format';
 import {
   DashboardWidgetConfig,
   DashboardWidgetId,
@@ -26,21 +28,14 @@ import { ExecutiveAlertsPanel } from '../components/dashboard/ExecutiveAlertsPan
 import { QuickActionsWidget } from '../components/dashboard/QuickActionsWidget';
 import { UpcomingReceivablesWidget } from '../components/dashboard/UpcomingReceivablesWidget';
 import { CustomizeDashboardModal } from '../components/dashboard/CustomizeDashboardModal';
+import { SafraProgress } from '../components/dashboard/SafraProgress';
 import {
-  TrendingUp,
-  CreditCard,
-  CircleDollarSign,
-  Building2,
-  Sprout,
   SlidersHorizontal,
   GripVertical,
   ArrowUp,
   ArrowDown,
+  ArrowRight,
   Check,
-  Calendar,
-  Layers,
-  Wheat,
-  RotateCcw,
 } from 'lucide-react';
 
 const CashFlowChart = dynamic(
@@ -52,11 +47,31 @@ const CostBreakdownChart = dynamic(
   { loading: () => <Skeleton variant="card" height={280} />, ssr: false }
 );
 
+/** Relative weight of a half-width widget when two sit side by side. */
+const WIDGET_WEIGHT: Partial<Record<DashboardWidgetId, number>> = {
+  cash_flow_chart: 2,
+  upcoming_payables: 1.4,
+  alerts_panel: 2,
+  farm_fields: 2,
+};
+
+const CardLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
+  <Link
+    href={href}
+    className="flex-row"
+    style={{ gap: 'var(--space-1)', fontSize: 'var(--text-sm)', flexShrink: 0 }}
+  >
+    {children}
+    <ArrowRight size={14} strokeWidth={1.5} />
+  </Link>
+);
+
 export default function DashboardPage() {
   const {
     activeFarm,
     activeSeason,
     activePayables,
+    activeSeasonPayables,
     periodFilteredPayables,
     activeFields,
     bankAccounts,
@@ -86,23 +101,67 @@ export default function DashboardPage() {
   const [paymentAccount, setPaymentAccount] = useState<string>(bankAccounts[0]?.id || '');
   const [paymentDate, setPaymentDate] = useState<string>(todayStr);
 
-  // Live KPIs State
-  const [liveKpis, setLiveKpis] = useState({
-    totalPayables: 0,
-    totalReceivables: 0,
-    totalDespesasMes: 0,
-    totalReceitasMes: 0,
-  });
+  // Live KPIs: null until the first response, so cards show a placeholder rather than R$ 0,00
+  const [liveKpis, setLiveKpis] = useState<{
+    totalPayables: number;
+    totalReceivables: number;
+    totalDespesasMes: number;
+    totalReceitasMes: number;
+  } | null>(null);
 
   useEffect(() => {
-    async function loadLiveKpis() {
-      const res = await getDashboardKPIs(activeFarmId);
-      if (res.success && res.data) {
-        setLiveKpis(res.data);
-      }
-    }
-    loadLiveKpis();
+    let cancelled = false;
+    setLiveKpis(null);
+    getDashboardKPIs(activeFarmId).then((res) => {
+      if (!cancelled && res.success && res.data) setLiveKpis(res.data);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [activeFarmId]);
+
+  // Monthly cash flow (3 months back, current, 4 projected) for the main chart
+  const [cashFlowRows, setCashFlowRows] = useState<CashFlowRow[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCashFlowRows(null);
+    getCashFlowReport('mensal', activeFarmId)
+      .then((res) => {
+        if (!cancelled) setCashFlowRows(res.success ? res.data || [] : []);
+      })
+      .catch(() => {
+        if (!cancelled) setCashFlowRows([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeFarmId]);
+
+  const cashFlowData = useMemo(
+    () =>
+      (cashFlowRows || []).map((r) => ({
+        month: r.period.replace(' (Atual)', '').replace(' (Proj)', ''),
+        inflow: r.inflows,
+        outflow: r.outflows,
+        balance: r.finalBalance,
+        isCurrent: r.period.includes('(Atual)'),
+        isProjected: r.isProjected,
+      })),
+    [cashFlowRows]
+  );
+  const projectedClosing = cashFlowData.length ? cashFlowData[cashFlowData.length - 1] : null;
+
+  // Season spend grouped by the last segment of the category ("Insumos > Fertilizantes")
+  const costCategories = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const p of activeSeasonPayables || []) {
+      if (p.status === 'cancelado') continue;
+      const label = (p.category || 'Sem categoria').split('>').pop()!.trim() || 'Sem categoria';
+      totals.set(label, (totals.get(label) || 0) + (p.amount || 0));
+    }
+    return Array.from(totals, ([label, amount]) => ({ label, amount }));
+  }, [activeSeasonPayables]);
 
   const upcomingPayables = useMemo(() => {
     const sourceList = periodFilteredPayables || activePayables;
@@ -118,19 +177,21 @@ export default function DashboardPage() {
 
     addToast({
       type: 'success',
-      title: 'Pagamento Realizado!',
-      message: `Baixa de R$ ${selectedPayable.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} registrada com sucesso no banco.`,
+      title: 'Pagamento registrado',
+      message: `Baixa de ${formatBRL(selectedPayable.amount)} registrada no banco.`,
     });
     setSelectedPayable(null);
   };
 
+  const openPayment = (item: Payable) => {
+    setSelectedPayable(item);
+    setPaymentAccount(bankAccounts[0]?.id || '');
+    setPaymentDate(todayStr);
+  };
+
   const handleOpenPayFromAlert = (payableId: string) => {
     const item = activePayables.find((p) => p.id === payableId);
-    if (item) {
-      setSelectedPayable(item);
-      setPaymentAccount(bankAccounts[0]?.id || '');
-      setPaymentDate(todayStr);
-    }
+    if (item) openPayment(item);
   };
 
   // Reorder and Drag-and-Drop Handlers
@@ -177,49 +238,41 @@ export default function DashboardPage() {
     setDraggedWidgetId(null);
   };
 
-  // Period Filter Pills Options
   const periodFilterOptions: { key: GlobalPeriodFilterType; label: string }[] = [
-    { key: 'safra', label: `Safra (${activeSeason?.name || 'Atual'})` },
-    { key: 'mes_atual', label: 'Mês Atual' },
-    { key: 'proximos_30_dias', label: 'Próximos 30 Dias' },
+    { key: 'safra', label: 'Safra' },
+    { key: 'mes_atual', label: 'Mês atual' },
+    { key: 'proximos_30_dias', label: 'Próximos 30 dias' },
     { key: 'trimestre', label: 'Trimestre' },
-    { key: 'ano_atual', label: 'Ano Calendário' },
+    { key: 'ano_atual', label: 'Ano' },
     { key: 'personalizado', label: 'Personalizado' },
   ];
 
-  // Render individual widget component by ID
   const renderWidgetContent = (widget: DashboardWidgetConfig) => {
     switch (widget.id) {
       case 'kpi_cards':
         return (
           <div className="grid-4">
             <KpiCard
-              label="Contas a Receber (Período)"
-              value={`R$ ${liveKpis.totalReceivables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
-              icon={<CircleDollarSign size={20} />}
-              iconColor="green"
-              subtext={`Receita no Mês: R$ ${liveKpis.totalReceitasMes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+              label="A receber no período"
+              loading={!liveKpis}
+              value={formatBRL(liveKpis?.totalReceivables)}
+              subtext={`${formatBRL(liveKpis?.totalReceitasMes)} recebidos no mês`}
             />
             <KpiCard
-              label="Contas a Pagar (Período)"
-              value={`R$ ${liveKpis.totalPayables.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
-              icon={<CreditCard size={20} />}
-              iconColor="red"
-              subtext={`Despesa no Mês: R$ ${liveKpis.totalDespesasMes.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+              label="A pagar no período"
+              loading={!liveKpis}
+              value={formatBRL(liveKpis?.totalPayables)}
+              subtext={`${formatBRL(liveKpis?.totalDespesasMes)} pagos no mês`}
             />
             <KpiCard
-              label="Saldo Consolidado em Caixa"
-              value={`R$ ${kpis?.totalBankBalance?.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) || '0,00'}`}
-              icon={<Building2 size={20} />}
-              iconColor="blue"
-              subtext={`${bankAccounts?.length || 0} contas bancárias ativas`}
+              label="Saldo em caixa"
+              value={formatBRL(kpis?.totalBankBalance)}
+              subtext={`${bankAccounts?.length || 0} ${bankAccounts?.length === 1 ? 'conta bancária' : 'contas bancárias'}`}
             />
             <KpiCard
-              label="Margem Líquida Estimada"
-              value={`${kpis?.estimatedCropMargin?.toFixed(1) || '0.0'}%`}
-              icon={<Sprout size={20} />}
-              iconColor="amber"
-              subtext={`Custo Médio: R$ ${kpis?.averageCostPerHectare?.toFixed(2) || '0.00'}/ha`}
+              label="Margem líquida estimada"
+              value={formatPercent(kpis?.estimatedCropMargin)}
+              subtext={`Custo médio ${formatBRL(kpis?.averageCostPerHectare)}/ha`}
             />
           </div>
         );
@@ -229,39 +282,42 @@ export default function DashboardPage() {
 
       case 'cash_flow_chart':
         return (
-          <ClayCard>
+          <ClayCard style={{ height: '100%' }}>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Fluxo de Caixa Mensal</h2>
-                <p className="card-subtitle">
-                  Comparativo de Entradas vs Saídas e Projeção de Liquidez
-                </p>
+                <h2 className="card-title">Fluxo de caixa mensal</h2>
+                {projectedClosing ? (
+                  <p className="card-subtitle">
+                    Saldo projetado em {projectedClosing.month}{' '}
+                    <span className="mono" style={{ color: 'var(--text-primary)' }}>
+                      {formatBRL(projectedClosing.balance)}
+                    </span>
+                  </p>
+                ) : (
+                  <p className="card-subtitle">Entradas e saídas, realizadas e projetadas</p>
+                )}
               </div>
-              <Link href="/fluxo-de-caixa">
-                <ClayButton variant="ghost" size="sm">
-                  Detalhes →
-                </ClayButton>
-              </Link>
+              <CardLink href="/fluxo-de-caixa">Detalhes</CardLink>
             </div>
-            <CashFlowChart />
+            {cashFlowRows === null ? (
+              <Skeleton variant="card" height={280} />
+            ) : (
+              <CashFlowChart data={cashFlowData} />
+            )}
           </ClayCard>
         );
 
       case 'cost_breakdown_chart':
         return (
-          <ClayCard>
+          <ClayCard style={{ height: '100%' }}>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Alocação de Custos</h2>
-                <p className="card-subtitle">Despesas por Categoria na Safra</p>
+                <h2 className="card-title">Custos da safra</h2>
+                <p className="card-subtitle">Despesas por categoria</p>
               </div>
-              <Link href="/custos">
-                <ClayButton variant="ghost" size="sm">
-                  Ver Custos →
-                </ClayButton>
-              </Link>
+              <CardLink href="/custos">Custos</CardLink>
             </div>
-            <CostBreakdownChart />
+            <CostBreakdownChart categories={costCategories} />
           </ClayCard>
         );
 
@@ -270,109 +326,70 @@ export default function DashboardPage() {
 
       case 'upcoming_payables':
         return (
-          <ClayCard>
+          <ClayCard style={{ height: '100%' }}>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Próximos Vencimentos a Pagar</h2>
-                <p className="card-subtitle">Contas com vencimento imediato</p>
+                <h2 className="card-title">Próximos pagamentos</h2>
+                <p className="card-subtitle">Pendentes e vencidas no período</p>
               </div>
-              <Link href="/contas-a-pagar">
-                <ClayButton variant="ghost" size="sm">
-                  Ver Todas ({activePayables?.length || 0})
-                </ClayButton>
-              </Link>
+              <CardLink href="/contas-a-pagar">
+                Todas <span className="mono">{activePayables?.length || 0}</span>
+              </CardLink>
             </div>
 
-            <div className="flex-col" style={{ gap: 'var(--space-3)' }}>
-              {upcomingPayables.length === 0 ? (
-                <p
-                  style={{
-                    color: 'var(--text-tertiary)',
-                    fontSize: 'var(--text-sm)',
-                    textAlign: 'center',
-                    padding: 'var(--space-6)',
-                  }}
-                >
-                  Nenhuma conta pendente para este período.
-                </p>
-              ) : (
-                upcomingPayables.map((item) => (
-                  <div
+            {upcomingPayables.length === 0 ? (
+              <p
+                style={{
+                  color: 'var(--text-tertiary)',
+                  fontSize: 'var(--text-sm)',
+                  textAlign: 'center',
+                  padding: 'var(--space-6)',
+                }}
+              >
+                Nenhuma conta pendente no período
+              </p>
+            ) : (
+              <ul style={{ listStyle: 'none' }}>
+                {upcomingPayables.map((item, idx) => (
+                  <li
                     key={item.id}
-                    className="flex-between flex-wrap"
+                    className="flex-between"
                     style={{
-                      padding: 'var(--space-3) var(--space-4)',
-                      background: 'var(--bg-surface-2)',
-                      borderRadius: 'var(--radius-lg)',
-                      gap: '8px',
+                      gap: 'var(--space-3)',
+                      padding: 'var(--space-3) 0',
+                      borderTop: idx === 0 ? 'none' : '1px solid var(--hairline)',
                     }}
                   >
-                    <div className="flex-col" style={{ gap: '2px', minWidth: 'min(220px, 100%)', flex: 1 }}>
-                      <span
-                        style={{
-                          fontWeight: '600',
-                          fontSize: 'var(--text-sm)',
-                          color: 'var(--text-primary)',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div className="truncate-1" style={{ fontWeight: 500 }}>
                         {item.description}
-                      </span>
+                      </div>
                       <div
-                        className="flex-row"
-                        style={{
-                          gap: '8px',
-                          fontSize: 'var(--text-xs)',
-                          color: 'var(--text-tertiary)',
-                          flexWrap: 'wrap',
-                        }}
+                        className="truncate-1"
+                        style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}
                       >
-                        <span
-                          style={{
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                          }}
-                        >
-                          {item.supplierName}
-                        </span>
-                        <span>•</span>
-                        <span style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
-                          Vence em: {item.dueDate}
-                        </span>
+                        {item.supplierName} · vence{' '}
+                        <span className="mono">{formatDate(item.dueDate)}</span>
                       </div>
                     </div>
 
-                    <div className="flex-row" style={{ gap: '12px', flexShrink: 0, marginLeft: 'auto' }}>
+                    <div className="flex-row" style={{ gap: 'var(--space-3)', flexShrink: 0 }}>
                       <div style={{ textAlign: 'right' }}>
-                        <div
-                          className="td-money tabular-nums"
-                          style={{ color: 'var(--text-primary)', fontSize: 'var(--text-sm)' }}
-                        >
-                          R$ {item.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+                        <div className="mono" style={{ fontWeight: 500 }}>
+                          {formatBRL(item.amount)}
                         </div>
                         <StatusBadge status={item.status} />
                       </div>
                       {item.status !== 'pago' && (
-                        <ClayButton
-                          variant="primary"
-                          size="sm"
-                          onClick={() => {
-                            setSelectedPayable(item);
-                            setPaymentAccount(bankAccounts[0]?.id || '');
-                            setPaymentDate(todayStr);
-                          }}
-                        >
+                        <ClayButton variant="ghost" size="sm" onClick={() => openPayment(item)}>
                           Baixar
                         </ClayButton>
                       )}
                     </div>
-                  </div>
-                ))
-              )}
-            </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </ClayCard>
         );
 
@@ -384,21 +401,19 @@ export default function DashboardPage() {
           <ClayCard>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Talhões da Propriedade</h2>
-                <p className="card-subtitle">Área total: {activeFarm?.totalArea || 0} hectares</p>
+                <h2 className="card-title">Talhões</h2>
+                <p className="card-subtitle">
+                  <span className="mono">{formatNumber(activeFarm?.totalArea)}</span> ha no total
+                </p>
               </div>
-              <Link href="/cadastros">
-                <ClayButton variant="ghost" size="sm">
-                  Gerenciar →
-                </ClayButton>
-              </Link>
+              <CardLink href="/cadastros">Gerenciar</CardLink>
             </div>
 
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                gap: 'var(--space-3)',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+                columnGap: 'var(--space-6)',
               }}
             >
               {(activeFields || []).map((field) => (
@@ -406,34 +421,22 @@ export default function DashboardPage() {
                   key={field.id}
                   className="flex-between"
                   style={{
-                    padding: 'var(--space-3) var(--space-4)',
-                    background: 'var(--bg-surface-2)',
-                    borderRadius: 'var(--radius-lg)',
+                    gap: 'var(--space-3)',
+                    padding: 'var(--space-3) 0',
+                    borderBottom: '1px solid var(--hairline)',
                   }}
                 >
-                  <div className="flex-col" style={{ gap: '2px', minWidth: 0, flex: 1 }}>
-                    <span
-                      style={{
-                        fontWeight: '600',
-                        fontSize: 'var(--text-sm)',
-                        color: 'var(--text-primary)',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                      }}
-                    >
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="truncate-1" style={{ fontWeight: 500 }}>
                       {field.name}
-                    </span>
-                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
-                      Solo: {field.soilType}
-                    </span>
+                    </div>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                      {field.currentCrop} · solo {field.soilType?.toLowerCase()}
+                    </div>
                   </div>
-                  <div className="flex-row" style={{ gap: '8px', flexShrink: 0 }}>
-                    <span className="badge badge--primary">{field.currentCrop}</span>
-                    <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
-                      {field.area} ha
-                    </span>
-                  </div>
+                  <span className="mono" style={{ flexShrink: 0 }}>
+                    {formatNumber(field.area)} ha
+                  </span>
                 </div>
               ))}
             </div>
@@ -449,264 +452,216 @@ export default function DashboardPage() {
     return [...widgets].filter((w) => w.isVisible).sort((a, b) => a.order - b.order);
   }, [widgets]);
 
-  return (
-    <div className="flex-col" style={{ gap: 'var(--space-5)' }}>
-      {/* Page Header with Executive Title and Customization Actions */}
-      <div className="page-header" style={{ marginBottom: 0 }}>
-        <div className="page-title-group">
-          <div className="flex-row items-center" style={{ gap: '8px' }}>
-            <h1 className="page-title">Painel Executivo — {activeFarm?.name || 'Fazenda'}</h1>
-            <span
-              className="badge badge--primary"
-              style={{
-                fontSize: '11px',
-                fontWeight: '700',
-                padding: '3px 8px',
-                borderRadius: '12px',
-              }}
-            >
-              {activeSeason?.name || 'Safra Atual'}
-            </span>
+  // Consecutive half-width widgets pair into one row; the heavier one takes 2/3
+  const widgetRows = useMemo(() => {
+    const rows: DashboardWidgetConfig[][] = [];
+    for (const widget of visibleWidgets) {
+      const last = rows[rows.length - 1];
+      if (
+        !isEditMode &&
+        widget.columnSpan === 'half' &&
+        last &&
+        last.length === 1 &&
+        last[0].columnSpan === 'half'
+      ) {
+        last.push(widget);
+      } else {
+        rows.push([widget]);
+      }
+    }
+    return rows;
+  }, [visibleWidgets, isEditMode]);
+
+  const renderWidget = (widget: DashboardWidgetConfig) => {
+    const index = visibleWidgets.findIndex((w) => w.id === widget.id);
+    return (
+      <div
+        key={widget.id}
+        draggable={isEditMode}
+        onDragStart={() => handleDragStart(widget.id)}
+        onDragOver={handleDragOver}
+        onDrop={() => handleDrop(widget.id)}
+        style={{
+          minWidth: 0,
+          borderRadius: 'var(--radius-xl)',
+          outline: isEditMode ? '1px dashed var(--hairline-strong)' : 'none',
+          outlineOffset: '4px',
+        }}
+      >
+        {isEditMode && (
+          <div
+            className="flex-between"
+            style={{ marginBottom: 'var(--space-2)', padding: '0 var(--space-1)' }}
+          >
+            <div className="flex-row" style={{ gap: 'var(--space-2)', fontSize: 'var(--text-sm)' }}>
+              <GripVertical
+                size={16}
+                strokeWidth={1.5}
+                color="var(--text-tertiary)"
+                style={{ cursor: 'grab' }}
+              />
+              {widget.title}
+            </div>
+
+            <div className="flex-row" style={{ gap: 'var(--space-1)' }}>
+              <ClayButton
+                size="sm"
+                variant="outline"
+                iconOnly
+                onClick={() => handleMoveWidget(widget.id, 'up')}
+                disabled={index === 0}
+                aria-label="Mover para cima"
+              >
+                <ArrowUp size={16} strokeWidth={1.5} />
+              </ClayButton>
+              <ClayButton
+                size="sm"
+                variant="outline"
+                iconOnly
+                onClick={() => handleMoveWidget(widget.id, 'down')}
+                disabled={index === visibleWidgets.length - 1}
+                aria-label="Mover para baixo"
+              >
+                <ArrowDown size={16} strokeWidth={1.5} />
+              </ClayButton>
+            </div>
           </div>
-          <p className="page-subtitle">
-            Gestão financeira consolidada • Período ativo:{' '}
-            <strong>{currentPeriodInfo.label}</strong> ({currentPeriodInfo.startDate} até{' '}
-            {currentPeriodInfo.endDate})
-          </p>
+        )}
+
+        {renderWidgetContent(widget)}
+      </div>
+    );
+  };
+
+  return (
+    <div className="flex-col page-enter" style={{ gap: 'var(--space-6)' }}>
+      <div className="page-header" style={{ marginBottom: 0, alignItems: 'flex-end' }}>
+        <div className="page-title-group" style={{ gap: 'var(--space-3)' }}>
+          <div>
+            <h1 className="page-title">{activeFarm?.name || 'Painel'}</h1>
+            <p className="page-subtitle">
+              {activeSeason?.name
+                ? `Safra ${activeSeason.name.replace(/^Safra\s+/i, '')}`
+                : 'Safra'}
+              {periodFilter !== 'safra' && (
+                <>
+                  {' · '}
+                  {currentPeriodInfo.label}{' '}
+                  <span className="mono">
+                    {formatDate(currentPeriodInfo.startDate)} a{' '}
+                    {formatDate(currentPeriodInfo.endDate)}
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
+          {activeSeason?.startDate && activeSeason?.endDate && (
+            <SafraProgress startDate={activeSeason.startDate} endDate={activeSeason.endDate} />
+          )}
         </div>
 
         <div className="flex-row" style={{ gap: 'var(--space-2)' }}>
           <ClayButton
-            variant={isEditMode ? 'primary' : 'ghost'}
+            variant={isEditMode ? 'primary' : 'outline'}
             size="sm"
             onClick={() => setIsEditMode(!isEditMode)}
-            title="Alternar modo de reordenação direta de widgets"
           >
-            <Layers size={15} style={{ marginRight: '6px' }} />
-            {isEditMode ? 'Concluir Edição' : 'Organizar Widgets'}
+            {isEditMode ? <Check size={16} strokeWidth={1.5} /> : null}
+            {isEditMode ? 'Concluir' : 'Organizar'}
           </ClayButton>
 
-          <ClayButton
-            variant="secondary"
-            size="sm"
-            onClick={() => setShowCustomizeModal(true)}
-            title="Abrir configurações de visibilidade e layout dos widgets"
-          >
-            <SlidersHorizontal size={15} style={{ marginRight: '6px' }} />
-            Personalizar Painel
+          <ClayButton variant="ghost" size="sm" onClick={() => setShowCustomizeModal(true)}>
+            <SlidersHorizontal size={16} strokeWidth={1.5} />
+            Personalizar
           </ClayButton>
         </div>
       </div>
 
-      {/* Global Period Filter Toolbar */}
-      <div
-        className="flex-between flex-wrap"
-        style={{
-          padding: '10px 14px',
-          background: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-subtle)',
-          boxShadow: 'var(--clay-shadow-xs)',
-        }}
-      >
-        <div className="flex-row items-center flex-wrap" style={{ gap: '8px' }}>
-          <div
-            className="flex-row items-center"
-            style={{
-              gap: '6px',
-              color: 'var(--text-secondary)',
-              fontSize: 'var(--text-xs)',
-              fontWeight: '600',
-              marginRight: '6px',
-            }}
+      <div className="filter-pills" role="group" aria-label="Período">
+        {periodFilterOptions.map((opt) => (
+          <button
+            key={opt.key}
+            type="button"
+            className={`filter-pill ${periodFilter === opt.key ? 'active' : ''}`}
+            aria-pressed={periodFilter === opt.key}
+            onClick={() => setPeriodFilter(opt.key)}
           >
-            <Calendar size={15} color="var(--color-primary-600)" />
-            <span>Filtro de Período:</span>
-          </div>
-
-          <div className="filter-pills">
-            {periodFilterOptions.map((opt) => (
-              <button
-                key={opt.key}
-                type="button"
-                className={`filter-pill ${periodFilter === opt.key ? 'active' : ''}`}
-                onClick={() => setPeriodFilter(opt.key)}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div
-          className="hide-mobile"
-          style={{
-            fontSize: '11px',
-            color: 'var(--text-tertiary)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <Wheat size={14} color="var(--color-secondary-600)" />
-          <span>
-            {activeFarm?.totalArea || 0} ha cadastrados • Safra {activeSeason?.name}
-          </span>
-        </div>
-      </div>
-
-      {/* Edit Mode Notification Banner */}
-      {isEditMode && (
-        <div
-          style={{
-            padding: '10px 16px',
-            background: 'var(--color-primary-100)',
-            border: '1px solid var(--color-primary-300)',
-            borderRadius: 'var(--radius-md)',
-            color: 'var(--color-primary-900)',
-            fontSize: 'var(--text-sm)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <div className="flex-row items-center" style={{ gap: '8px' }}>
-            <Layers size={18} color="var(--color-primary-700)" />
-            <span>
-              <strong>Modo de Edição Ativo:</strong> Arraste os blocos pelos ícones de pegada ou use
-              as setas para reorganizar seu painel.
-            </span>
-          </div>
-          <ClayButton size="sm" variant="primary" onClick={() => setIsEditMode(false)}>
-            <Check size={14} style={{ marginRight: '4px' }} />
-            Finalizar
-          </ClayButton>
-        </div>
-      )}
-
-      {/* Dynamic Widget Grid / Container */}
-      <div className="flex-col" style={{ gap: 'var(--space-6)' }}>
-        {visibleWidgets.map((widget, index) => (
-          <div
-            key={widget.id}
-            draggable={isEditMode}
-            onDragStart={() => handleDragStart(widget.id)}
-            onDragOver={handleDragOver}
-            onDrop={() => handleDrop(widget.id)}
-            style={{
-              position: 'relative',
-              borderRadius: 'var(--radius-lg)',
-              transition: 'transform var(--transition-fast), box-shadow var(--transition-fast)',
-              border: isEditMode ? '2px dashed var(--color-primary-400)' : 'none',
-              padding: isEditMode ? '8px' : '0',
-              background: isEditMode ? 'rgba(76, 175, 80, 0.03)' : 'transparent',
-            }}
-          >
-            {/* Edit Mode Widget Header Controls */}
-            {isEditMode && (
-              <div
-                className="flex-between"
-                style={{
-                  marginBottom: '8px',
-                  padding: '4px 10px',
-                  background: 'var(--bg-surface-2)',
-                  borderRadius: 'var(--radius-md)',
-                }}
-              >
-                <div className="flex-row items-center" style={{ gap: '6px' }}>
-                  <GripVertical
-                    size={16}
-                    color="var(--text-secondary)"
-                    style={{ cursor: 'grab' }}
-                  />
-                  <span
-                    style={{
-                      fontWeight: '600',
-                      fontSize: 'var(--text-xs)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    Widget #{index + 1}: {widget.title}
-                  </span>
-                </div>
-
-                <div className="flex-row items-center" style={{ gap: '4px' }}>
-                  <ClayButton
-                    size="sm"
-                    variant="ghost"
-                    iconOnly
-                    onClick={() => handleMoveWidget(widget.id, 'up')}
-                    disabled={index === 0}
-                    title="Mover para cima"
-                  >
-                    <ArrowUp size={14} />
-                  </ClayButton>
-                  <ClayButton
-                    size="sm"
-                    variant="ghost"
-                    iconOnly
-                    onClick={() => handleMoveWidget(widget.id, 'down')}
-                    disabled={index === visibleWidgets.length - 1}
-                    title="Mover para baixo"
-                  >
-                    <ArrowDown size={14} />
-                  </ClayButton>
-                </div>
-              </div>
-            )}
-
-            {/* Widget Inner Content */}
-            {renderWidgetContent(widget)}
-          </div>
+            {opt.label}
+          </button>
         ))}
       </div>
 
-      {/* Pay Modal */}
+      {isEditMode && (
+        <p
+          style={{
+            fontSize: 'var(--text-sm)',
+            color: 'var(--text-secondary)',
+            marginTop: 'calc(var(--space-2) * -1)',
+          }}
+        >
+          Arraste os blocos pela alça ou use as setas para mudar a ordem
+        </p>
+      )}
+
+      <div className="flex-col" style={{ gap: 'var(--space-6)' }}>
+        {widgetRows.map((row) =>
+          row.length === 1 ? (
+            renderWidget(row[0])
+          ) : (
+            <div
+              key={row.map((w) => w.id).join('+')}
+              className="dashboard-pair"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: row
+                  .map((w) => `minmax(0, ${WIDGET_WEIGHT[w.id] ?? 1}fr)`)
+                  .join(' '),
+                gap: 'var(--space-6)',
+                alignItems: 'stretch',
+              }}
+            >
+              {row.map(renderWidget)}
+            </div>
+          )
+        )}
+      </div>
+
       {selectedPayable && (
         <ClayModal
           isOpen={true}
           onClose={() => setSelectedPayable(null)}
-          title="Baixa de Pagamento"
-          subtitle={`Confirmar quitação de "${selectedPayable.description}"`}
+          title="Baixa de pagamento"
+          subtitle={selectedPayable.description}
         >
           <form
             onSubmit={handleConfirmPayment}
             className="flex-col"
             style={{ gap: 'var(--space-4)' }}
           >
-            <div
+            <dl
               style={{
+                display: 'grid',
+                gridTemplateColumns: 'auto 1fr',
+                gap: 'var(--space-2) var(--space-4)',
                 padding: 'var(--space-4)',
                 background: 'var(--bg-surface-2)',
-                borderRadius: 'var(--radius-lg)',
+                borderRadius: 'var(--radius-md)',
+                fontSize: 'var(--text-sm)',
               }}
             >
-              <div className="flex-between" style={{ marginBottom: '8px' }}>
-                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                  Fornecedor:
-                </span>
-                <span style={{ fontWeight: 'bold', fontSize: 'var(--text-sm)' }}>
-                  {selectedPayable.supplierName}
-                </span>
-              </div>
-              <div className="flex-between">
-                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
-                  Valor da Parcela:
-                </span>
-                <span
-                  className="td-money"
-                  style={{ fontSize: 'var(--text-lg)', color: 'var(--color-primary-700)' }}
-                >
-                  R$ {selectedPayable.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                </span>
-              </div>
-            </div>
+              <dt style={{ color: 'var(--text-secondary)' }}>Fornecedor</dt>
+              <dd style={{ textAlign: 'right' }}>{selectedPayable.supplierName}</dd>
+              <dt style={{ color: 'var(--text-secondary)' }}>Valor</dt>
+              <dd className="mono" style={{ textAlign: 'right', fontSize: 'var(--text-md)' }}>
+                {formatBRL(selectedPayable.amount)}
+              </dd>
+            </dl>
 
             <ClaySelect
-              label="Conta Bancária de Débito"
+              label="Conta de débito"
               options={bankAccounts.map((b) => ({
                 value: b.id,
-                label: `${b.bankName} (Saldo: R$ ${b.balance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })})`,
+                label: `${b.bankName} · saldo ${formatBRL(b.balance)}`,
               }))}
               value={paymentAccount}
               onChange={(e) => setPaymentAccount(e.target.value)}
@@ -714,7 +669,7 @@ export default function DashboardPage() {
             />
 
             <ClayInput
-              label="Data Efetiva do Pagamento"
+              label="Data do pagamento"
               type="date"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
@@ -726,14 +681,13 @@ export default function DashboardPage() {
                 Cancelar
               </ClayButton>
               <ClayButton type="submit" variant="primary">
-                Confirmar Quitação
+                Confirmar baixa
               </ClayButton>
             </div>
           </form>
         </ClayModal>
       )}
 
-      {/* Customize Dashboard Modal */}
       <CustomizeDashboardModal
         isOpen={showCustomizeModal}
         onClose={() => setShowCustomizeModal(false)}
@@ -742,8 +696,8 @@ export default function DashboardPage() {
           setWidgets(newWidgets);
           addToast({
             type: 'success',
-            title: 'Layout Atualizado!',
-            message: 'As preferências de widgets do painel executivo foram salvas com sucesso.',
+            title: 'Painel atualizado',
+            message: 'Preferências de blocos salvas.',
           });
         }}
       />

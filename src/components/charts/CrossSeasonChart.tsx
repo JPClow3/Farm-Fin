@@ -42,7 +42,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
             onClick={() => setViewMode('financial')}
           >
             <TrendingUp size={14} style={{ marginRight: '4px' }} />
-            Receita x Custo x Lucro
+            Receita x custo x lucro
           </ClayButton>
           <ClayButton
             variant={viewMode === 'costPerHa' ? 'primary' : 'ghost'}
@@ -50,7 +50,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
             onClick={() => setViewMode('costPerHa')}
           >
             <Layers size={14} style={{ marginRight: '4px' }} />
-            Estrutura de Custos (R$/ha)
+            Estrutura de custos (R$/ha)
           </ClayButton>
           <ClayButton
             variant={viewMode === 'productivity' ? 'primary' : 'ghost'}
@@ -58,7 +58,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
             onClick={() => setViewMode('productivity')}
           >
             <BarChart3 size={14} style={{ marginRight: '4px' }} />
-            Produtividade x Breakeven (sc/ha)
+            Produtividade x breakeven (sc/ha)
           </ClayButton>
         </div>
 
@@ -75,7 +75,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-primary-600)',
                   }}
                 />
-                <span>Receita Bruta</span>
+                <span>Receita bruta</span>
               </div>
               <div className="flex-row" style={{ gap: '4px' }}>
                 <span
@@ -86,7 +86,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-secondary-500)',
                   }}
                 />
-                <span>Custo Total</span>
+                <span>Custo total</span>
               </div>
               <div className="flex-row" style={{ gap: '4px' }}>
                 <span
@@ -97,7 +97,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-success-600)',
                   }}
                 />
-                <span>Lucro Líquido</span>
+                <span>Lucro líquido</span>
               </div>
             </>
           )}
@@ -124,7 +124,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-warning-500)',
                   }}
                 />
-                <span>Maquinário & Diesel</span>
+                <span>Maquinário & diesel</span>
               </div>
               <div className="flex-row" style={{ gap: '4px' }}>
                 <span
@@ -135,7 +135,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-info-500)',
                   }}
                 />
-                <span>Mão de Obra</span>
+                <span>Mão de obra</span>
               </div>
               <div className="flex-row" style={{ gap: '4px' }}>
                 <span
@@ -146,7 +146,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-secondary-400)',
                   }}
                 />
-                <span>Overhead / Rateio</span>
+                <span>Overhead / rateio</span>
               </div>
             </>
           )}
@@ -162,7 +162,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-success-600)',
                   }}
                 />
-                <span>Produtividade Realizada (sc/ha)</span>
+                <span>Produtividade realizada (sc/ha)</span>
               </div>
               <div className="flex-row" style={{ gap: '4px' }}>
                 <span
@@ -173,7 +173,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                     background: 'var(--color-secondary-600)',
                   }}
                 />
-                <span>Ponto de Equilíbrio (sc/ha)</span>
+                <span>Ponto de equilíbrio (sc/ha)</span>
               </div>
             </>
           )}
@@ -245,7 +245,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                       </strong>
                       <div>Receita: R$ {(season.grossRevenue / 1000000).toFixed(2)}M</div>
                       <div>Custo: R$ {(season.totalCost / 1000000).toFixed(2)}M</div>
-                      <div style={{ color: 'var(--color-success-700)', fontWeight: 'bold' }}>
+                      <div style={{ color: 'var(--color-success-700)', fontWeight: 600 }}>
                         Lucro: R$ {(season.netProfit / 1000000).toFixed(2)}M ({season.netProfitPct}
                         %)
                       </div>
@@ -344,10 +344,10 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                       <strong style={{ color: 'var(--color-primary-700)' }}>
                         {season.seasonName}
                       </strong>
-                      <div>Insumos: R$ {insumosHa.toFixed(2)}/ha</div>
-                      <div>Maquinário: R$ {maquinasHa.toFixed(2)}/ha</div>
-                      <div>Mão de Obra: R$ {maoDeObraHa.toFixed(2)}/ha</div>
-                      <div>Overhead: R$ {overheadHa.toFixed(2)}/ha</div>
+                      <div>Insumos: R$ {insumosHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha</div>
+                      <div>Maquinário: R$ {maquinasHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha</div>
+                      <div>Mão de Obra: R$ {maoDeObraHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha</div>
+                      <div>Overhead: R$ {overheadHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha</div>
                     </div>
                   )}
 
@@ -363,22 +363,22 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                   >
                     <div
                       style={{ height: `${insumosPct}%`, background: 'var(--color-primary-600)' }}
-                      title={`Insumos: R$ ${insumosHa.toFixed(2)}/ha`}
+                      title={`Insumos: R$ ${insumosHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha`}
                     />
                     <div
                       style={{ height: `${maquinasPct}%`, background: 'var(--color-warning-500)' }}
-                      title={`Maquinário: R$ ${maquinasHa.toFixed(2)}/ha`}
+                      title={`Maquinário: R$ ${maquinasHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha`}
                     />
                     <div
                       style={{ height: `${maoDeObraPct}%`, background: 'var(--color-info-500)' }}
-                      title={`Mão de Obra: R$ ${maoDeObraHa.toFixed(2)}/ha`}
+                      title={`Mão de Obra: R$ ${maoDeObraHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha`}
                     />
                     <div
                       style={{
                         height: `${overheadPct}%`,
                         background: 'var(--color-secondary-400)',
                       }}
-                      title={`Overhead: R$ ${overheadHa.toFixed(2)}/ha`}
+                      title={`Overhead: R$ ${overheadHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha`}
                     />
                   </div>
                 </div>
@@ -431,7 +431,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
                           marginBags >= 0
                             ? 'var(--color-success-700)'
                             : 'var(--color-danger-700)',
-                        fontWeight: 'bold',
+                        fontWeight: 600,
                       }}
                     >
                       Margem: {marginBags > 0 ? `+${marginBags.toFixed(1)}` : marginBags.toFixed(1)} sc/ha
@@ -500,7 +500,7 @@ export const CrossSeasonChart: React.FC<CrossSeasonChartProps> = ({ seasons }) =
               </span>
               <span style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>
                 {viewMode === 'costPerHa'
-                  ? `R$ ${season.costPerHa.toFixed(0)}/ha`
+                  ? `R$ ${season.costPerHa.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/ha`
                   : viewMode === 'productivity'
                     ? `${season.productivityScHa} sc/ha`
                     : `R$ ${(season.grossRevenue / 1000000).toFixed(1)}M`}

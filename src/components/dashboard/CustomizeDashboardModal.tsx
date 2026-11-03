@@ -113,7 +113,7 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
     <ClayModal
       isOpen={isOpen}
       onClose={onClose}
-      title="Personalizar Painel Executivo"
+      title="Personalizar painel executivo"
       subtitle="Escolha os widgets visíveis, arraste para reordenar ou altere a largura dos blocos"
     >
       <div className="flex-col" style={{ gap: 'var(--space-4)' }}>
@@ -146,7 +146,7 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
             }}
           >
             <RotateCcw size={13} />
-            Restaurar Padrão
+            Restaurar padrão
           </button>
         </div>
 
@@ -168,7 +168,8 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
                 background: widget.isVisible ? 'var(--bg-surface)' : 'var(--bg-surface-2)',
                 border: '1px solid var(--border-subtle)',
                 opacity: widget.isVisible ? 1 : 0.6,
-                transition: 'all var(--transition-fast)',
+                transition:
+                  'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast)',
                 cursor: 'grab',
               }}
             >
@@ -251,7 +252,7 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
                   type="button"
                   onClick={() => handleMove(index, 'up')}
                   disabled={index === 0}
-                  title="Mover para Cima"
+                  title="Mover para cima"
                   style={{
                     padding: '6px',
                     borderRadius: '6px',
@@ -271,7 +272,7 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
                   type="button"
                   onClick={() => handleMove(index, 'down')}
                   disabled={index === localWidgets.length - 1}
-                  title="Mover para Baixo"
+                  title="Mover para baixo"
                   style={{
                     padding: '6px',
                     borderRadius: '6px',
@@ -334,7 +335,7 @@ export const CustomizeDashboardModal: React.FC<CustomizeDashboardModalProps> = (
           </ClayButton>
           <ClayButton type="button" variant="primary" onClick={handleSave}>
             <Check size={16} style={{ marginRight: '6px' }} />
-            Salvar Layout
+            Salvar layout
           </ClayButton>
         </div>
       </div>

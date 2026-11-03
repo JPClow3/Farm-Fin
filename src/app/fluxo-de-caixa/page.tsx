@@ -16,7 +16,6 @@ import { useModuleGuard } from '../../lib/useModuleGuard';
 import { AppShellSkeleton } from '../../components/layout/AppShellSkeleton';
 import {
   TrendingUp,
-  Sparkles,
   AlertTriangle,
   Building2,
   FileSpreadsheet,
@@ -51,7 +50,7 @@ interface CustomScenarioState {
 const PRESET_SCENARIOS: Record<'realista' | 'otimista' | 'pessimista', CustomScenarioState> = {
   realista: {
     id: 'realista',
-    label: 'Realista (Base)',
+    label: 'Realista (base)',
     inflowVariationPct: 0,
     outflowVariationPct: 0,
     grainPriceDeltaPct: 0,
@@ -61,7 +60,7 @@ const PRESET_SCENARIOS: Record<'realista' | 'otimista' | 'pessimista', CustomSce
   },
   otimista: {
     id: 'otimista',
-    label: 'Otimista (+15% Rec, -5% Custos)',
+    label: 'Otimista (+15% rec, -5% custos)',
     inflowVariationPct: 15,
     outflowVariationPct: -5,
     grainPriceDeltaPct: 10,
@@ -71,7 +70,7 @@ const PRESET_SCENARIOS: Record<'realista' | 'otimista' | 'pessimista', CustomSce
   },
   pessimista: {
     id: 'pessimista',
-    label: 'Pessimista (-15% Rec, +8% Custos)',
+    label: 'Pessimista (-15% rec, +8% custos)',
     inflowVariationPct: -15,
     outflowVariationPct: 8,
     grainPriceDeltaPct: -10,
@@ -226,6 +225,8 @@ export default function FluxoDeCaixaPage() {
       inflow: r.inflows,
       outflow: r.outflows,
       balance: r.finalBalance,
+      isCurrent: r.period.includes('(Atual)') || r.period.includes('(Hoje)'),
+      isProjected: r.isProjected,
     }));
   }, [adjustedRows]);
 
@@ -264,7 +265,7 @@ export default function FluxoDeCaixaPage() {
     setIsSimulatorModalOpen(false);
     addToast({
       type: 'info',
-      title: 'Cenário de Simulação Aplicado',
+      title: 'Cenário de simulação aplicado',
       message: 'O fluxo de caixa e os gráficos foram recalculados com os novos parâmetros.',
     });
   };
@@ -274,7 +275,7 @@ export default function FluxoDeCaixaPage() {
     if (adjustedRows.length === 0) {
       addToast({
         type: 'warning',
-        title: 'Nada para Exportar',
+        title: 'Nada para exportar',
         message: 'Não há lançamentos no período selecionado para gerar a planilha.',
       });
       return;
@@ -318,14 +319,14 @@ export default function FluxoDeCaixaPage() {
 
       addToast({
         type: 'success',
-        title: 'Planilha Excel (.XLSX) Gerada!',
+        title: 'Planilha Excel (.XLSX) gerada',
         message: 'O download da planilha completa de fluxo de caixa foi concluído com sucesso.',
       });
     } catch (err) {
       console.error('Error exporting cash flow to Excel:', err);
       addToast({
         type: 'danger',
-        title: 'Erro na Exportação',
+        title: 'Erro na exportação',
         message: 'Não foi possível gerar a planilha de fluxo de caixa.',
       });
     } finally {
@@ -344,7 +345,7 @@ export default function FluxoDeCaixaPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Fluxo de Caixa & Projeções</h1>
+          <h1 className="page-title">Fluxo de caixa & projeções</h1>
           <p className="page-subtitle">
             Análise de liquidez em tempo real, saldo projetado por conta bancária e motor analítico
             de simulação de cenários de safra
@@ -355,12 +356,12 @@ export default function FluxoDeCaixaPage() {
         <div className="flex-row flex-wrap" style={{ gap: 'var(--space-2)' }}>
           <ClayButton variant="ghost" size="sm" onClick={() => setIsCompareModalOpen(true)}>
             <GitCompare size={15} style={{ marginRight: '6px' }} />
-            Comparar Cenários
+            Comparar cenários
           </ClayButton>
 
           <ClayButton variant="ghost" size="sm" onClick={handleOpenSimulator}>
             <SlidersHorizontal size={15} style={{ marginRight: '6px' }} />
-            Simulador Avançado
+            Simulador avançado
           </ClayButton>
 
           <ClayButton
@@ -382,10 +383,9 @@ export default function FluxoDeCaixaPage() {
             <span
               style={{
                 fontSize: 'var(--text-xs)',
-                fontWeight: 'bold',
+                fontWeight: 600,
                 color: 'var(--text-tertiary)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
+                letterSpacing: 0,
                 marginRight: '4px',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -401,7 +401,7 @@ export default function FluxoDeCaixaPage() {
               className={`filter-pill ${selectedBankId === 'all' ? 'active' : ''}`}
               onClick={() => setSelectedBankId('all')}
             >
-              Todas as Contas (Consolidado)
+              Todas as contas (consolidado)
             </button>
 
             {bankAccounts.map((b) => (
@@ -429,7 +429,7 @@ export default function FluxoDeCaixaPage() {
             <span style={{ fontWeight: '600' }}>Disponibilidade Atual:</span>
             <span
               style={{
-                fontWeight: 'bold',
+                fontWeight: 600,
                 color: 'var(--color-primary-700)',
                 fontSize: 'var(--text-sm)',
               }}
@@ -455,7 +455,8 @@ export default function FluxoDeCaixaPage() {
               style={{
                 border: isSelected ? '2px solid var(--color-primary-500)' : '1px solid transparent',
                 background: isSelected ? 'var(--color-primary-50)' : 'var(--bg-surface-1)',
-                transition: 'all var(--transition-fast)',
+                transition:
+                  'background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast)',
               }}
             >
               <div className="flex-between" style={{ marginBottom: '4px' }}>
@@ -467,7 +468,7 @@ export default function FluxoDeCaixaPage() {
                   <span
                     style={{
                       fontSize: 'var(--text-xs)',
-                      fontWeight: '700',
+                      fontWeight: 600,
                       color: isSelected ? 'var(--color-primary-800)' : 'var(--text-primary)',
                     }}
                   >
@@ -486,7 +487,7 @@ export default function FluxoDeCaixaPage() {
                 style={{
                   fontSize: 'var(--text-xl)',
                   color: isSelected ? 'var(--color-primary-800)' : 'var(--text-primary)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                 }}
               >
                 R$ {Number(b.balance).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
@@ -523,7 +524,7 @@ export default function FluxoDeCaixaPage() {
               <span
                 style={{
                   fontSize: 'var(--text-xs)',
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   color: 'var(--text-secondary)',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -539,7 +540,7 @@ export default function FluxoDeCaixaPage() {
                 className={`filter-pill ${scenarioState.id === 'realista' ? 'active' : ''}`}
                 onClick={() => handleSelectPreset('realista')}
               >
-                Realista (Base)
+                Realista (base)
               </button>
               <button
                 type="button"
@@ -547,7 +548,7 @@ export default function FluxoDeCaixaPage() {
                 onClick={() => handleSelectPreset('otimista')}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
               >
-                <Sparkles size={13} />
+                <TrendingUp size={13} />
                 Otimista (+15%)
               </button>
               <button
@@ -572,7 +573,7 @@ export default function FluxoDeCaixaPage() {
                   }}
                 >
                   <SlidersHorizontal size={13} />
-                  Personalizado (Ativo)
+                  Personalizado (ativo)
                 </button>
               )}
             </div>
@@ -595,7 +596,7 @@ export default function FluxoDeCaixaPage() {
                 }}
               >
                 <SlidersHorizontal size={12} />
-                Ajustar Parâmetros de Stress
+                Ajustar parâmetros de stress
               </button>
             </div>
           </div>
@@ -628,7 +629,7 @@ export default function FluxoDeCaixaPage() {
               {scenarioState.id === 'pessimista' ? (
                 <AlertCircle size={20} color="var(--color-danger)" />
               ) : scenarioState.id === 'otimista' ? (
-                <Sparkles size={20} color="var(--color-primary-600)" />
+                <TrendingUp size={20} color="var(--color-primary-600)" />
               ) : (
                 <ShieldCheck size={20} color="var(--text-secondary)" />
               )}
@@ -636,16 +637,30 @@ export default function FluxoDeCaixaPage() {
                 <div
                   style={{
                     fontSize: 'var(--text-xs)',
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     color: 'var(--text-primary)',
                   }}
                 >
                   {scenarioState.label} — {scenarioState.notes}
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '2px' }}>
-                  Multiplicador Entradas: <strong>{(inflowMult * 100).toFixed(0)}%</strong> •
-                  Multiplicador Saídas: <strong>{(outflowMult * 100).toFixed(0)}%</strong> •
-                  Sensibilidade Grãos:{' '}
+                  Multiplicador Entradas:{' '}
+                  <strong>
+                    {(inflowMult * 100).toLocaleString('pt-BR', {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0,
+                    })}
+                    %
+                  </strong>{' '}
+                  • Multiplicador Saídas:{' '}
+                  <strong>
+                    {(outflowMult * 100).toLocaleString('pt-BR', {
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0,
+                    })}
+                    %
+                  </strong>{' '}
+                  • Sensibilidade Grãos:{' '}
                   <strong>
                     {scenarioState.grainPriceDeltaPct >= 0 ? '+' : ''}
                     {scenarioState.grainPriceDeltaPct}%
@@ -657,12 +672,12 @@ export default function FluxoDeCaixaPage() {
             <div className="flex-row" style={{ gap: 'var(--space-4)' }}>
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                  Ponto Mínimo de Caixa
+                  Ponto mínimo de caixa
                 </div>
                 <div
                   style={{
                     fontSize: 'var(--text-sm)',
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     color:
                       minBalanceInfo.value >= 0 ? 'var(--text-primary)' : 'var(--color-danger)',
                   }}
@@ -678,12 +693,12 @@ export default function FluxoDeCaixaPage() {
 
               <div style={{ textAlign: 'right' }}>
                 <div style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>
-                  Delta vs Base Realista
+                  Delta vs base realista
                 </div>
                 <div
                   style={{
                     fontSize: 'var(--text-sm)',
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     color: scenarioDelta >= 0 ? 'var(--color-primary-700)' : 'var(--color-danger)',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -715,7 +730,7 @@ export default function FluxoDeCaixaPage() {
                     : 'Visão Safra Anual'}
             </h2>
             <p className="card-subtitle">
-              Entradas vs Saídas apuradas com projeção de saldo conforme o cenário selecionado
+              Entradas vs saídas apuradas com projeção de saldo conforme o cenário selecionado
             </p>
           </div>
 
@@ -724,7 +739,7 @@ export default function FluxoDeCaixaPage() {
               { id: 'diaria', label: 'Diário' },
               { id: 'semanal', label: 'Semanal' },
               { id: 'mensal', label: 'Mensal' },
-              { id: 'anual', label: 'Safra Anual' },
+              { id: 'anual', label: 'Safra anual' },
             ]}
             activeTab={periodTab}
             onChange={(tab) => setPeriodTab(tab as 'diaria' | 'semanal' | 'mensal' | 'anual')}
@@ -743,7 +758,7 @@ export default function FluxoDeCaixaPage() {
       <ClayCard>
         <div className="card-header flex-between flex-wrap" style={{ gap: 'var(--space-3)' }}>
           <div>
-            <h2 className="card-title">Demonstrativo Detalhado de Fluxo de Caixa</h2>
+            <h2 className="card-title">Demonstrativo detalhado de fluxo de caixa</h2>
             <p className="card-subtitle">
               Valores expressos em Reais (R$) calculados a partir das contas bancárias e baixas do
               sistema
@@ -766,11 +781,11 @@ export default function FluxoDeCaixaPage() {
             <thead>
               <tr>
                 <th>Período</th>
-                <th style={{ textAlign: 'right' }}>Saldo Inicial</th>
+                <th style={{ textAlign: 'right' }}>Saldo inicial</th>
                 <th style={{ textAlign: 'right' }}>(+) Entradas</th>
                 <th style={{ textAlign: 'right' }}>(-) Saídas</th>
                 <th style={{ textAlign: 'right' }}>(=) Resultado Líquido</th>
-                <th style={{ textAlign: 'right' }}>Saldo Final Projetado</th>
+                <th style={{ textAlign: 'right' }}>Saldo final projetado</th>
               </tr>
             </thead>
             <tbody>
@@ -809,7 +824,7 @@ export default function FluxoDeCaixaPage() {
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: row.netFlow >= 0 ? 'var(--color-primary-700)' : 'var(--color-danger)',
                     }}
                   >
@@ -820,7 +835,7 @@ export default function FluxoDeCaixaPage() {
                     className="td-money"
                     style={{
                       textAlign: 'right',
-                      fontWeight: 'bold',
+                      fontWeight: 600,
                       color: row.finalBalance >= 0 ? 'var(--text-primary)' : 'var(--color-danger)',
                     }}
                   >
@@ -867,7 +882,7 @@ export default function FluxoDeCaixaPage() {
             {/* Totals Summary Footer */}
             {adjustedRows.length > 0 && (
               <tfoot>
-                <tr style={{ background: 'var(--bg-surface-2)', fontWeight: 'bold' }}>
+                <tr style={{ background: 'var(--bg-surface-2)', fontWeight: 600 }}>
                   <td style={{ padding: 'var(--space-4) var(--space-5)' }}>TOTAL DO PERÍODO</td>
                   <td style={{ textAlign: 'right', color: 'var(--text-secondary)' }}>
                     R${' '}
@@ -909,7 +924,7 @@ export default function FluxoDeCaixaPage() {
       <ClayModal
         isOpen={isSimulatorModalOpen}
         onClose={() => setIsSimulatorModalOpen(false)}
-        title="Simulador Avançado de Cenários Agrícolas"
+        title="Simulador avançado de cenários agrícolas"
         subtitle="Ajuste fino de premissas de mercado, produtividade e stress testing de liquidez"
         maxWidth="640px"
         footer={
@@ -920,14 +935,14 @@ export default function FluxoDeCaixaPage() {
               onClick={() => setDraftScenario(PRESET_SCENARIOS.realista)}
             >
               <RotateCcw size={14} style={{ marginRight: '6px' }} />
-              Resetar para Base
+              Resetar para base
             </ClayButton>
             <div className="flex-row" style={{ gap: 'var(--space-2)' }}>
               <ClayButton variant="ghost" size="sm" onClick={() => setIsSimulatorModalOpen(false)}>
                 Cancelar
               </ClayButton>
               <ClayButton variant="primary" size="sm" onClick={handleApplyDraftScenario}>
-                Aplicar Cenário
+                Aplicar cenário
               </ClayButton>
             </div>
           </div>
@@ -936,11 +951,8 @@ export default function FluxoDeCaixaPage() {
         <div className="flex-col" style={{ gap: 'var(--space-5)' }}>
           {/* Quick Presets Inside Modal */}
           <div>
-            <label
-              className="form-label"
-              style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}
-            >
-              Carregar Preset Rápido
+            <label className="form-label" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+              Carregar preset rápido
             </label>
             <div className="flex-row flex-wrap" style={{ gap: 'var(--space-2)', marginTop: '4px' }}>
               <button
@@ -970,13 +982,10 @@ export default function FluxoDeCaixaPage() {
           {/* Slider 1: Receitas */}
           <div>
             <div className="flex-between" style={{ marginBottom: '4px' }}>
-              <label
-                className="form-label"
-                style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}
-              >
-                Variação de Receitas & Entradas
+              <label className="form-label" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                Variação de receitas & entradas
               </label>
-              <span className="badge badge--primary" style={{ fontWeight: 'bold' }}>
+              <span className="badge badge--primary" style={{ fontWeight: 600 }}>
                 {draftScenario.inflowVariationPct >= 0 ? '+' : ''}
                 {draftScenario.inflowVariationPct}%
               </span>
@@ -1009,16 +1018,13 @@ export default function FluxoDeCaixaPage() {
           {/* Slider 2: Custos */}
           <div>
             <div className="flex-between" style={{ marginBottom: '4px' }}>
-              <label
-                className="form-label"
-                style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}
-              >
-                Variação de Custos Operacionais & Insumos
+              <label className="form-label" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                Variação de custos operacionais & insumos
               </label>
               <span
                 className="badge"
                 style={{
-                  fontWeight: 'bold',
+                  fontWeight: 600,
                   background:
                     draftScenario.outflowVariationPct > 0
                       ? 'var(--color-danger-light)'
@@ -1061,13 +1067,10 @@ export default function FluxoDeCaixaPage() {
           {/* Slider 3: Sensibilidade de Preço do Grão */}
           <div>
             <div className="flex-between" style={{ marginBottom: '4px' }}>
-              <label
-                className="form-label"
-                style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}
-              >
-                Sensibilidade de Cotação da Saca (Soja/Milho)
+              <label className="form-label" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                Sensibilidade de cotação da saca (Soja/Milho)
               </label>
-              <span className="badge badge--neutral" style={{ fontWeight: 'bold' }}>
+              <span className="badge badge--neutral" style={{ fontWeight: 600 }}>
                 {draftScenario.grainPriceDeltaPct >= 0 ? '+' : ''}
                 {draftScenario.grainPriceDeltaPct}%
               </span>
@@ -1100,13 +1103,10 @@ export default function FluxoDeCaixaPage() {
           {/* Slider 4: Inadimplência / Glosa */}
           <div>
             <div className="flex-between" style={{ marginBottom: '4px' }}>
-              <label
-                className="form-label"
-                style={{ fontSize: 'var(--text-xs)', fontWeight: 'bold' }}
-              >
-                Taxa de Risco de Glosa / Inadimplência
+              <label className="form-label" style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                Taxa de risco de glosa / inadimplência
               </label>
-              <span className="badge badge--danger" style={{ fontWeight: 'bold' }}>
+              <span className="badge badge--danger" style={{ fontWeight: 600 }}>
                 {draftScenario.defaultRatePct}%
               </span>
             </div>
@@ -1133,12 +1133,12 @@ export default function FluxoDeCaixaPage() {
       <ClayModal
         isOpen={isCompareModalOpen}
         onClose={() => setIsCompareModalOpen(false)}
-        title="Comparativo de Cenários de Fluxo de Caixa"
+        title="Comparativo de cenários de fluxo de caixa"
         subtitle="Visão lado a lado do comportamento de liquidez sob diferentes condições de safra"
         maxWidth="780px"
         footer={
           <ClayButton variant="primary" size="sm" onClick={() => setIsCompareModalOpen(false)}>
-            Fechar Comparativo
+            Fechar comparativo
           </ClayButton>
         }
       >
@@ -1149,18 +1149,18 @@ export default function FluxoDeCaixaPage() {
                 <th>Cenário</th>
                 <th style={{ textAlign: 'right' }}>(+) Entradas</th>
                 <th style={{ textAlign: 'right' }}>(-) Saídas</th>
-                <th style={{ textAlign: 'right' }}>Resultado Líquido</th>
-                <th style={{ textAlign: 'right' }}>Saldo Final</th>
+                <th style={{ textAlign: 'right' }}>Resultado líquido</th>
+                <th style={{ textAlign: 'right' }}>Saldo final</th>
                 <th style={{ textAlign: 'center' }}>Viabilidade</th>
               </tr>
             </thead>
             <tbody>
               {/* Realista */}
               <tr>
-                <td style={{ fontWeight: 'bold' }}>
+                <td style={{ fontWeight: 600 }}>
                   <div className="flex-row" style={{ gap: '6px' }}>
                     <ShieldCheck size={16} color="var(--text-secondary)" />
-                    <span>Realista (Base)</span>
+                    <span>Realista (base)</span>
                   </div>
                 </td>
                 <td className="td-money" style={{ textAlign: 'right' }}>
@@ -1169,14 +1169,14 @@ export default function FluxoDeCaixaPage() {
                 <td className="td-money" style={{ textAlign: 'right' }}>
                   R$ {baselineRows.reduce((s, r) => s + r.outflows, 0).toLocaleString('pt-BR')}
                 </td>
-                <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                   R${' '}
                   {(
                     baselineRows.reduce((s, r) => s + r.inflows, 0) -
                     baselineRows.reduce((s, r) => s + r.outflows, 0)
                   ).toLocaleString('pt-BR')}
                 </td>
-                <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                   R$ {baselineFinalBalance.toLocaleString('pt-BR')}
                 </td>
                 <td style={{ textAlign: 'center' }}>
@@ -1186,9 +1186,9 @@ export default function FluxoDeCaixaPage() {
 
               {/* Otimista */}
               <tr>
-                <td style={{ fontWeight: 'bold' }}>
+                <td style={{ fontWeight: 600 }}>
                   <div className="flex-row" style={{ gap: '6px' }}>
-                    <Sparkles size={16} color="var(--color-primary-600)" />
+                    <TrendingUp size={16} color="var(--color-primary-600)" />
                     <span>Otimista (+15%)</span>
                   </div>
                 </td>
@@ -1213,7 +1213,7 @@ export default function FluxoDeCaixaPage() {
                   className="td-money"
                   style={{
                     textAlign: 'right',
-                    fontWeight: 'bold',
+                    fontWeight: 600,
                     color: 'var(--color-primary-700)',
                   }}
                 >
@@ -1223,7 +1223,7 @@ export default function FluxoDeCaixaPage() {
                     baselineRows.reduce((s, r) => s + r.outflows, 0) * 0.95
                   ).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </td>
-                <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                   R${' '}
                   {(
                     baselineFinalBalance +
@@ -1232,13 +1232,13 @@ export default function FluxoDeCaixaPage() {
                   ).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </td>
                 <td style={{ textAlign: 'center' }}>
-                  <span className="badge badge--primary">Superávit Alto</span>
+                  <span className="badge badge--primary">Superávit alto</span>
                 </td>
               </tr>
 
               {/* Pessimista */}
               <tr>
-                <td style={{ fontWeight: 'bold' }}>
+                <td style={{ fontWeight: 600 }}>
                   <div className="flex-row" style={{ gap: '6px' }}>
                     <AlertTriangle size={16} color="var(--color-danger)" />
                     <span>Pessimista (-15%)</span>
@@ -1263,7 +1263,7 @@ export default function FluxoDeCaixaPage() {
                 </td>
                 <td
                   className="td-money"
-                  style={{ textAlign: 'right', fontWeight: 'bold', color: 'var(--color-danger)' }}
+                  style={{ textAlign: 'right', fontWeight: 600, color: 'var(--color-danger)' }}
                 >
                   R${' '}
                   {(
@@ -1271,7 +1271,7 @@ export default function FluxoDeCaixaPage() {
                     baselineRows.reduce((s, r) => s + r.outflows, 0) * 1.08
                   ).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </td>
-                <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                   R${' '}
                   {(
                     baselineFinalBalance -
@@ -1280,7 +1280,7 @@ export default function FluxoDeCaixaPage() {
                   ).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
                 </td>
                 <td style={{ textAlign: 'center' }}>
-                  <span className="badge badge--danger">Stress de Caixa</span>
+                  <span className="badge badge--danger">Stress de caixa</span>
                 </td>
               </tr>
             </tbody>

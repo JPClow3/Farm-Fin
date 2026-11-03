@@ -45,7 +45,7 @@ export default function GlobalError({
         >
           <AlertTriangle size={34} color="#a33727" strokeWidth={1.8} />
         </div>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 8px' }}>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 600, margin: '0 0 8px' }}>
           Algo deu errado
         </h2>
         <p style={{ color: '#786a5c', maxWidth: '420px', margin: '0 0 24px', fontSize: '14px' }}>
@@ -61,7 +61,7 @@ export default function GlobalError({
             background: '#5f7d52',
             color: '#ffffff',
             fontFamily: 'inherit',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: '14px',
             border: 'none',
             borderRadius: '16px',
@@ -70,7 +70,7 @@ export default function GlobalError({
           }}
         >
           <RotateCcw size={16} />
-          Tentar Novamente
+          Tentar novamente
         </button>
       </body>
     </html>

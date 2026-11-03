@@ -386,7 +386,7 @@ export function MovimentosPage({ tipo }: { tipo: MovimentoTipo }) {
             {opcoes && opcoes.pessoas.length === 0 && (
               <div className={styles.formNotice}>
                 Nenhum {pessoaLabel.toLowerCase()} ativo cadastrado.{' '}
-                <Link href="/atividades/pessoas">Cadastrar em Pessoas</Link>
+                <Link href="/atividades/pessoas">Cadastrar em pessoas</Link>
               </div>
             )}
             <div className="form-grid-2">
@@ -442,7 +442,7 @@ export function MovimentosPage({ tipo }: { tipo: MovimentoTipo }) {
               {classificacaoOptions.length === 0 ? (
                 <p className={styles.muted}>
                   Nenhuma classificação ativa.{' '}
-                  <Link href="/atividades/classificacoes">Cadastrar em Classificações</Link>
+                  <Link href="/atividades/classificacoes">Cadastrar em classificações</Link>
                 </p>
               ) : (
                 <div className={styles.chipGrid}>

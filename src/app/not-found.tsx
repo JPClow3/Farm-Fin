@@ -20,7 +20,7 @@ export default function NotFound() {
       }}
     >
       <Sprout size={56} color="var(--color-primary-600)" strokeWidth={1.8} />
-      <h1 style={{ fontSize: '2rem', fontWeight: '800', color: 'var(--text-primary)' }}>
+      <h1 style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--text-primary)' }}>
         404 — Página Não Encontrada
       </h1>
       <p style={{ color: 'var(--text-secondary)', maxWidth: '480px' }}>
@@ -29,7 +29,7 @@ export default function NotFound() {
       <Link href="/">
         <ClayButton variant="primary">
           <ArrowLeft size={16} style={{ marginRight: '6px' }} />
-          Voltar para o Painel
+          Voltar para o painel
         </ClayButton>
       </Link>
     </div>

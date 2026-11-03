@@ -140,7 +140,7 @@ export function TwoFactorCard() {
                 listStyle: 'none',
                 background: 'var(--bg-surface-2)',
                 borderRadius: 'var(--radius-md)',
-                fontFamily: 'ui-monospace, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 'var(--text-sm)',
               }}
             >

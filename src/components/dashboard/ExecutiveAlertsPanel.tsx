@@ -6,18 +6,8 @@ import { useRouter } from 'next/navigation';
 import { useFarm } from '../../context/FarmContext';
 import { ClayCard } from '../ui/ClayCard';
 import { ClayButton } from '../ui/ClayButton';
-import {
-  AlertTriangle,
-  AlertCircle,
-  Clock,
-  ShieldAlert,
-  Package,
-  ArrowRight,
-  TrendingDown,
-  CheckCircle2,
-  Receipt,
-  Wheat,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { formatBRL, formatDate, formatNumber } from '../../lib/format';
 
 export interface AlertItemData {
   id: string;
@@ -29,7 +19,7 @@ export interface AlertItemData {
   actionLabel: string;
   actionRoute?: string;
   onAction?: () => void;
-  icon: React.ReactNode;
+  kind: string;
 }
 
 interface ExecutiveAlertsPanelProps {
@@ -56,15 +46,15 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'overdue',
         severity: 'critical',
         priorityScore: 100,
-        title: `Conta Vencida: ${p.description}`,
-        subtitle: `Fornecedor: ${p.supplierName} • Venceu em: ${p.dueDate}`,
-        amountOrQuantity: `R$ ${p.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-        actionLabel: 'Pagar Agora',
+        kind: 'Vencida',
+        title: p.description,
+        subtitle: `${p.supplierName} · venceu ${formatDate(p.dueDate)}`,
+        amountOrQuantity: formatBRL(p.amount),
+        actionLabel: 'Pagar',
         onAction: () => {
           if (onPayPayable) onPayPayable(p.id);
           else router.push('/contas-a-pagar');
         },
-        icon: <AlertCircle size={18} color="var(--color-danger)" />,
       });
     });
 
@@ -78,15 +68,15 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'due_today',
         severity: 'high',
         priorityScore: 90,
-        title: `Vence Hoje: ${p.description}`,
-        subtitle: `Fornecedor: ${p.supplierName} • Vencimento imediato`,
-        amountOrQuantity: `R$ ${p.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-        actionLabel: 'Pagar Parcela',
+        kind: 'Vence hoje',
+        title: p.description,
+        subtitle: p.supplierName,
+        amountOrQuantity: formatBRL(p.amount),
+        actionLabel: 'Pagar',
         onAction: () => {
           if (onPayPayable) onPayPayable(p.id);
           else router.push('/contas-a-pagar');
         },
-        icon: <Clock size={18} color="#ea580c" />,
       });
     });
 
@@ -104,14 +94,14 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'approval',
         severity: 'high',
         priorityScore: 85,
-        title: `Aprovação Pendente: ${p.description}`,
-        subtitle: `Requer liberação da diretoria • ${p.supplierName}`,
-        amountOrQuantity: `R$ ${p.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        kind: 'Aprovação',
+        title: p.description,
+        subtitle: `${p.supplierName} · aguarda a diretoria`,
+        amountOrQuantity: formatBRL(p.amount),
         actionLabel: 'Aprovar',
         onAction: async () => {
           await approvePayable(p.id, 'Diretoria Financeira');
         },
-        icon: <ShieldAlert size={18} color="#b45309" />,
       });
     });
 
@@ -123,13 +113,13 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'stock',
         severity: 'warning',
         priorityScore: 80,
-        title: `Estoque Crítico: ${s.name}`,
-        subtitle: `Saldo: ${s.quantity} ${s.unit} (Mínimo: ${s.minQuantity} ${s.unit})`,
-        amountOrQuantity: `${s.quantity} / ${s.minQuantity} ${s.unit}`,
-        actionLabel: 'Repor Insumo',
+        kind: 'Estoque',
+        title: s.name,
+        subtitle: `Mínimo ${formatNumber(s.minQuantity)} ${s.unit}`,
+        amountOrQuantity: `${formatNumber(s.quantity)} ${s.unit}`,
+        actionLabel: 'Repor',
         actionRoute: '/estoque',
         onAction: () => router.push('/estoque'),
-        icon: <Package size={18} color="#ca8a04" />,
       });
     });
 
@@ -160,13 +150,13 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'due_soon',
         severity: 'warning',
         priorityScore: 70,
-        title: `A Vencer em Breve: ${p.description}`,
-        subtitle: `Vence em: ${p.dueDate} (${p.supplierName})`,
-        amountOrQuantity: `R$ ${p.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-        actionLabel: 'Visualizar',
+        kind: 'A vencer',
+        title: p.description,
+        subtitle: `${p.supplierName} · vence ${formatDate(p.dueDate)}`,
+        amountOrQuantity: formatBRL(p.amount),
+        actionLabel: 'Ver',
         actionRoute: '/contas-a-pagar',
         onAction: () => router.push('/contas-a-pagar'),
-        icon: <Clock size={18} color="#ca8a04" />,
       });
     });
 
@@ -182,13 +172,13 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'barter_fix',
         severity: 'info',
         priorityScore: 60,
-        title: `Contrato a Fixar: ${r.description}`,
-        subtitle: `Comprador: ${r.customerName} • ${r.bagsQuantity || 0} sacas`,
-        amountOrQuantity: `${(r.bagsQuantity || 0).toLocaleString('pt-BR')} sc`,
-        actionLabel: 'Fixar Preço',
+        kind: 'A fixar',
+        title: r.description,
+        subtitle: r.customerName,
+        amountOrQuantity: `${formatNumber(r.bagsQuantity)} sc`,
+        actionLabel: 'Fixar preço',
         actionRoute: '/contas-a-receber',
         onAction: () => router.push('/contas-a-receber'),
-        icon: <Wheat size={18} color="var(--color-primary-600)" />,
       });
     });
 
@@ -200,13 +190,13 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
         type: 'reconcile',
         severity: 'info',
         priorityScore: 50,
-        title: `${unmatchedStmts.length} Transações Bancárias Não Conciliadas`,
-        subtitle: 'Extrato OFX/API com lançamentos pendentes de validação',
+        kind: 'Conciliação',
+        title: `${unmatchedStmts.length} transações sem conciliação`,
+        subtitle: 'Lançamentos do extrato ainda não validados',
         amountOrQuantity: `${unmatchedStmts.length} itens`,
         actionLabel: 'Conciliar',
         actionRoute: '/conciliacao',
         onAction: () => router.push('/conciliacao'),
-        icon: <Receipt size={18} color="#7c3aed" />,
       });
     }
 
@@ -226,171 +216,101 @@ export const ExecutiveAlertsPanel: React.FC<ExecutiveAlertsPanelProps> = ({ onPa
     approvePayable,
   ]);
 
-  const severityBadgeMap = {
-    critical: { label: 'Crítico', bg: '#fee2e2', color: '#991b1b', border: '#fecaca' },
-    high: { label: 'Alto', bg: '#ffedd5', color: '#9a3412', border: '#fed7aa' },
-    warning: { label: 'Atenção', bg: '#fef9c3', color: '#854d0e', border: '#fef08a' },
-    info: { label: 'Informativo', bg: '#e0f2fe', color: '#075985', border: '#bae6fd' },
+  const severityColor: Record<AlertItemData['severity'], string> = {
+    critical: 'var(--color-danger)',
+    high: 'var(--color-warning)',
+    warning: 'var(--color-warning)',
+    info: 'var(--color-info)',
   };
 
   return (
-    <ClayCard>
+    <ClayCard style={{ height: '100%' }}>
       <div className="card-header">
-        <div className="flex-row items-center" style={{ gap: '10px' }}>
-          <div
-            style={{
-              padding: '6px',
-              borderRadius: '8px',
-              background: topAlerts.length > 0 ? '#fee2e2' : 'var(--color-primary-100)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            {topAlerts.length > 0 ? (
-              <AlertTriangle size={20} color="#b91c1c" />
-            ) : (
-              <CheckCircle2 size={20} color="var(--color-primary-700)" />
-            )}
-          </div>
-          <div>
-            <div className="flex-row items-center" style={{ gap: '8px' }}>
-              <h2 className="card-title" style={{ margin: 0 }}>
-                Painel de Alertas Prioritários
-              </h2>
-              {topAlerts.length > 0 && (
-                <span
-                  className="badge badge--danger"
-                  style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '12px' }}
-                >
-                  Top {topAlerts.length}
-                </span>
-              )}
-            </div>
-            <p className="card-subtitle" style={{ margin: 0 }}>
-              Visão consolidada dos pontos de atenção imediata na gestão agropecuária
-            </p>
-          </div>
+        <div>
+          <h2 className="card-title">Alertas</h2>
+          <p className="card-subtitle">
+            {topAlerts.length > 0
+              ? `${topAlerts.length} ${topAlerts.length === 1 ? 'ponto pede' : 'pontos pedem'} atenção agora`
+              : 'Contas, estoque e contratos da safra'}
+          </p>
         </div>
-
-        <div className="flex-row" style={{ gap: '8px' }}>
-          <Link href="/contas-a-pagar">
-            <ClayButton variant="ghost" size="sm">
-              Ver Todos →
-            </ClayButton>
-          </Link>
-        </div>
+        <Link
+          href="/contas-a-pagar"
+          className="flex-row"
+          style={{ gap: 'var(--space-1)', fontSize: 'var(--text-sm)', flexShrink: 0 }}
+        >
+          Contas a pagar
+          <ArrowRight size={14} strokeWidth={1.5} />
+        </Link>
       </div>
 
       {topAlerts.length === 0 ? (
         <div
+          className="flex-row"
           style={{
-            padding: 'var(--space-6)',
-            textAlign: 'center',
+            gap: 'var(--space-3)',
+            padding: 'var(--space-4)',
             background: 'var(--bg-surface-2)',
-            borderRadius: 'var(--radius-lg)',
+            borderRadius: 'var(--radius-md)',
           }}
         >
-          <CheckCircle2
-            size={32}
-            color="var(--color-primary-600)"
-            style={{ margin: '0 auto 8px', display: 'block' }}
-          />
-          <p style={{ fontWeight: '600', color: 'var(--text-primary)', margin: '0 0 4px' }}>
-            Nenhum alerta crítico ativo no momento!
-          </p>
-          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', margin: 0 }}>
-            Todas as contas, estoques e contratos estão regulares para a fazenda e safra
-            selecionada.
-          </p>
+          <CheckCircle2 size={16} strokeWidth={1.5} color="var(--color-success)" />
+          <div>
+            <p style={{ fontWeight: 500 }}>Nada urgente no momento</p>
+            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+              Contas, estoque e contratos em dia para esta fazenda e safra
+            </p>
+          </div>
         </div>
       ) : (
-        <div className="flex-col" style={{ gap: 'var(--space-2)' }}>
-          {topAlerts.map((alert) => {
-            const badge = severityBadgeMap[alert.severity];
-            return (
-              <div
-                key={alert.id}
-                className="flex-between flex-wrap"
+        <ul style={{ listStyle: 'none' }}>
+          {topAlerts.map((alert, idx) => (
+            <li
+              key={alert.id}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '8px minmax(0, 1fr) auto auto',
+                alignItems: 'center',
+                columnGap: 'var(--space-3)',
+                padding: 'var(--space-3) 0',
+                borderTop: idx === 0 ? 'none' : '1px solid var(--hairline)',
+              }}
+            >
+              <span
+                aria-hidden="true"
                 style={{
-                  padding: '12px 14px',
-                  background: 'var(--bg-surface-2)',
-                  borderRadius: 'var(--radius-lg)',
-                  borderLeft: `4px solid ${badge.color}`,
-                  gap: '12px',
-                  transition: 'background var(--transition-fast)',
+                  width: '8px',
+                  height: '8px',
+                  borderRadius: '50%',
+                  background: severityColor[alert.severity],
                 }}
-              >
-                <div
-                  className="flex-row items-center"
-                  style={{ gap: '12px', minWidth: 'min(240px, 100%)', flex: 1 }}
-                >
-                  <div style={{ flexShrink: 0 }}>{alert.icon}</div>
-                  <div className="flex-col" style={{ gap: '3px', minWidth: 0, flex: 1 }}>
-                    <div className="flex-row items-center flex-wrap" style={{ gap: '6px' }}>
-                      <span
-                        style={{
-                          fontWeight: '600',
-                          fontSize: 'var(--text-sm)',
-                          color: 'var(--text-primary)',
-                          lineHeight: 'var(--leading-snug)',
-                        }}
-                      >
-                        {alert.title}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: '700',
-                          textTransform: 'uppercase',
-                          padding: '1px 6px',
-                          borderRadius: '4px',
-                          background: badge.bg,
-                          color: badge.color,
-                          border: `1px solid ${badge.border}`,
-                          flexShrink: 0,
-                        }}
-                      >
-                        {badge.label}
-                      </span>
-                    </div>
-                    <span
-                      style={{
-                        fontSize: 'var(--text-xs)',
-                        color: 'var(--text-tertiary)',
-                        lineHeight: 'var(--leading-snug)',
-                      }}
-                    >
-                      {alert.subtitle}
-                    </span>
-                  </div>
+              />
+              <div style={{ minWidth: 0 }}>
+                <div className="truncate-1" style={{ fontWeight: 500 }}>
+                  {alert.title}
                 </div>
-
-                <div className="flex-row items-center" style={{ gap: '12px', flexShrink: 0, marginLeft: 'auto' }}>
-                  {alert.amountOrQuantity && (
-                    <div
-                      style={{
-                        fontWeight: '700',
-                        fontSize: 'var(--text-sm)',
-                        color: 'var(--text-primary)',
-                        textAlign: 'right',
-                      }}
-                    >
-                      {alert.amountOrQuantity}
-                    </div>
-                  )}
-                  <ClayButton
-                    variant={alert.severity === 'critical' ? 'primary' : 'secondary'}
-                    size="sm"
-                    onClick={alert.onAction}
-                  >
-                    {alert.actionLabel}
-                  </ClayButton>
+                <div
+                  className="truncate-1"
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}
+                >
+                  <span style={{ color: 'var(--text-secondary)' }}>{alert.kind}</span>
+                  {' · '}
+                  {alert.subtitle}
                 </div>
               </div>
-            );
-          })}
-        </div>
+              {alert.amountOrQuantity ? (
+                <span className="mono" style={{ fontWeight: 500, textAlign: 'right' }}>
+                  {alert.amountOrQuantity}
+                </span>
+              ) : (
+                <span />
+              )}
+              <ClayButton variant="ghost" size="sm" onClick={alert.onAction}>
+                {alert.actionLabel}
+              </ClayButton>
+            </li>
+          ))}
+        </ul>
       )}
     </ClayCard>
   );

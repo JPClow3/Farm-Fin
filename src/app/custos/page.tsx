@@ -40,6 +40,7 @@ import {
   Calendar,
   CheckCircle2,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 const FieldComparisonChart = dynamic(
   () => import('../../components/charts/FieldComparisonChart').then((m) => m.FieldComparisonChart),
@@ -154,7 +155,7 @@ export default function CustosPage() {
       {/* Header */}
       <div className="page-header">
         <div className="page-title-group">
-          <h1 className="page-title">Gestão de Custos & Análise Multissafra</h1>
+          <h1 className="page-title">Gestão de custos & análise multissafra</h1>
           <p className="page-subtitle">
             Apuração analítica por talhão, comparativo histórico inter-safras e motor de rateio de
             custos fixos
@@ -166,7 +167,7 @@ export default function CustosPage() {
       <div className="grid-4">
         <KpiCard
           loading={isLoading}
-          label="Custo Total Consolidado"
+          label="Custo total consolidado"
           value={`R$ ${displayTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
           icon={<Sprout size={20} />}
           iconColor="terra"
@@ -174,8 +175,8 @@ export default function CustosPage() {
         />
         <KpiCard
           loading={isLoading}
-          label="Custo Médio por Hectare"
-          value={`R$ ${displayAvgHa.toFixed(2)}/ha`}
+          label="Custo médio por hectare"
+          value={`R$ ${displayAvgHa.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/ha`}
           icon={<BarChart3 size={20} />}
           iconColor="amber"
           trend={{
@@ -186,14 +187,14 @@ export default function CustosPage() {
         />
         <KpiCard
           loading={isLoading}
-          label="Custo Estimado por Saca"
-          value={`R$ ${(displayAvgHa / 62).toFixed(2)}/sc`}
+          label="Custo estimado por saca"
+          value={`R$ ${(displayAvgHa / 62).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/sc`}
           icon={<Wheat size={20} />}
           iconColor="green"
           subtext="Base: 62 sc/ha produtividade média"
         />
         <KpiCard
-          label="Talhões Monitorados"
+          label="Talhões monitorados"
           value={`${activeFields.length} unidades`}
           icon={<MapPin size={20} />}
           iconColor="blue"
@@ -204,9 +205,9 @@ export default function CustosPage() {
       {/* Navigation Tabs */}
       <ClayTabs
         tabs={[
-          { id: 'talhoes', label: 'Custo por Talhão (Safra Vigente)' },
+          { id: 'talhoes', label: 'Custo por talhão (safra vigente)' },
           { id: 'historico', label: 'Comparativo Inter-Safras' },
-          { id: 'rateio', label: 'Motor de Rateio de Custos Fixos' },
+          { id: 'rateio', label: 'Motor de rateio de custos fixos' },
         ]}
         activeTab={activeTab}
         onChange={(t) => setActiveTab(t as 'talhoes' | 'historico' | 'rateio')}
@@ -245,7 +246,7 @@ export default function CustosPage() {
           <ClayCard>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Comparativo de Desempenho (R$ / Hectare)</h2>
+                <h2 className="card-title">Comparativo de desempenho (R$ / hectare)</h2>
                 <p className="card-subtitle">
                   Identifique talhões com sobrecusto ou maior eficiência operacional
                 </p>
@@ -258,7 +259,7 @@ export default function CustosPage() {
           <ClayCard>
             <div className="card-header">
               <div>
-                <h2 className="card-title">Detalhamento de Custos por Talhão</h2>
+                <h2 className="card-title">Detalhamento de custos por talhão</h2>
                 <p className="card-subtitle">
                   Breakdown em insumos aplicados, maquinário, mão de obra e custos indiretos
                 </p>
@@ -274,10 +275,10 @@ export default function CustosPage() {
                     <th>Cultura</th>
                     <th style={{ textAlign: 'right' }}>Insumos (R$)</th>
                     <th style={{ textAlign: 'right' }}>Maquinário (R$)</th>
-                    <th style={{ textAlign: 'right' }}>Mão de Obra (R$)</th>
-                    <th style={{ textAlign: 'right' }}>Overhead Rateado (R$)</th>
-                    <th style={{ textAlign: 'right' }}>Custo Total</th>
-                    <th style={{ textAlign: 'right' }}>R$ / Hectare</th>
+                    <th style={{ textAlign: 'right' }}>Mão de obra (R$)</th>
+                    <th style={{ textAlign: 'right' }}>Overhead rateado (R$)</th>
+                    <th style={{ textAlign: 'right' }}>Custo total</th>
+                    <th style={{ textAlign: 'right' }}>R$ / hectare</th>
                     <th style={{ textAlign: 'center' }}>Ações</th>
                   </tr>
                 </thead>
@@ -305,14 +306,14 @@ export default function CustosPage() {
                       >
                         R$ {item.overheadCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </td>
-                      <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                      <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                         R$ {item.totalCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </td>
                       <td
                         className="td-money"
                         style={{
                           textAlign: 'right',
-                          fontWeight: 'bold',
+                          fontWeight: 600,
                           color:
                             item.costPerHa > 1150
                               ? 'var(--color-secondary-600)'
@@ -327,7 +328,7 @@ export default function CustosPage() {
                           size="sm"
                           onClick={() => setSelectedFieldForDetail(item.field)}
                         >
-                          Ver Extrato
+                          Ver extrato
                         </ClayButton>
                       </td>
                     </tr>
@@ -385,16 +386,14 @@ export default function CustosPage() {
                     {season.isCurrent && <span className="badge badge--success">Vigente</span>}
                   </div>
 
-                  <h3
-                    style={{ fontSize: 'var(--text-sm)', fontWeight: 'bold', marginBottom: '4px' }}
-                  >
+                  <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: '4px' }}>
                     {season.seasonName}
                   </h3>
 
                   <div
                     style={{
                       fontSize: 'var(--text-xl)',
-                      fontWeight: '800',
+                      fontWeight: 600,
                       color: 'var(--color-primary-700)',
                       marginBottom: '8px',
                     }}
@@ -421,7 +420,12 @@ export default function CustosPage() {
                     <div className="flex-between">
                       <span>Custo por Saca:</span>
                       <strong style={{ color: 'var(--color-primary-700)' }}>
-                        R$ {season.costPerBag.toFixed(2)}/sc
+                        R${' '}
+                        {season.costPerBag.toLocaleString('pt-BR', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                        /sc
                       </strong>
                     </div>
                     <div className="flex-between">
@@ -454,7 +458,7 @@ export default function CustosPage() {
             <ClayCard>
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">Análise Comparativa Multissafra (Evolução Visual)</h2>
+                  <h2 className="card-title">Análise comparativa multissafra (evolução visual)</h2>
                   <p className="card-subtitle">
                     Alterne entre visão de resultado financeiro, estrutura de custos por hectare e
                     curva de produtividade
@@ -470,7 +474,7 @@ export default function CustosPage() {
             <ClayCard>
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">Variações Período a Período (Δ% Ano a Ano)</h2>
+                  <h2 className="card-title">Variações período a período (Δ% ano a ano)</h2>
                   <p className="card-subtitle">
                     Acompanhe a evolução de inflação de custos, ganhos de produtividade e expansão
                     de margens
@@ -482,7 +486,7 @@ export default function CustosPage() {
                 <table className="clay-table">
                   <thead>
                     <tr>
-                      <th>Comparação de Períodos</th>
+                      <th>Comparação de períodos</th>
                       <th style={{ textAlign: 'center' }}>Δ% Receita Bruta</th>
                       <th style={{ textAlign: 'center' }}>Δ% Custo Total</th>
                       <th style={{ textAlign: 'center' }}>Δ% Custo (R$/ha)</th>
@@ -552,7 +556,7 @@ export default function CustosPage() {
                         <td
                           style={{
                             textAlign: 'center',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                             color:
                               v.marginVarPct >= 0
                                 ? 'var(--color-success-700)'
@@ -576,7 +580,7 @@ export default function CustosPage() {
             <ClayCard>
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">Demonstrativo Multissafra Completo</h2>
+                  <h2 className="card-title">Demonstrativo multissafra completo</h2>
                   <p className="card-subtitle">
                     Tabela analítica consolidada com todos os indicadores econômico-agronômicos
                   </p>
@@ -587,17 +591,17 @@ export default function CustosPage() {
                 <table className="clay-table">
                   <thead>
                     <tr>
-                      <th>Safra / Exercício</th>
+                      <th>Safra / exercício</th>
                       <th>Área (ha)</th>
-                      <th style={{ textAlign: 'right' }}>Receita Total (R$)</th>
-                      <th style={{ textAlign: 'right' }}>Custo Total (R$)</th>
+                      <th style={{ textAlign: 'right' }}>Receita total (R$)</th>
+                      <th style={{ textAlign: 'right' }}>Custo total (R$)</th>
                       <th style={{ textAlign: 'right' }}>Custo (R$/ha)</th>
                       <th style={{ textAlign: 'right' }}>Produtividade (sc/ha)</th>
-                      <th style={{ textAlign: 'right' }}>Custo / Saca</th>
-                      <th style={{ textAlign: 'right' }}>Preço Médio / sc</th>
+                      <th style={{ textAlign: 'right' }}>Custo / saca</th>
+                      <th style={{ textAlign: 'right' }}>Preço médio / sc</th>
                       <th style={{ textAlign: 'right' }}>Breakeven (sc/ha)</th>
-                      <th style={{ textAlign: 'right' }}>Margem Bruta</th>
-                      <th style={{ textAlign: 'right' }}>Lucro Líquido</th>
+                      <th style={{ textAlign: 'right' }}>Margem bruta</th>
+                      <th style={{ textAlign: 'right' }}>Lucro líquido</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -611,10 +615,10 @@ export default function CustosPage() {
                         <td className="td-money" style={{ textAlign: 'right' }}>
                           R$ {h.totalCost.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                         </td>
-                        <td className="td-money" style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                        <td className="td-money" style={{ textAlign: 'right', fontWeight: 600 }}>
                           R$ {h.costPerHa.toFixed(2)}
                         </td>
-                        <td style={{ textAlign: 'right', fontWeight: 'bold' }}>
+                        <td style={{ textAlign: 'right', fontWeight: 600 }}>
                           {h.productivityScHa} sc/ha
                         </td>
                         <td
@@ -622,7 +626,7 @@ export default function CustosPage() {
                           style={{
                             textAlign: 'right',
                             color: 'var(--color-primary-700)',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                           }}
                         >
                           R$ {h.costPerBag.toFixed(2)}
@@ -634,7 +638,7 @@ export default function CustosPage() {
                           style={{
                             textAlign: 'right',
                             color: 'var(--color-secondary-600)',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                           }}
                         >
                           {h.breakevenYieldScHa} sc/ha
@@ -643,7 +647,7 @@ export default function CustosPage() {
                           style={{
                             textAlign: 'right',
                             color: 'var(--color-success-700)',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                           }}
                         >
                           {h.grossMarginPct}%
@@ -653,7 +657,7 @@ export default function CustosPage() {
                           style={{
                             textAlign: 'right',
                             color: 'var(--color-success-700)',
-                            fontWeight: 'bold',
+                            fontWeight: 600,
                           }}
                         >
                           R$ {h.netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
@@ -687,7 +691,7 @@ export default function CustosPage() {
           subtitle={`Área: ${selectedFieldForDetail.area} ha • Solo: ${selectedFieldForDetail.soilType}`}
         >
           <div className="flex-col" style={{ gap: 'var(--space-4)' }}>
-            <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 'bold' }}>
+            <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
               Aplicações de Insumos Registradas:
             </h4>
             <div className="flex-col" style={{ gap: '6px' }}>
@@ -708,7 +712,7 @@ export default function CustosPage() {
                         {m.itemName} ({m.quantity} {m.unit})
                       </div>
                       <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>
-                        {m.date} • {m.machinery} ({m.operator})
+                        {formatDate(m.date)} • {m.machinery} ({m.operator})
                       </div>
                     </div>
                     <span className="td-money" style={{ fontSize: 'var(--text-xs)' }}>
@@ -727,7 +731,7 @@ export default function CustosPage() {
 
             <div className="modal__footer">
               <ClayButton variant="ghost" onClick={() => setSelectedFieldForDetail(null)}>
-                Fechar Extrato
+                Fechar extrato
               </ClayButton>
             </div>
           </div>
