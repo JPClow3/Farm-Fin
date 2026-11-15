@@ -50,6 +50,10 @@ export function TwoFactorCard() {
       setError('Senha incorreta ou serviço indisponível.');
       return;
     }
+    if (!('totpURI' in res.data)) {
+      setError('N\u00e3o foi poss\u00edvel iniciar o app autenticador.');
+      return;
+    }
     setTotpURI(res.data.totpURI);
     setBackupCodes(res.data.backupCodes);
     setPassword('');
