@@ -51,6 +51,42 @@ test('consulta os dois modos, expande a fonte e trata uma falha no celular', asy
   await expect(page.getByText('Duas parcelas [M1].')).toHaveCount(0);
 });
 
+test('formata a resposta em Markdown no celular e preserva as citações', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/api/consulta', (route) =>
+    route.fulfill({
+      json: {
+        modo: 'simples',
+        modelo: 'modelo de teste',
+        resposta: [
+          'Foram registradas **duas parcelas** [M1].',
+          '',
+          '- **Adubo** [M1]',
+          '- Diesel [M2]',
+          '',
+          '| Parcela | Valor |',
+          '| --- | --- |',
+          '| 1/2 | R$ 1.625,00 |',
+          '',
+          '<iframe src="/login"></iframe>',
+          '',
+          '![Imagem externa](/login)',
+        ].join('\n'),
+        fontes: [],
+      },
+    })
+  );
+  await page.getByLabel('Sua pergunta').fill('Quais são as parcelas?');
+  await page.getByRole('button', { name: 'Consultar', exact: true }).click();
+  const resposta = page.getByRole('region', { name: 'Resultado da consulta' });
+  await expect(resposta.locator('strong').first()).toHaveText('duas parcelas');
+  await expect(resposta.getByRole('listitem')).toHaveText(['Adubo [M1]', 'Diesel [M2]']);
+  await expect(resposta.getByRole('cell', { name: 'R$ 1.625,00' })).toBeVisible();
+  await expect(resposta).toContainText('Foram registradas duas parcelas [M1].');
+  await expect(resposta.locator('iframe, img')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('captura respostas reais da OpenAI sobre o banco de demonstração', async ({ page }) => {
   test.skip(process.env.FARMFIN_N3_LIVE !== '1', 'Requer banco de demonstração e chave de API.');
   test.setTimeout(180000);

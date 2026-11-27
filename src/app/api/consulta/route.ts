@@ -6,6 +6,7 @@ import { consumeRateLimit } from '@/lib/rateLimit';
 import { consultaFontes, type Fonte } from '@/lib/consulta/fontes';
 import { buscaSimples, buscaSemantica, dividirFontes } from '@/lib/consulta/busca';
 import { embed, responder, modeloResposta, ErroOpenAI } from '@/lib/consulta/openai';
+import { periodoDaConsulta } from '@/lib/consulta/periodo';
 
 const entrada = z.object({
   pergunta: z.string().trim().min(3).max(600),
@@ -31,13 +32,21 @@ export async function POST(request: Request) {
   if (!limite.allowed)
     return erro('Limite de consultas atingido. Tente novamente em alguns minutos.', 429);
   const { pergunta, modo } = input.data;
+  const periodo = periodoDaConsulta(pergunta);
+  if (periodo && periodo.data !== 'emissao' && !canViewModule(sessao.role, 'contas-a-pagar'))
+    return erro('Seu perfil não tem acesso aos registros de contas a pagar.', 403);
+
   try {
-    const { rows } = await db.execute<Fonte>(consultaFontes(sessao.organizationId));
-    const documentos = dividirFontes(rows);
+    const { rows } = await db.execute<Fonte>(consultaFontes(sessao.organizationId, periodo));
+    const totais = rows.filter((fonte) => fonte.id.startsWith('T-MES-'));
+    const documentos = dividirFontes(rows.filter((fonte) => !fonte.id.startsWith('T-MES-')));
     const fontes =
       modo === 'simples'
         ? buscaSimples(pergunta, documentos)
         : await buscaSemantica(pergunta, documentos, sessao.organizationId, embed);
+    if (periodo && modo === 'semantica' && fontes.length === 0)
+      fontes.push(...buscaSimples(pergunta, documentos));
+    fontes.push(...totais);
     const modelo = modeloResposta();
     const resposta = await responder(pergunta, fontes, modelo);
     return Response.json(

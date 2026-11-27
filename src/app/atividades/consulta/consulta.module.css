@@ -79,10 +79,35 @@
   margin-top: 4px;
 }
 .answer {
-  white-space: pre-wrap;
   line-height: 1.65;
   margin: 16px 0 20px;
   overflow-wrap: anywhere;
+}
+.answer > * + * {
+  margin-top: 12px;
+}
+.answer p {
+  white-space: pre-line;
+}
+.answer :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.answer li + li {
+  margin-top: 4px;
+}
+.answer a {
+  text-decoration: underline;
+}
+.answer pre,
+.tableScroll {
+  overflow-x: auto;
+}
+.answer table {
+  border-collapse: collapse;
+}
+.answer :is(th, td) {
+  border: 1px solid var(--hairline-strong);
+  padding: 4px 8px;
 }
 .source {
   border-top: 1px solid var(--hairline);

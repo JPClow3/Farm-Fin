@@ -72,6 +72,26 @@ it('responde sobre ausência de evidência com contexto vazio', async () => {
   expect(fetchApi).toHaveBeenCalledTimes(1);
   expect(JSON.parse(JSON.parse(fetchApi.mock.calls[0][1].body).input).fontes).toEqual([]);
 });
+it.each(['simples', 'semantica'])(
+  'inclui o total agregado mesmo sem exemplos recuperados (%s)',
+  async (modo) => {
+    const total = {
+      id: 'T-MES-PAGAMENTOS',
+      titulo: 'Total de pagamentos registrados',
+      texto: 'Mês de pagamento 2025-09. Organização inteira. Quantidade 0. Valor pago R$ 0',
+    };
+    f.execute.mockResolvedValue({ rows: [total] });
+    const pergunta = 'Qual foi o total pago em setembro de 2025?';
+    const response = await post(modo, pergunta);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ fontes: [total] });
+    expect(fetchApi).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(JSON.parse(fetchApi.mock.calls[0][1].body).input)).toEqual({
+      pergunta,
+      fontes: [total],
+    });
+  }
+);
 it('interrompe antes da leitura e da API em sessões ou entradas inválidas', async () => {
   expect((await post('simples', '  ')).status).toBe(400);
   expect((await post('inválido')).status).toBe(400);

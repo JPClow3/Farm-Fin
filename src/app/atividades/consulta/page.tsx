@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 import { BookOpen, Database, Search, Waypoints } from 'lucide-react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { ClayButton } from '@/components/ui/ClayButton';
 import { AppShellSkeleton } from '@/components/layout/AppShellSkeleton';
 import { useModuleGuard } from '@/lib/useModuleGuard';
@@ -128,7 +130,22 @@ export default function ConsultaPage() {
             <div className={styles.meta}>
               {modos.find((m) => m.valor === resultado.modo)?.nome} · {resultado.modelo}
             </div>
-            <p className={styles.answer}>{resultado.resposta}</p>
+            <div className={styles.answer}>
+              <Markdown
+                skipHtml
+                remarkPlugins={[remarkGfm]}
+                disallowedElements={['img']}
+                components={{
+                  table: ({ children }) => (
+                    <div className={styles.tableScroll}>
+                      <table>{children}</table>
+                    </div>
+                  ),
+                }}
+              >
+                {resultado.resposta}
+              </Markdown>
+            </div>
             <div className={styles.heading}>
               <Database size={16} />
               <h3>Fontes recuperadas ({resultado.fontes.length})</h3>
