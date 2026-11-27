@@ -88,7 +88,25 @@ export function consultaFontes(org: string, periodo?: Periodo) {
   `;
 }
 
-function consultaPagamentos(org: string, { inicio, fim }: Periodo) {
+export function pagamentosRegistrados(org: string, { inicio, fim, data }: Periodo) {
+  const porEmissao = data === 'emissao';
+  const filtroEmissao = porEmissao
+    ? sql`AND p.document_type = 'Nota Fiscal' AND EXISTS (
+        SELECT 1 FROM movimento_contas m
+        JOIN pessoas f ON f.id = m.pessoa_id AND f.organization_id = m.organization_id
+        WHERE m.organization_id = p.organization_id AND m.tipo = 'APAGAR' AND m.status = 'ATIVO'
+          AND m.data_emissao >= ${inicio}::date AND m.data_emissao < ${fim}::date
+          AND nullif(btrim(m.numero_nota_fiscal), '') IS NOT NULL
+          AND ltrim(replace(btrim(m.numero_nota_fiscal), '.', ''), '0') = ltrim(replace(btrim(p.document_number), '.', ''), '0')
+          AND lower(btrim(f.razao_social)) = lower(btrim(coalesce(p.supplier_name, s.name)))
+      )`
+    : sql``;
+  const filtroBaixa = porEmissao
+    ? sql``
+    : sql`AND b.payment_date >= ${inicio}::date AND b.payment_date < ${fim}::date`;
+  const filtroConta = porEmissao
+    ? sql`AND c.payment_date IS NOT NULL`
+    : sql`AND c.payment_date >= ${inicio} AND c.payment_date < ${fim}`;
   // A baixa gravada tem prioridade. Contas antigas podem ter somente a data e
   // o valor pago no próprio cadastro, sem lançamento na tabela de pagamentos.
   return sql`
@@ -96,7 +114,7 @@ function consultaPagamentos(org: string, { inicio, fim }: Periodo) {
       SELECT p.*, coalesce(p.supplier_name, s.name) AS fornecedor
       FROM payables p
       LEFT JOIN suppliers s ON s.id = p.supplier_id AND s.organization_id = p.organization_id
-      WHERE p.organization_id = ${org}
+      WHERE p.organization_id = ${org} ${filtroEmissao}
     ), baixas AS (
       SELECT pp.id, coalesce(pp.payable_id, pi.payable_id) AS conta_id,
         pp.payment_date, pp.amount_paid, pp.notes
@@ -108,17 +126,20 @@ function consultaPagamentos(org: string, { inicio, fim }: Periodo) {
       SELECT 'PG-' || b.id AS id, c.description, c.fornecedor, c.document_type, c.document_number,
         b.payment_date::text AS data, b.amount_paid AS valor
       FROM baixas b JOIN contas c ON c.id = b.conta_id
-      WHERE b.payment_date >= ${inicio}::date AND b.payment_date < ${fim}::date
-        AND b.notes IS DISTINCT FROM 'Compensação Barter por entrega física de grãos'
+      WHERE b.notes IS DISTINCT FROM 'Compensação Barter por entrega física de grãos' ${filtroBaixa}
       UNION ALL
       SELECT 'PG-A-' || c.id, c.description, c.fornecedor, c.document_type, c.document_number,
         c.payment_date, round(c.paid_amount::numeric, 2)
       FROM contas c
-      WHERE c.payment_date >= ${inicio} AND c.payment_date < ${fim}
-        AND c.status IN ('pago', 'parcial') AND c.paid_amount IS NOT NULL
+      WHERE c.status IN ('pago', 'parcial') AND c.paid_amount IS NOT NULL ${filtroConta}
         AND c.barter_status IS DISTINCT FROM 'liquidado'
         AND NOT EXISTS (SELECT 1 FROM baixas b WHERE b.conta_id = c.id)
-    )
+    )`;
+}
+
+function consultaPagamentos(org: string, periodo: Periodo) {
+  return sql`
+    ${pagamentosRegistrados(org, periodo)}
     SELECT id, concat_ws(' · ', 'Pagamento registrado',
         CASE WHEN document_type = 'Nota Fiscal' THEN 'NF ' || document_number
           ELSE concat_ws(' ', document_type, document_number) END) AS titulo,
@@ -127,7 +148,7 @@ function consultaPagamentos(org: string, { inicio, fim }: Periodo) {
     FROM pagamentos
     UNION ALL
     SELECT 'T-MES-PAGAMENTOS', 'Total de pagamentos registrados',
-      'Mês de pagamento ' || ${inicio.slice(0, 7)}::text || '. Organização inteira. Quantidade '
+      'Mês de pagamento ' || ${periodo.inicio.slice(0, 7)}::text || '. Organização inteira. Quantidade '
       || count(*) || '. Valor pago R$ ' || coalesce(sum(valor), 0)
     FROM pagamentos
     ORDER BY id

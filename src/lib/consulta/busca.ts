@@ -2,7 +2,7 @@ import type { Fonte } from './fontes';
 import { normalizeNumeroNota } from '../administrativo';
 
 export type Modo = 'simples' | 'semantica';
-export type Resultado = { resposta: string; fontes: Fonte[]; modelo: string; modo: Modo };
+export type Resultado = { resposta: string; fontes: Fonte[]; modelo: string | null; modo: Modo };
 
 const comuns = new Set(
   'a ao aos as com como da das de do dos e em essa esse esta este foi ha me na nas no nos o os ou para pela pelo por qual quais quando que se um uma uns umas'.split(

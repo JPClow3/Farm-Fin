@@ -4,15 +4,30 @@ import { getVerifiedSession } from '@/lib/session';
 import { canViewModule } from '@/lib/permissions';
 import { consumeRateLimit } from '@/lib/rateLimit';
 import { consultaFontes, type Fonte } from '@/lib/consulta/fontes';
-import { buscaSimples, buscaSemantica, dividirFontes } from '@/lib/consulta/busca';
+import { buscaSimples, buscaSemantica, dividirFontes, type Modo } from '@/lib/consulta/busca';
 import { embed, responder, modeloResposta, ErroOpenAI } from '@/lib/consulta/openai';
 import { periodoDaConsulta } from '@/lib/consulta/periodo';
+import { consultaDeControle } from '@/lib/consulta/controle';
+import { fontesDoRelatorio, relatorioDaConsulta } from '@/lib/consulta/relatorios';
 
 const entrada = z.object({
   pergunta: z.string().trim().min(3).max(600),
   modo: z.enum(['simples', 'semantica']),
 });
 const erro = (error: string, status: number) => Response.json({ error }, { status });
+
+async function resultadoConsulta(modo: Modo, pergunta: string, fontes: Fonte[], resumo?: string) {
+  const modelo = !resumo && fontes.length ? modeloResposta() : null;
+  const resposta =
+    resumo ??
+    (modelo
+      ? await responder(pergunta, fontes, modelo)
+      : 'Não encontrei registros que respondam à pergunta.');
+  return Response.json(
+    { modo, modelo, resposta, fontes },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
+}
 
 export async function POST(request: Request) {
   const sessao = await getVerifiedSession();
@@ -33,26 +48,46 @@ export async function POST(request: Request) {
     return erro('Limite de consultas atingido. Tente novamente em alguns minutos.', 429);
   const { pergunta, modo } = input.data;
   const periodo = periodoDaConsulta(pergunta);
-  if (periodo && periodo.data !== 'emissao' && !canViewModule(sessao.role, 'contas-a-pagar'))
+  const org = sessao.organizationId;
+  const relatorio = relatorioDaConsulta(pergunta, org);
+  if (
+    (relatorio?.financeiro || (periodo && periodo.data !== 'emissao')) &&
+    !canViewModule(sessao.role, 'contas-a-pagar')
+  )
     return erro('Seu perfil não tem acesso aos registros de contas a pagar.', 403);
 
   try {
-    const { rows } = await db.execute<Fonte>(consultaFontes(sessao.organizationId, periodo));
-    const totais = rows.filter((fonte) => fonte.id.startsWith('T-MES-'));
-    const documentos = dividirFontes(rows.filter((fonte) => !fonte.id.startsWith('T-MES-')));
+    if (relatorio) {
+      const { fontes, resposta } = await fontesDoRelatorio(relatorio, (consulta) =>
+        db.execute(consulta)
+      );
+      const ordenadas =
+        relatorio.ordenar && modo === 'semantica'
+          ? await buscaSemantica(pergunta, fontes, org, embed)
+          : [];
+      return await resultadoConsulta(
+        modo,
+        pergunta,
+        ordenadas.length ? ordenadas : fontes.slice(0, 6),
+        resposta
+      );
+    }
+
+    const { rows } = await db.execute<Fonte>(consultaFontes(org, periodo));
+    const controle = consultaDeControle(pergunta, rows);
+    const totais = controle ? [] : rows.filter((fonte) => fonte.id.startsWith('T-MES-'));
+    const documentos = dividirFontes(
+      controle?.fontes ?? rows.filter((fonte) => !fonte.id.startsWith('T-MES-'))
+    );
+    const busca = controle ? `${pergunta} ${controle.termos.join(' ')}` : pergunta;
     const fontes =
       modo === 'simples'
-        ? buscaSimples(pergunta, documentos)
-        : await buscaSemantica(pergunta, documentos, sessao.organizationId, embed);
-    if (periodo && modo === 'semantica' && fontes.length === 0)
-      fontes.push(...buscaSimples(pergunta, documentos));
+        ? buscaSimples(busca, documentos)
+        : await buscaSemantica(pergunta, documentos, org, embed);
+    if ((periodo || controle) && modo === 'semantica' && fontes.length === 0)
+      fontes.push(...buscaSimples(busca, documentos));
     fontes.push(...totais);
-    const modelo = modeloResposta();
-    const resposta = await responder(pergunta, fontes, modelo);
-    return Response.json(
-      { modo, modelo, resposta, fontes },
-      { headers: { 'Cache-Control': 'no-store' } }
-    );
+    return await resultadoConsulta(modo, pergunta, fontes);
   } catch (error) {
     if (error instanceof ErroOpenAI) return erro(error.message, 503);
     return erro(

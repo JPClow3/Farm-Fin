@@ -66,11 +66,54 @@ it.each(['simples', 'semantica'])(
     });
   }
 );
-it('responde sobre ausência de evidência com contexto vazio', async () => {
+it('responde de forma curta sem chamar o modelo quando faltam registros', async () => {
   f.execute.mockResolvedValue({ rows: [] });
-  await post('semantica');
-  expect(fetchApi).toHaveBeenCalledTimes(1);
-  expect(JSON.parse(JSON.parse(fetchApi.mock.calls[0][1].body).input).fontes).toEqual([]);
+  const response = await post('semantica');
+  expect(await response.json()).toMatchObject({
+    resposta: 'Não encontrei registros que respondam à pergunta.',
+    modelo: null,
+    fontes: [],
+  });
+  expect(fetchApi).not.toHaveBeenCalled();
+});
+
+it.each(['simples', 'semantica'])(
+  'exclui adubos da busca sobre pragas e doenças (%s)',
+  async (modo) => {
+    const fontes = [
+      { id: 'I1', titulo: 'Produto · Adubo NPK para nutrição vegetal', texto: 'Status ATIVO' },
+      { id: 'I2', titulo: 'Produto · Inseticida para lagartas', texto: 'Status ATIVO' },
+      { id: 'I3', titulo: 'Produto · Fungicida para ferrugem', texto: 'Status ATIVO' },
+    ];
+    f.execute.mockResolvedValue({ rows: fontes });
+    const pergunta = 'Quais insumos agrícolas temos para praga e doença?';
+    const response = await post(modo, pergunta);
+    expect(response.status).toBe(200);
+    const dados = await response.json();
+    expect(dados.fontes).toHaveLength(2);
+    expect(dados.fontes).toEqual(expect.arrayContaining(fontes.slice(1)));
+    expect(JSON.parse(JSON.parse(fetchApi.mock.calls.at(-1)![1].body).input).fontes).toEqual(
+      dados.fontes
+    );
+  }
+);
+
+it('remove porcentagem indevida da moeda e preserva a proporção', async () => {
+  fetchApi.mockResolvedValue(
+    Response.json({
+      status: 'completed',
+      output: [
+        {
+          type: 'message',
+          content: [{ type: 'output_text', text: 'R$ 1.625%,00 [M33]. Desconto de 12,5%.' }],
+        },
+      ],
+    })
+  );
+  const response = await post();
+  expect(await response.json()).toMatchObject({
+    resposta: 'R$ 1.625,00 [M33]. Desconto de 12,5%.',
+  });
 });
 it.each(['simples', 'semantica'])(
   'inclui o total agregado mesmo sem exemplos recuperados (%s)',

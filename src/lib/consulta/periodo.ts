@@ -24,7 +24,7 @@ export type Periodo = {
   data: 'emissao' | 'vencimento' | 'pagamento';
 };
 
-export function periodoDaConsulta(pergunta: string): Periodo | undefined {
+export function mesDaConsulta(pergunta: string): Omit<Periodo, 'data'> | undefined {
   const texto = pergunta.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const referencias = [
     ...Array.from(texto.matchAll(mesPorExtenso), ([, mes, ano]) => ({
@@ -46,6 +46,17 @@ export function periodoDaConsulta(pergunta: string): Periodo | undefined {
   if (new Set(referencias.map(({ ano, mes }) => `${ano}-${mes}`)).size !== 1) return;
   const [{ ano, mes }] = referencias;
   if (ano === '9999' && mes === 12) return;
+  const dataISO = (ano: string, mes: number) => `${ano}-${String(mes).padStart(2, '0')}-01`;
+  return {
+    inicio: dataISO(ano, mes),
+    fim: mes === 12 ? dataISO(String(Number(ano) + 1), 1) : dataISO(ano, mes + 1),
+  };
+}
+
+export function periodoDaConsulta(pergunta: string): Periodo | undefined {
+  const mes = mesDaConsulta(pergunta);
+  if (!mes) return;
+  const texto = pergunta.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
   const pagamento =
     /\b(pagamentos?|pag[oa]s?|pagamos|paguei|pagou|desembolsos?|desembolsad[oa]s?|baixad[oa]s?)\b/.test(
@@ -61,10 +72,5 @@ export function periodoDaConsulta(pergunta: string): Periodo | undefined {
     : vencimento || (!emissao && contasAPagar)
       ? 'vencimento'
       : 'emissao';
-  const dataISO = (ano: string, mes: number) => `${ano}-${String(mes).padStart(2, '0')}-01`;
-  return {
-    inicio: dataISO(ano, mes),
-    fim: mes === 12 ? dataISO(String(Number(ano) + 1), 1) : dataISO(ano, mes + 1),
-    data,
-  };
+  return { ...mes, data };
 }

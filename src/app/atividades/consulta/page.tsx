@@ -128,7 +128,8 @@ export default function ConsultaPage() {
               <h2>Resposta da IA</h2>
             </div>
             <div className={styles.meta}>
-              {modos.find((m) => m.valor === resultado.modo)?.nome} · {resultado.modelo}
+              {modos.find((m) => m.valor === resultado.modo)?.nome}
+              {resultado.modelo && ` · ${resultado.modelo}`}
             </div>
             <div className={styles.answer}>
               <Markdown
