@@ -1,0 +1,117 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 960px;
+  margin-inline: auto;
+  width: 100%;
+}
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  min-width: 0;
+}
+.fieldset {
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+  min-width: 0;
+}
+.fieldset legend,
+.label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline-strong);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  color: var(--color-primary-900);
+}
+.choice input {
+  accent-color: var(--color-primary-700);
+}
+.choice small,
+.meta {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.card textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heading h2 {
+  font-size: var(--text-xl);
+}
+.heading h3 {
+  font-size: var(--text-base);
+}
+.meta {
+  margin-top: 4px;
+}
+.answer {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  margin: 16px 0 20px;
+  overflow-wrap: anywhere;
+}
+.source {
+  border-top: 1px solid var(--hairline);
+  padding: 8px 0;
+  font-size: var(--text-sm);
+}
+.source:first-of-type {
+  margin-top: 8px;
+}
+.source summary {
+  cursor: pointer;
+}
+.source code {
+  color: var(--color-primary-800);
+  font-family: var(--font-mono);
+  margin-inline: 4px;
+}
+.source p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.error {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--color-danger-light);
+  color: var(--color-danger-dark);
+}
+@media (max-width: 640px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}

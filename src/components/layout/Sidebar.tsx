@@ -23,6 +23,7 @@ import {
   Settings,
   X,
   ScanText,
+  Search,
   Users,
   Tags,
   ArrowDownCircle,
@@ -174,6 +175,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           module: 'processador-nf',
         },
         {
+          href: '/atividades/consulta',
+          label: 'Consulta financeira',
+          icon: <Search size={16} strokeWidth={1.5} />,
+          module: 'processador-nf',
+        },
+        {
           href: '/atividades/pessoas',
           label: 'Pessoas',
           icon: <Users size={16} strokeWidth={1.5} />,
@@ -225,7 +232,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {isOpen && (
         <div
           className="modal-overlay"
-          style={{ zIndex: 'calc(var(--z-sticky) - 1)' }}
+          style={{ zIndex: 'calc(var(--z-overlay) - 1)' }}
           onClick={onClose}
         />
       )}

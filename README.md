@@ -20,6 +20,10 @@ O **Farm-Fin** é uma plataforma moderna desenvolvida especificamente para o agr
 
 ---
 
+## Consulta financeira com IA (N3)
+
+Acesse **Atividades acadêmicas → Consulta financeira** para pesquisar os registros da etapa 2 com busca simples ou semântica e conferir as fontes da resposta. [Guia da atividade e reprodução dos prints](docs/etapa-3/README.md).
+
 ## 🛠️ Stack Tecnológica
 
 - **Framework**: Next.js 16 (App Router), React 19

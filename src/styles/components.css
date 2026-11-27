@@ -1749,6 +1749,7 @@ textarea.input {
   }
 
   .sidebar.open {
+    z-index: var(--z-overlay);
     transform: translateX(0);
   }
 

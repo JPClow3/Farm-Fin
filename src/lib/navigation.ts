@@ -59,6 +59,7 @@ export const NAV_SECTIONS: NavSectionConfig[] = [
         label: 'Leitura de NF',
         module: 'processador-nf',
       },
+      { href: '/atividades/consulta', label: 'Consulta financeira', module: 'processador-nf' },
       { href: '/atividades/pessoas', label: 'Pessoas', module: 'processador-nf' },
       { href: '/atividades/classificacoes', label: 'Classificações', module: 'processador-nf' },
       {

@@ -7,12 +7,8 @@ test.describe('Navigation & Responsive Viewport Suite (e2e/navigation.spec.ts)',
   test('3. Laptop header selectors remain fully reachable', async ({ page }) => {
     await page.setViewportSize({ width: 1100, height: 800 });
     await page.goto('/');
-    for (const title of [
-      'Selecionar Fazenda Ativa',
-      'Selecionar Safra Agrícola',
-      'Filtro Global de Período Financeiro',
-    ]) {
-      const control = page.getByTitle(title, { exact: true });
+    for (const name of ['Fazenda', 'Safra', 'Período']) {
+      const control = page.getByRole('banner').getByRole('combobox', { name, exact: true });
       await expect(control).toBeInViewport();
       await expect
         .poll(() =>
@@ -157,11 +153,14 @@ test.describe('Navigation & Responsive Viewport Suite (e2e/navigation.spec.ts)',
     await expect(sidebar).toHaveClass(/open/);
 
     // Test mobile drawer close: trigger close on drawer button
-    const closeDrawerBtn = page.getByRole('button', { name: 'Fechar Menu Lateral' });
+    const closeDrawerBtn = sidebar.getByRole('button', { name: 'Fechar menu', exact: true });
     await expect(closeDrawerBtn).toBeVisible();
-    await closeDrawerBtn.dispatchEvent('click');
+    await closeDrawerBtn.click();
 
     // Sidebar drawer must no longer have 'open' class
     await expect(sidebar).not.toHaveClass(/open/);
+    await menuButton.click();
+    await sidebar.getByRole('link', { name: 'Consulta financeira' }).click();
+    await expect(page.getByRole('heading', { name: 'Consulta financeira' })).toBeVisible();
   });
 });

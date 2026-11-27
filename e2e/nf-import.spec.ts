@@ -199,13 +199,13 @@ test.describe('NF: revisão e gravação em banco isolado', () => {
         .toBe(true);
       await page.screenshot({ path: testInfo.outputPath('catalog.png'), fullPage: true });
 
-      await page.getByRole('button', { name: 'Notificações e Alertas', exact: true }).press('Tab');
+      await page.getByRole('button', { name: /^Alertas(?: \(\d+\))?$/ }).press('Tab');
       const accountMenu = page.getByRole('button', { name: 'Menu da conta', exact: true });
       await expect(accountMenu).toBeFocused();
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('button', { name: 'Sair (Encerrar Sessão)' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Sair', exact: true })).toBeVisible();
       await page.keyboard.press('Tab');
-      await expect(page.getByRole('button', { name: 'Configurações & RBAC' })).toBeFocused();
+      await expect(page.getByRole('button', { name: 'Configurações e permissões' })).toBeFocused();
       await page.keyboard.press('Escape');
       await expect(accountMenu).toBeFocused();
       await expect(accountMenu).toHaveAttribute('aria-expanded', 'false');

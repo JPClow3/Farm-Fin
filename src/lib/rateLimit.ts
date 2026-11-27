@@ -42,9 +42,11 @@ const memoryKV: MinimalKV = {
   },
 };
 
-async function getStore(): Promise<MinimalKV> {
+function getStore(): MinimalKV {
   try {
-    const { env } = await getCloudflareContext({ async: true });
+    // Use the active Worker binding. Creating a simulated context in plain Next dev
+    // would also shadow DATABASE_URL with Wrangler's placeholder Hyperdrive URL.
+    const { env } = getCloudflareContext();
     const kv = (env as unknown as { CACHE?: MinimalKV }).CACHE;
     if (kv) return kv;
   } catch {
@@ -57,7 +59,7 @@ export async function consumeRateLimit(
   rules: RateLimitRule[],
   store?: MinimalKV
 ): Promise<RateLimitResult> {
-  const kv = store ?? (await getStore());
+  const kv = store ?? getStore();
   const now = Math.floor(Date.now() / 1000);
 
   const windows = await Promise.all(
